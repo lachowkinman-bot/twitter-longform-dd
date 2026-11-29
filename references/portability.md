@@ -1,0 +1,25 @@
+# 可移植性分级（portability）
+
+本技能的组成部分按跨主机复用能力分三级。探测与降级的操作细节见 `portability-and-environment.md`；本文件只回答"哪些东西拷走就能用，哪些必须在每台主机上重新配置"。
+
+## 完全可移植（复制即用）
+
+- `SKILL.md` 的核心工作流、`references/validation-rules.md` 的红旗标准与交叉验证矩阵、`references/iteration-rules.md` 的迭代规则——**纯规则与判断逻辑**，不含任何主机假设。
+- `references/portability-and-environment.md`、`references/portability.md`（本文件）。
+- `assets/` 全部模板（含 CHANGELOG）。
+- `examples/` 两案例。
+- `scripts/` 四个 Python 脚本（`check_dates.py`、`extract_claims.py`、`dd_eval.py`、`check_numbers.py`、`present.py`、`archive_urls.py`、`probe.py`）——**仅依赖 Python ≥3.8 标准库**，无第三方包；除 `archive_urls.py`（只生成 URL 字符串）外均为本地计算。
+  注意：复制到新主机后仍需先跑 `scripts/probe.py`（P1 探测 Python 本身），且工具面（浏览器自动化/内置抓取）随宿主而变。
+
+## 需环境适配（可降级，每主机先跑自检）
+
+- **取证工具选择路径**：browser-use / 主机内置抓取 / curl 的优先级与组合——由宿主工具面决定，按降级矩阵调整。
+- **网络可达性**：x.com、web.archive.org、archive.ph 及案例相关一手源站点（实测部分 .gov.cn 对非浏览器 UA 返回 403，需 UA 重试或改走快照/转述源）。
+- **代理**：`HTTPS_PROXY` 等按主机网络环境配置。
+
+## 主机绑定（不可移植，判断逻辑可复用）
+
+- **X 登录态**（`$X_COOKIES_FILE` 指向的 cookies 文件）：绑定账号与设备指纹，永不随技能目录复制；换主机需在该主机重新导出。
+- **任何 API token / 秘密管理器条目**（`$ARCHIVE_API_TOKEN` 等）：由主机秘密管理器持有。
+- **浏览器 profile**（browser-use 的登录会话）：绑定本机浏览器。
+- 复用方式：这三类的**判断逻辑**（登录墙内容如何取证、取证不到如何降级）全部在规则文件里，跨主机有效；**凭证本身**必须在每台主机上经环境变量/秘密管理器重新提供，技能文件中永远只有 `$VAR_NAME` 占位。
