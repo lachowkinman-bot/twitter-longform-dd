@@ -24,6 +24,14 @@
 - 待补证清单：
   1. <例：作者学术身份需机构官网二次核实>
   2. <例：分享数据的可获得性需登录验证>
+
+## URL 访问失败记录（不删 URL）
+
+| URL | claim# | evidence_checked_at | access_status | failure_type | 复测/备用源 | 备注（环境阻断 / 真实失败 / 限流 / 内容不符 / 源站失败 / 不存在） |
+| --- | --- | --- | --- | --- | --- | --- |
+| <url> | C1 | YYYY-MM-DD | `ok` / `not_checked` / `access_blocked` / `throttled` / `login` / `shell` / `not_found` / `mismatch` / `source_down` / `unknown` | `http_4xx` / `http_5xx` / `rate_limit` / `timeout` / `dns` / `tls` / `login_wall` / `app_shell` / `mismatch` / `other` | 单路重试 / Archive / Jina / 权威转述 + 原始出处 / 原站搜索 | <retryAfter / 观察> |
+
+规则：`429`/`403`/超时/Jina 限流 = `throttled` 或 `access_blocked`，**不等于 `not_found` / `source_down` / `mismatch`**；**不删除 URL 绕过；不把失败 URL 改写为已证实；不把限流写成源站失败。**
 ```
 
 规则速查：红=核心事实无法两源交叉验证或直接矛盾；黄=单源异常/时间线存疑/身份未证实/口径含糊；绿=多源一致+复算无误+时间线自洽。整体结论取最坏情况，任何红 → 整体不得高于黄且必须点名。

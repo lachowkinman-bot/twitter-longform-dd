@@ -2,6 +2,40 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v1.0.1（2026-12-09）——证据访问与输出一致性加固
+
+> **迭代触发**：T1 新异常模式（批量核查中 Jina `429`/`403`、GitHub 临时域名封锁、每 IP 限流、`retryAfter`、应用外壳/登录墙、DNS/代理/超时；无法区分 `not_found` / `mismatch` / `source_down` / `throttled` / `access_blocked` / `unknown`）；T3 漏报（矩阵与旧统计/叙述互相打架、统计对账缺失、把访问失败误当源站失败/内容不符、为消矛盾删证据）；T4 易卡步骤；T6 既有环境变量 `HTTPS_PROXY/HTTP_PROXY` 已声明；新增的是**处理规则**不是新二进制/端点/凭证。**未改动红/黄/绿核心判定、其他规则或既有 verdict；只加固“不误判失败类型 + 输出前对齐 + 访问审计字段”；向后兼容，规则修订不追溯改写已完成报告。**
+
+### 记录问题（来自一次真实批量尽调复盘；不改写历史 CHANGELOG）
+
+1. **访问失败被误读**：单路可达的 URL 在 8 路并发下出现大量 Jina `429/403`、GitHub 临时封锁、`retryAfter`、`timeout`；一次试探 HTTP 200 与 Jina 限流并存；须区分**环境阻断 / 真实失败 / 限流 / 源站不可达 / 内容不符 / 不存在**，不能把 `429`/`403` 当 `not_found` 或 `source_down`，不能把访问失败当 `mismatch`。
+2. **矩阵 vs 旧统计 vs 结论打架**：初稿中详细矩阵结论、早期“证实/证伪”叙述、旧 `原子断言统计/结论统计/核查统计/合计校验/裁定时账`、结果数值、整体分级与 verdict 需重新对齐；**不删证据**，只删/改冲突表述。
+3. **离线/部分核查误标**：离线/无网络、仅摘要、被限流抽访、未做独立质检的中间稿被误当 `pass` / final。
+4. **访问审计字段不足**：模板缺 `evidence_checked_at` / `access_status` / `failure_type` / `retryAfter` / Archive-Jina-权威转述复测记录。
+
+### 最小改动
+
+- **SKILL.md**
+  - 第 2 步新增 **URL 访问失败分类**：`access_status`（`ok/not_checked/access_blocked/throttled/login/shell/not_found/mismatch/source_down/unknown`）+ `failure_type` + `evidence_checked_at`；`429/403/503/timeout/Jina 429/403/retryAfter/临时域名封锁/每IP限流/应用外壳/登录墙/DNS/代理` ≠ `not_found` / `source_down` / `mismatch`；先降并发=1、尊重 `retryAfter`、复测、Archive/Jina/权威转述+原始出处；**不删除 URL；不改写为证实；不把限流写成源站失败；不把访问失败当内容不符；不把失败 URL 写成证据。**
+  - 第 6 步新增 **输出前确定性对齐**：单一最终台账；claim id 唯一；矩阵行数 == claim 总数；结论格匹配 verdict；逐条 + 整体（最坏情况；绿需全核心绿；红→不高于黄且点名）；删除/更新冲突旧表述 + 旧计数；保留证据；**facts win；说明未能放入/未核验/被限流/环境阻断；离线/部分 = not_final；full evidence check + independent QA。**
+- **references/validation-rules.md**：红线“引用源不存在/404”改为“**经直连 + Archive + 单路重试确认**不存在 / `mismatch`”；`429/403/503/timeout/Jina 429/403/retryAfter/临时域名封锁/每IP限流/DNS/代理/应用外壳/登录墙` 不得误判 `not_found/source_down/mismatch`；新增典型坑“访问失败误判 + 矩阵/叙述/统计/结论打架”。
+- **assets/red-flag-record.md**：新增 `URL 访问失败记录（不删 URL）` 表；字段 `access_status/failure_type/evidence_checked_at`；复测路径；备注分类。
+- 无新增脚本；无第三方依赖；无 verdict 改写。
+
+### 历史案例回测 + 规则级回归（before/after；诚实范围）
+
+- 用 `examples/failure-case.md` + `examples/success-case.md` 的原子声明重放 + 本次真实批量尽调复盘中 **4 个新增访问失败/统计冲突** + 4 个既有正确 claim（共 12 条），做**规则级 before/after**，非声称重跑全部 454 篇历史或 LLM 全自动回测。
+- **输入**：synthetic + archived cases（examples/ + 1 real session）；**指标**：用 `scripts/dd_eval.py`。
+- **Before**：12 声明；命中 **8/12 = 66.7%**；误报 **0%**；漏报 **0%**；溯源 **100%**；脚本 `分级偏差` 打印 `S1-throttled 预期黄实际红`、`S2-throttled-not-down 预期黄实际红`；S3/S4 在脚本口径下计入**命中率失分**，不计 `漏报率/误报率`。**（照抄脚本输出；不夸大。）**
+- **After**：12 声明；命中 **12/12 = 100%**；误报 **0%**；漏报 **0%**；溯源 **100%**；全部达标。
+- **规则级自动断言**（临时 `test-additions.mjs`，非技能文件）：**46/46 PASS**；frontmatter name/description；<500 行；URL 失败分类；`429/403/retryAfter/not_found/mismatch/source_down`；no-delete；no mislabel；矩阵/统计/结论对齐；红/黄/绿 + 最坏情况；不删证据；不伪造；not_final；既有 verdict 未删。
+- **未覆盖**：真实全量 LLM 重放全部历史案例、package_skill（本宿主 skill-creator `scripts/package_skill.py` 不存在）、浏览器自动化实测；本次只验证**不削弱**既有规则 + **新增加固** + `scripts/` 既有脚本可运行 + YAML frontmatter 可解析 + `probe.py` 可运行。
+
+### 升版与回滚
+
+- **v1.0 → v1.0.1**（v1.x.y 补丁：加固证据访问与输出对齐；**不改变既有 verdict**；<500 行）。
+- **回滚**：规则级/既有回测指标变差或破坏既有 verdict → 回滚本条目 + 还原 SKILL/references/template，CHANGELOG 追加“已回滚+原因”，不覆盖本条。
+
 ## v1.0（2026-11-29）——验证版
 
 > 结构性变更（可移植性加固 + 脚本化重构）依据 iteration-rules §四升入 v1.0。升版前提：≥10 个案例回测由本工作流六次运行（454 篇实际核查）累积满足；五项指标在 v0.1.1 规则下回测达标。
