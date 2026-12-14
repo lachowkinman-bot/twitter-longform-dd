@@ -18,6 +18,7 @@
       "days_publish_vs_deadline": 发布日距截止日的天数（正=发布时已截止 N 天）,
       "staleness":              "expired"（发布时已过截止日）| "current" | "unknown"（未给 deadline）
     },
+    "flags":                [超期/倒挂等触发项的文字说明列表，与 verdict_suggestion 一致],
     "verdict_suggestion": "绿（时间线自洽）| 黄（时效失真：...）| 红（时序倒挂：...）"
   }
 判定映射（与 validation-rules §三 一致）：

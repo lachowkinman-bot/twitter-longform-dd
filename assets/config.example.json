@@ -1,0 +1,9 @@
+{
+  "_说明": "twitter-longform-dd 可选参数示例。复制为 config.json 后按需修改；不需要特殊偏好时直接用默认。影响结论的参数（输出语言、是否查 Archive、严格度）缺失时先问用户一次，问不到用默认并在报告头注明。",
+  "output_language": "zh-CN",
+  "evidence_depth": "standard",
+  "archive_snapshot_check": true,
+  "require_two_independent_sources": true,
+  "yellow_requires_evidence_url": false,
+  "on_missing_capability": "degrade_and_label"
+}

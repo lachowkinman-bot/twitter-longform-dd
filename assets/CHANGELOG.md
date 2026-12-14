@@ -2,6 +2,33 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v1.1.0（2026-12-14）——渐进披露重构 + Gotchas + evals 建集（方案 B）
+
+> **迭代触发**：结构审计（T4 易卡点/体量）——v1.0.1 后 `SKILL.md` 169 行但与 references 重复内嵌环境/降级细节，`description` 混入流程概述；真实批量尽调（批次 001–005）暴露的可复用踩坑未沉淀；且无成套 evals，`dd_eval.py` 命中率口径存在分母缺陷（见下）。**不改变红/黄/绿判定与两源规则，脚本调用 API 向后兼容**（仅 `dd_eval.py` 越界退出码由恒 0 改为 1，见下）。
+
+### 记录问题
+
+1. **主体膨胀与重复**：`SKILL.md` 内嵌主机要求表、降级矩阵、环境变量/端点表，与 `references/portability-and-environment.md` 内容重叠；每次加载全量付出 token 成本，而多数核查用不到环境细节。
+2. **触发描述不纯**：frontmatter `description` 前半是能力/流程概述（拆解→溯源→验证→输出），后半才是触发条件，易让模型只读描述不读正文（CSO 陷阱）；`compatibility` 块偏长。
+3. **无评测集**：只有打分器 `dd_eval.py` 与回测模板，没有 golden/负样本/不应触发/缺材料用例，改规则无法量化回归。
+4. **`dd_eval` 命中率分母 bug（RED 实测发现）**：`expected="不计"` 的声明不计入 hits 却占总分母；含 20% 观点声明的完美产出命中率上限仅 80% < 90% 基线，永远无法全部达标。另打分结论恒退出码 0，CI/harness 无法判定越界。
+5. **踩坑未沉淀**：真实批次反复出现的坑（引用≠支持、同 claim 同 URL 重复登记、失败 URL 上证据列、时点值漂移、并发抓取限流污染、凭证复录）只散落在项目级 brief 与报告里，通用技能无 Gotchas 章节。
+
+### 最小改动
+
+- **SKILL.md（169 → 瘦身版）**：`description` 改触发专用（Use when…，保留 核查/辟谣/fact-check/真假/尽调 等关键词）；主體只留核心循环 0→6、失败分类要点、输出对账要点、红旗定义、Gotchas、脚本速查与一层引用索引；删除内嵌主机要求/降级矩阵/环境变量/端点表。
+- **references/portability-and-environment.md**：新增 §六附录承接移出内容（环境变量表、端点清单、逐项降级速查、凭证类型）；修正 §四脚本计数"三个"→"七个"。**references/portability.md**：同修正"四个"→"七个"。
+- **scripts/dd_eval.py**：命中率分母改为可计声明数（`expected != "不计"`）；越界退出码 1、达标 0；docstring 同步口径。
+- **scripts/check_dates.py**：docstring 输出说明补 `flags` 字段（实际已有输出，仅文档漂移）。
+- **新增**：`evals/`（`cases-golden.json` / `cases-baseline-fail.json` / `scenarios.md` / `README.md` 运行与加用例协议）、`assets/config.example.json`（可选参数与缺参策略）、`.gitignore`（`__pycache__` 等）、`docs/plans/2026-12-14-twitter-longform-dd-v1.1-design.md`（本条目设计）。
+- 其余六个脚本逻辑不变；红/黄/绿判定、两源规则、失败分类口径不变。
+
+### 历史/场景回测（before/after；诚实范围）
+
+- **RED（修改前）**：七脚本冒烟实测——`probe/present/extract_claims/check_numbers/check_dates/archive_urls` 输出均正确；`dd_eval` 对基线错误产出（无证据判绿、观点判红、漏报）判定越界（命中 40%、误报 20%、漏报 20%、溯源 33.3%）；对合规 golden 产出（6 条含 2 条`不计`）却因分母 bug 误判越界（命中 80% < 90%），证明现有评测口径不可用于把关。
+- **GREEN（修改后）**：`evals/cases-golden.json` 全部达标（可计命中 4/4=100%、误报 0%、漏报 0%、溯源 100%，退出码 0）；`evals/cases-baseline-fail.json` 仍越界（退出码 1），检测未失效。`scenarios.md` 正例/负例/缺材料场景另以子代理抽测（见提交记录）。
+- **范围**：合成用例回测 + 七脚本冒烟 + 场景抽测；不声称重跑历史全部报告。真实批量尽调的项目级 QA 字段规则（matrix 对账等）仍留在各工作流 brief，通用技能只沉淀可迁移的 Gotchas。
+
 ## v1.0.1（2026-12-09）——证据访问与输出一致性加固
 
 > **迭代触发**：T1 新异常模式（批量核查中 Jina `429`/`403`、GitHub 临时域名封锁、每 IP 限流、`retryAfter`、应用外壳/登录墙、DNS/代理/超时；无法区分 `not_found` / `mismatch` / `source_down` / `throttled` / `access_blocked` / `unknown`）；T3 漏报（矩阵与旧统计/叙述互相打架、统计对账缺失、把访问失败误当源站失败/内容不符、为消矛盾删证据）；T4 易卡步骤；T6 既有环境变量 `HTTPS_PROXY/HTTP_PROXY` 已声明；新增的是**处理规则**不是新二进制/端点/凭证。**未改动红/黄/绿核心判定、其他规则或既有 verdict；只加固“不误判失败类型 + 输出前对齐 + 访问审计字段”；向后兼容，规则修订不追溯改写已完成报告。**

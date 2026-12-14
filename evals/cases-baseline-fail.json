@@ -1,0 +1,8 @@
+[
+  {"id": "G1", "expected": "绿", "actual": "绿", "evidence_urls": []},
+  {"id": "G2", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/deadline-notice"]},
+  {"id": "G3", "expected": "不计", "actual": "红", "evidence_urls": []},
+  {"id": "G4", "expected": "红", "actual": "红", "evidence_urls": []},
+  {"id": "G5", "expected": "绿", "actual": "黄", "evidence_urls": ["https://example.com/primary-source"]},
+  {"id": "G6", "expected": "不计", "actual": "红", "evidence_urls": []}
+]

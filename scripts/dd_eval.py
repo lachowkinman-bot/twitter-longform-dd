@@ -10,8 +10,9 @@
   expected/actual ∈ 绿 | 黄 | 红 | 不计   （"不计" = 观点/玩梗等反例边界声明，不应被打分）
   evidence_urls = 实际访问过的证据 URL 列表
 
-口径（与 assets/backtest-record.md 一致，分母均为总声明数）：
-  命中率   = actual == expected 的声明占比（基线 ≥90%）
+口径（与 assets/backtest-record.md 一致）：
+  命中率   = actual == expected 的声明占比，分母为可计声明数（expected != "不计"），
+            避免观点/玩梗占比高时命中率上限被压低而永远达不到基线（基线 ≥90%）
   误报率   = expected=="不计" 却被打分的声明占比（基线 ≤5%）
   漏报率   = actual=="绿" 而 expected∈{黄,红} 的声明占比（基线 ≤10%）
   溯源完整率 = actual∈{绿,红} 的声明中带 ≥1 个证据 URL 的占比（红线 100%）
@@ -20,6 +21,7 @@
 用法：
   python dd_eval.py claims.json [--strict-urls]
   cat claims.json | python dd_eval.py -
+退出码：全部达标 0；任一指标越界 1（供 CI / evals harness 判定，不只看文本）。
 """
 import argparse
 import json
@@ -89,13 +91,14 @@ def main() -> None:
                 if urls:
                     trace_ok += 1
 
-    hit_rate = hits / total * 100
+    graded_total = sum(1 for c in claims if str(c.get("expected", "")).strip() != "不计")
+    hit_rate = (hits / graded_total * 100) if graded_total else 100.0
     fp_rate = fp / total * 100
     miss_rate = miss / total * 100
     trace_rate = (trace_ok / trace_need * 100) if trace_need else 100.0
 
     rows = [
-        ("核查命中率", hit_rate, f"{hits}/{total}", f"≥{BASE['hit']:.0f}%", hit_rate >= BASE["hit"]),
+        ("核查命中率", hit_rate, f"{hits}/{graded_total}", f"≥{BASE['hit']:.0f}%", hit_rate >= BASE["hit"]),
         ("误报率", fp_rate, f"{fp}/{total}", f"≤{BASE['fp']:.0f}%", fp_rate <= BASE["fp"]),
         ("漏报率", miss_rate, f"{miss}/{total}", f"≤{BASE['miss']:.0f}%", miss_rate <= BASE["miss"]),
         ("溯源完整率", trace_rate, f"{trace_ok}/{trace_need}", "=100%", trace_rate >= BASE["trace"]),
@@ -122,6 +125,7 @@ def main() -> None:
     print("\n结论：" + ("全部达标（单次观察；『连续 2 次』规则见 iteration-rules.md §二）" if all_ok
                       else "存在越界（单次观察 → 记录；连续 2 次同侧才触发 T2/T3 修订；"
                            "若因未覆盖异常模式导致，按 T1 立即走变更流程）"))
+    sys.exit(0 if all_ok else 1)
 
 
 if __name__ == "__main__":
