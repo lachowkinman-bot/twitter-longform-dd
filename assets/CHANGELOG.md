@@ -28,6 +28,7 @@
 - **RED（修改前）**：七脚本冒烟实测——`probe/present/extract_claims/check_numbers/check_dates/archive_urls` 输出均正确；`dd_eval` 对基线错误产出（无证据判绿、观点判红、漏报）判定越界（命中 40%、误报 20%、漏报 20%、溯源 33.3%）；对合规 golden 产出（6 条含 2 条`不计`）却因分母 bug 误判越界（命中 80% < 90%），证明现有评测口径不可用于把关。
 - **GREEN（修改后）**：`evals/cases-golden.json` 全部达标（可计命中 4/4=100%、误报 0%、漏报 0%、溯源 100%，退出码 0）；`evals/cases-baseline-fail.json` 仍越界（退出码 1），检测未失效。`scenarios.md` 正例/负例/缺材料场景另以子代理抽测（见提交记录）。
 - **范围**：合成用例回测 + 七脚本冒烟 + 场景抽测；不声称重跑历史全部报告。真实批量尽调的项目级 QA 字段规则（matrix 对账等）仍留在各工作流 brief，通用技能只沉淀可迁移的 Gotchas。
+- **跨模型抽测（2026-12-14）**：同一合成场景在 2 个模型上执行，均正确触发、实跑 `extract_claims.py`/`check_numbers.py`（30.86% vs 30.90%）、观点不进矩阵、404 URL 仅标 `not_found/http_4xx` 未编造引文；行为一致，见 `evals/README.md` 历史记录。
 
 ## v1.0.1（2026-12-09）——证据访问与输出一致性加固
 
