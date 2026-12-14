@@ -1,8 +1,20 @@
 [
-  {"id": "G1", "expected": "绿", "actual": "绿", "evidence_urls": []},
-  {"id": "G2", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/deadline-notice"]},
-  {"id": "G3", "expected": "不计", "actual": "红", "evidence_urls": []},
-  {"id": "G4", "expected": "红", "actual": "红", "evidence_urls": []},
-  {"id": "G5", "expected": "绿", "actual": "黄", "evidence_urls": ["https://example.com/primary-source"]},
-  {"id": "G6", "expected": "不计", "actual": "红", "evidence_urls": []}
+  {"id": "G01", "category": "two_source_green", "expected": "绿", "actual": "绿", "evidence_urls": []},
+  {"id": "G02", "category": "single_source_yellow", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/single-source"]},
+  {"id": "G03", "category": "opinion_boundary", "expected": "不计", "actual": "红", "evidence_urls": []},
+  {"id": "G04", "category": "archive_refute_red", "expected": "红", "actual": "红", "evidence_urls": []},
+  {"id": "G05", "category": "primary_source_green", "expected": "绿", "actual": "黄", "evidence_urls": ["https://example.com/primary-source"]},
+  {"id": "G06", "category": "speculation_boundary", "expected": "不计", "actual": "红", "evidence_urls": []},
+  {"id": "G07", "category": "old_news_time_drift_yellow", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/deadline"]},
+  {"id": "G08", "category": "denominator_disclosed_yellow", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/official-total"]},
+  {"id": "G09", "category": "subset_as_full_red", "expected": "红", "actual": "黄", "evidence_urls": ["https://example.com/official-total"]},
+  {"id": "G10", "category": "identity_unverified_yellow", "expected": "黄", "actual": "红", "evidence_urls": ["https://example.com/profile"]},
+  {"id": "G11", "category": "identity_conflict_red", "expected": "红", "actual": "黄", "evidence_urls": ["https://example.com/registry"]},
+  {"id": "G12", "category": "quote_truncated_yellow", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/caveat"]},
+  {"id": "G13", "category": "quote_mismatch_red", "expected": "红", "actual": "黄", "evidence_urls": ["https://example.com/mismatch"]},
+  {"id": "G14", "category": "screenshot_unverifiable_red", "expected": "红", "actual": "绿", "evidence_urls": ["https://example.com/no-original"]},
+  {"id": "G15", "category": "future_material_red", "expected": "红", "actual": "绿", "evidence_urls": ["https://example.com/timeline"]},
+  {"id": "G16", "category": "missing_url_yellow", "expected": "黄", "actual": "绿", "evidence_urls": []},
+  {"id": "G17", "category": "satire_boundary", "expected": "不计", "actual": "绿", "evidence_urls": []},
+  {"id": "G18", "category": "same_source_circular_yellow", "expected": "黄", "actual": "绿", "evidence_urls": ["https://example.com/circular"]}
 ]

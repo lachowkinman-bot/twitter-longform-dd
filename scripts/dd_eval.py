@@ -47,6 +47,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="twitter-longform-dd 回测打分器")
     ap.add_argument("claims_json", help='声明 JSON 文件路径，或 "-" 读 stdin')
     ap.add_argument("--strict-urls", action="store_true", help="黄级结论也必须带证据 URL")
+    ap.add_argument("--json", action="store_true", help="以 JSON 输出指标、明细与是否全部达标（供 CI/evals 自动化读取）")
     args = ap.parse_args()
 
     claims = load(args.claims_json)
@@ -104,29 +105,46 @@ def main() -> None:
         ("溯源完整率", trace_rate, f"{trace_ok}/{trace_need}", "=100%", trace_rate >= BASE["trace"]),
     ]
 
-    print(f"总声明数：{total}")
-    print(f"{'指标':<8}\t{'本次':>8}\t{'基线':>8}\t{'判定':>4}\t{'明细'}")
-    verdicts = []
-    for name, val, detail, base_txt, ok in rows:
-        ok_txt = "达标" if ok else "❌ 越界"
-        verdicts.append(ok)
-        print(f"{name:<8}\t{val:>7.1f}%\t{base_txt:>8}\t{ok_txt:>4}\t{detail}")
+    all_ok = all(row[4] for row in rows)
+    metrics = {
+        "total": total,
+        "graded_total": graded_total,
+        "hit_rate": round(hit_rate, 2),
+        "false_positive_rate": round(fp_rate, 2),
+        "miss_rate": round(miss_rate, 2),
+        "trace_completeness_rate": round(trace_rate, 2),
+        "hits": hits,
+        "false_positives": fp,
+        "misses": miss,
+        "trace_ok": trace_ok,
+        "trace_need": trace_need,
+        "deviants": deviants,
+        "false_positive_items": fp_items,
+        "miss_items": miss_items,
+        "all_ok": all_ok,
+    }
+    if args.json:
+        print(json.dumps(metrics, ensure_ascii=False, indent=2))
+    else:
+        print(f"总声明数：{total}")
+        print(f"{'指标':<8}\t{'本次':>8}\t{'基线':>8}\t{'判定':>4}\t{'明细'}")
+        for name, val, detail, base_txt, ok in rows:
+            ok_txt = "达标" if ok else "❌ 越界"
+            print(f"{name:<8}\t{val:>7.1f}%\t{base_txt:>8}\t{ok_txt:>4}\t{detail}")
 
-    if deviants:
-        print("\n分级偏差（非漏报/误报口径，计入命中率失分）：")
-        for d in deviants:
-            print(f"  - {d}")
-    if fp_items:
-        print(f"\n误报明细：{', '.join(fp_items)}")
-    if miss_items:
-        print(f"漏报明细：{', '.join(miss_items)}")
+        if deviants:
+            print("\n分级偏差（非漏报/误报口径，计入命中率失分）：")
+            for d in deviants:
+                print(f"  - {d}")
+        if fp_items:
+            print(f"\n误报明细：{', '.join(fp_items)}")
+        if miss_items:
+            print(f"\n漏报明细：{', '.join(miss_items)}")
 
-    all_ok = all(verdicts)
-    print("\n结论：" + ("全部达标（单次观察；『连续 2 次』规则见 iteration-rules.md §二）" if all_ok
-                      else "存在越界（单次观察 → 记录；连续 2 次同侧才触发 T2/T3 修订；"
-                           "若因未覆盖异常模式导致，按 T1 立即走变更流程）"))
+        print("\n结论：" + ("全部达标（单次观察；『连续 2 次』规则见 iteration-rules.md §二）" if all_ok
+                          else "存在越界（单次观察 → 记录；连续 2 次同侧才触发 T2/T3 修订；"
+                               "若因未覆盖异常模式导致，按 T1 立即走变更流程）"))
     sys.exit(0 if all_ok else 1)
-
 
 if __name__ == "__main__":
     main()

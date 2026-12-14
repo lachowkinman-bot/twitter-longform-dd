@@ -6,8 +6,8 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `cases-golden.json` | 合规产出的金标 actual（与 expected 一致、绿/红必带证据 URL、观点标 `不计`）；应**全部达标** |
-| `cases-baseline-fail.json` | 典型错误产出（无证据判绿、观点误判红、单源冒充多源）；应**越界**——若不再越界，说明检测失效 |
+| `cases-golden.json` | 18 条合规金标（多源绿/单源黄/观点与推测不计/Archive 反驳红/时点漂移/分母口径/身份冲突/引用截断/未来材料/同源循环等 18 类），应**全部达标** |
+| `cases-baseline-fail.json` | 同 18 条的典型错误产出（无 URL 判绿、观点误判红、单源漏报、分母口径漏检、截图/未来材料误绿等）；应**越界**——若不再越界，说明检测失效 |
 | `scenarios.md` | 应触发 / 不应触发 / 负样本 / 缺材料场景，用子代理或新会话实测触发准确率与行为 |
 
 ## 运行
@@ -15,6 +15,7 @@
 ```bash
 python3 scripts/dd_eval.py evals/cases-golden.json        # 期望：全部达标，退出码 0
 python3 scripts/dd_eval.py evals/cases-baseline-fail.json  # 期望：存在越界，退出码 1
+python3 scripts/dd_eval.py evals/cases-golden.json --json  # 机读指标（供 CI/evals 自动化）
 ```
 
 脚本冒烟（改脚本后必跑）：
@@ -39,3 +40,4 @@ python3 -m py_compile scripts/*.py
 
 - **2026-12-14（v1.1.0 建集）**：RED——基线错误产出经 `dd_eval.py` 判定越界（命中率、误报、漏报、溯源完整率同时越界）；实测发现 `dd_eval` 命中率分母包含 `不计` 声明的 bug（golden 满分上限被压至 80% < 90% 基线），已修复为"分母 = 可计声明数"并加越界退出码 1；修复后 golden 全达标、baseline 仍越界。
 - **2026-12-14（v1.1.0 跨模型场景）**：同一合成场景在 2 个模型上抽测——两者均正确触发、实际运行 `extract_claims.py`/`check_numbers.py`（复算 30.86% vs 声明 30.90%、差 0.04pp）、观点句"我觉得…"不进矩阵、`example.com` 404 仅标 `not_found/http_4xx` 存疑且未编造引文。跨模型行为一致，未发现触发或判定漂移。
+- **2026-12-15（evals 补强）**：golden / baseline-fail 由 6 条扩至 **18 条**（覆盖多源绿、单源黄、观点/推测/讽刺不计、Archive 反驳红、时点漂移黄、分母口径黄/红、身份未核/冲突、引用截断/不符、截图不可核、未来材料、缺 URL、同源循环）；`dd_eval.py` 新增 `--json` 机读输出。实测 golden 18/18 全部达标（exit 0）；baseline-fail 命中 13.3%、误报 16.7%、漏报 44.4%、溯源 72.7%（exit 1），检测未失效。
