@@ -33,7 +33,7 @@ python3 scripts/check_dates.py --publish 2026-11-08 --event 2026-08-11 --deadlin
 python3 scripts/archive_urls.py https://example.com/report
 python3 scripts/check_duplicates.py --dir <样本目录> --json
 python3 scripts/check_traceability.py evals/cases-traceability-golden.json --json
-python3 -m py_compile scripts/*.py
+python -m compileall -q scripts
 ```
 
 ## 加用例协议

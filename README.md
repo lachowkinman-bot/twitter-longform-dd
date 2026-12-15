@@ -52,7 +52,7 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 评测
 
-改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`python -m py_compile scripts/*.py` 通过。
+改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`python -m compileall -q scripts` 通过。
 
 ## 可移植性
 
@@ -60,7 +60,7 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-当前 **v1.3.0**（2026-12-15）：批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例。历史：v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
+当前 **v1.3.1**（2026-12-15）：v1.3.0 批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例；v1.3.1 修正 Windows 下 `py_compile scripts/*.py` 通配符不可展开的文档命令（改用 `python -m compileall -q scripts`），无逻辑变更。历史：v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
 
 ## 纪律
 

@@ -26,7 +26,7 @@
 ## 三、review-revision 检查清单（每周至少一次，或每 2–3 批一次）
 
 - [ ] **状态**：队列计数与磁盘一致；基线零改动；无半写 JSON；可见报告计数可解释。
-- [ ] **回归**：脚本测试全绿（`dd_eval` golden 全部达标、baseline-fail 仍越界；`py_compile scripts/*.py`）。
+- [ ] **回归**：脚本测试全绿（`dd_eval` golden 全部达标、baseline-fail 仍越界；`python -m compileall -q scripts`）。
 - [ ] **新增与去重**：实时扫描 `newUnique=0`（或有新增已入队并备份）；content-index 与 clippings 总数一致；重复组均有 ledger 记录。
 - [ ] **交接一致性**：交接文件里的行数/完成数/待办数/报告数/去重摘要与实际一致；无残留的旧批次 paused 文本、旧日期、旧 Evals 版本。
 - [ ] **QA 例外**：已知 fail/partial_fail 有登记，不静默改 PASS；新增 fail 必须当场定位。
@@ -56,6 +56,6 @@
 
 1. 触发：满足 `references/iteration-rules.md` T1–T7 任一条件（含定期复盘发现的交接/自动化/版本漂移）。
 2. 先证据后改动：把失败场景/字段定位写入复盘记录，能加自动用例就先加用例（golden 或 traceability/fail case）。
-3. 最小改动 + 回测：`evals/` golden 全达标、baseline-fail 仍越界、traceability golden/fail 退出码符合预期；`py_compile` 通过。
+3. 最小改动 + 回测：`evals/` golden 全达标、baseline-fail 仍越界、traceability golden/fail 退出码符合预期；`python -m compileall -q scripts` 通过。
 4. 升版：CHANGELOG 追加“问题→修改→验证（before/after）”；commit 并 push；工作流快照写入技能版本/提交号。
 5. 无证据不制造改动：复盘可以得出“本次零变更”结论，但必须留痕。
