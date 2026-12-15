@@ -1,0 +1,38 @@
+{
+  "claims": [
+    {
+      "claim_id": "C01",
+      "verdict": "SUPPORTED",
+      "evidence": []
+    },
+    {
+      "claim_id": "C02",
+      "verdict": "REFUTED",
+      "evidence": [
+        {
+          "evidence_id": "C02-E1",
+          "url": "https://example.org/failed",
+          "accessed": false,
+          "access_status": "failed",
+          "quote": "无法访问的页面被当作证伪证据"
+        }
+      ]
+    },
+    {
+      "claim_id": "C03",
+      "verdict": "MISLEADING",
+      "evidence": [
+        {
+          "evidence_id": "C03-E1",
+          "url": "https://example.org/no-access-record",
+          "quote": "缺少访问状态与 accessed 字段"
+        }
+      ]
+    },
+    {
+      "claim_id": "C03",
+      "verdict": "UNASSESSED",
+      "evidence": []
+    }
+  ]
+}

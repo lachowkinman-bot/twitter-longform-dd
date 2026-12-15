@@ -4,11 +4,11 @@
 
 ## 完全可移植（复制即用）
 
-- `SKILL.md` 的核心工作流、`references/validation-rules.md` 的红旗标准与交叉验证矩阵、`references/iteration-rules.md` 的迭代规则——**纯规则与判断逻辑**，不含任何主机假设。
+- `SKILL.md` 的核心工作流、`references/validation-rules.md` 的红旗标准与交叉验证矩阵、`references/iteration-rules.md` 的迭代规则、`references/operations-cadence.md` 的批量运行节奏——**纯规则与判断逻辑**，不含任何主机假设。
 - `references/portability-and-environment.md`、`references/portability.md`（本文件）。
 - `assets/` 全部模板（含 CHANGELOG）。
 - `examples/` 两案例。
-- `scripts/` 八个 Python 脚本（`check_dates.py`、`extract_claims.py`、`dd_eval.py`、`check_numbers.py`、`present.py`、`archive_urls.py`、`probe.py`、`check_duplicates.py`）——**仅依赖 Python ≥3.8 标准库**，无第三方包；除 `archive_urls.py`（只生成 URL 字符串）外均为本地计算。
+- `scripts/` 九个 Python 脚本（`check_dates.py`、`extract_claims.py`、`dd_eval.py`、`check_numbers.py`、`present.py`、`archive_urls.py`、`probe.py`、`check_duplicates.py`、`check_traceability.py`）——**仅依赖 Python ≥3.8 标准库**，无第三方包；除 `archive_urls.py`（只生成 URL 字符串）外均为本地计算。
   注意：复制到新主机后仍需先跑 `scripts/probe.py`（P1 探测 Python 本身），且工具面（浏览器自动化/内置抓取）随宿主而变。
 
 ## 需环境适配（可降级，每主机先跑自检）

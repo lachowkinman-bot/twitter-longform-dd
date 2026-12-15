@@ -1,0 +1,55 @@
+{
+  "claims": [
+    {
+      "claim_id": "C01",
+      "verdict": "SUPPORTED",
+      "evidence": [
+        {
+          "evidence_id": "C01-E1",
+          "url": "https://example.org/official-report",
+          "accessed": true,
+          "access_status": "ok",
+          "quote": "官方原文明确支持该数字。"
+        },
+        {
+          "evidence_id": "C01-E2",
+          "url": "https://example.org/second-source",
+          "accessed": true,
+          "access_status": "ok",
+          "quote": "第二家独立来源给出同样数字。"
+        }
+      ]
+    },
+    {
+      "claim_id": "C02",
+      "verdict": "REFUTED",
+      "evidence": [
+        {
+          "evidence_id": "C02-E1",
+          "url": "https://example.org/refute",
+          "accessed": true,
+          "access_status": "ok",
+          "quote": "原始数据与文中数字不一致。"
+        }
+      ]
+    },
+    {
+      "claim_id": "C03",
+      "verdict": "UNASSESSED",
+      "evidence": []
+    },
+    {
+      "claim_id": "C04",
+      "verdict": "UNASSESSED",
+      "evidence": [
+        {
+          "evidence_id": "C04-E1",
+          "url": "https://example.org/throttled",
+          "accessed": false,
+          "access_status": "throttled",
+          "quote": "仅抓到部分片段"
+        }
+      ]
+    }
+  ]
+}

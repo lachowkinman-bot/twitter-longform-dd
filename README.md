@@ -1,10 +1,10 @@
 # twitter-longform-dd
 
-对推特长文（X 长文、Article、推文串、截图转述）做**可溯源尽调**的 ZCode 技能：拆解事实声明并逐条溯源，交叉验证引用来源、Archive 快照与时间线，复算数字口径，评估账号可信度与传播异常，输出带证据链的验证结论、红旗分级（红/黄/绿）与待补证清单。
+对推特长文（X 长文、Article、推文串、截图转述）做**可溯源尽调**的技能：拆解事实声明并逐条溯源，交叉验证引用来源、Archive 快照与时间线，复算数字口径，评估账号可信度与传播异常，输出带证据链的验证结论、红旗分级（红/黄/绿）与待补证清单。批量/长期运行时附带去重、交接、定期 review-revision 与溯源 Evals。
 
 ## 安装
 
-复制整个目录到 ZCode 技能根目录之一：
+复制整个目录到技能根目录之一：
 
 ```bash
 # 用户级（所有项目可用）
@@ -17,20 +17,22 @@ cp -r twitter-longform-dd <项目>/.agents/skills/
 
 技能由 description 自动触发；也可显式调用 `/twitter-longform-dd <推文链接或材料>`。
 
-核心工作流七步：**材料接收与建档（含主机自检）→ 声明拆解 → 来源溯源 → 跨源交叉验证 → 账号与传播分析 → 红旗分级 → 输出结论**。
+核心工作流七步：**材料接收与建档（含主机自检与去重初筛）→ 声明拆解 → 来源溯源 → 跨源交叉验证 → 账号与传播分析 → 红旗分级 → 输出结论**。批量/长期运行（持续新增剪藏、需要交接与复盘）另读 `references/operations-cadence.md`。
 
 ## 结构
 
 ```
-SKILL.md                       # 主工作流 + 主机要求与可移植性声明 + 降级矩阵（151 行）
+SKILL.md                       # 主工作流 + 主机要求与可移植性声明 + 降级路由（精简版）
 references/
   validation-rules.md          # 验证对象五类 / 证据源八项 / 交叉验证矩阵 / 红旗分级 / 典型坑 / 反例边界
-  iteration-rules.md           # 迭代规则五组（触发 T1–T6 / 指标基线 / 变更流程 / 版本回滚 / Owner）
+  iteration-rules.md           # 迭代规则（触发 T1–T7 / 指标基线 / 变更流程 / 版本回滚 / 节奏）
+  operations-cadence.md        # 批量/长期运行节奏：去重入队、交接、review-revision、溯源 Evals、技能迭代
   portability-and-environment.md  # 能力探测 / 三档降级矩阵 / 凭证边界 / 可移植性分级
   portability.md               # 可移植性四级分级（完全可移植 / 需适配 / 主机绑定）
-assets/                        # 六个模板 + CHANGELOG（v0.1 → v1.0 全记录）
+assets/                        # 模板 + CHANGELOG（v0.1 → v1.3.0 全记录）
 examples/                      # 失败案例（口径偷换漏检）+ 成功案例（快照揭穿时间线矛盾）
-scripts/                       # 8 个纯标准库 Python 脚本
+scripts/                       # 9 个纯标准库 Python 脚本（只读、无第三方包）
+evals/                         # golden / baseline-fail / traceability golden+fail 用例、场景与运行说明
 tests/portability-test.md      # 降级测试与回归记录
 ```
 
@@ -43,8 +45,14 @@ tests/portability-test.md      # 降级测试与回归记录
 | `archive_urls.py` | 生成 Archive / 缓存快照查询 URL |
 | `check_numbers.py` | 增幅复算（growth）+ 覆盖率复算与**分母口径警告**（coverage） |
 | `check_dates.py` | 时间线三时点机械比对（时序倒挂 → 红 / 截止日已过 → 黄） |
-| `dd_eval.py` | 回测打分器：命中率 / 误报率 / 漏报率 / 溯源完整率对照基线 |
+| `dd_eval.py` | 回测打分器：命中率 / 误报率 / 漏报率 / 溯源完整率对照基线（`--json` 机读输出） |
 | `present.py` | 上游 JSON → 紧凑摘要（压缩进上下文的 token） |
+| `check_duplicates.py` | 重复/旧文新发/实质更新初筛：精确副本、高相似副本、旧文章新发布、实质更新、待复核 |
+| `check_traceability.py` | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1） |
+
+## 评测
+
+改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`python -m py_compile scripts/*.py` 通过。
 
 ## 可移植性
 
@@ -52,10 +60,11 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-v1.0（2026-11-29）：验证版。变更全记录见 `assets/CHANGELOG.md`（v0.1 初版 → v0.1.1 回测修订 → v0.2 脚本化 → v0.3 可移植性 → v1.0 加固与重构）。
+当前 **v1.3.0**（2026-12-15）：批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例。历史：v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
 
 ## 纪律
 
 - 每条"证实/证伪"必须附**实际访问成功**的 URL，禁止编造或凭记忆断言。
 - 观点、玩梗、明确标注的推测不判真假。
 - 绝不修改用户提供的原文材料，只新建输出文件。
+- 批量/长期运行必须保留交接、去重台账与定期复盘记录；已知失败不静默改成 PASS。

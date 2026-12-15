@@ -2,6 +2,10 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v1.3.0（2026-12-15）——批量运行维护节奏、溯源评估器与文档漂移修复
+
+> **问题（来自真实批量尽调复盘 T4/T7）**：①单篇工作流完整，但批量/长期运行时缺少“新增内容入队、去重台账、定期交接、review-revision、技能迭代、溯源 Evals”的节奏与检查清单；②只有规则级 `dd_eval.py`，缺确定性的 claim→证据→URL 访问→quote 溯源审计器（决定性裁定无有效证据、访问失败 URL 当证据等无法自动拦截）；③README 结构/脚本表/版本号漂移（仍写 151 行、8 脚本、v1.0，漏列 check_duplicates.py），portability 文档仍写 8 脚本；iteration-rules 仅有季度评审，未覆盖交接/自动化/版本漂移。**修改**：新增 `scripts/check_traceability.py`（输入 claims JSON；硬违规 = 决定性裁定 SUPPORTED/REFUTED/MISLEADING 无“访问成功 URL + 非空非 UNKNOWN quote”、重复 claim_id、空/非法 claims；证据访问失败/缺访问状态/quote 缺失记 warning；`--json` 机读、退出码 1）；新增 `evals/cases-traceability-golden.json` 与 `cases-traceability-fail.json`；新增 `references/operations-cadence.md`（节奏表、交接最低字段、review-revision 清单、定时自动化模板、溯源红线、迭代门槛）；`references/iteration-rules.md` 增 T7 触发与运行维护节奏；`SKILL.md` 第 0 步/批量与长期运行节/Gotchas/脚本表/引用路由接入；`evals/scenarios.md` 增 S6/B6；README 重写为准确结构（9 脚本、v1.3.0、evals 全集）；portability 两文件脚本计数 8→9 并补 `check_traceability.py`；`evals/README.md` 更新用例与历史。**验证**：`py_compile` 9 脚本通过；`check_traceability.py` golden 退出 0（硬违规 0，warning 2）、fail 退出 1（硬违规 4，含 3 条决定性无证据 + 1 条重复 claim_id）；`dd_eval.py` golden 18/18 全达标（exit 0）、baseline-fail 仍越界（exit 1）；`check_duplicates.py` 既有冒烟不变；真实批量库 70 篇对照（v1 台账覆盖 65 篇，T1=60/T2=5/T3=5）：硬违规 0、可溯源 claims 1048/1349=77.7%、证据 URL 本次访问成功 1858/1913=97.1%、证据 URL 失败 55 条仅记 warning（G2 阻断）、T1 矩阵 957 行（含 URL 881 行，92.1%）。**范围/回滚**：不改红/黄/绿判定与既有 verdict；纯增工具/文档/路由；如同步测试失败或 golden 指标变差，回滚本条并追加“已回滚+原因”。
+
 ## v1.2.0（2026-12-15）——重复内容/旧文新发识别与独立性规则
 
 > **问题**：同一长文常被多账号、新链接或翻译搬运重发；旧流程没有去重初筛，既可能重复尽调，也可能把同文多账号误当独立多源。**修改**：新增 `scripts/check_duplicates.py`（精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异）；SKILL.md 第 0 步与 Gotchas 增加先跑去重、旧文新发跳过重复核查、仅实质更新继续的规则；`references/validation-rules.md` 明确同正文多账号/新链接/翻译搬运不算独立来源，典型坑补同文重发；`scenarios.md` 增 S5/B5；端口文档脚本计数 7→8。**验证**：`check_duplicates.py --json` 多文件冒烟覆盖精确副本、旧文新发（含 attribution_changed）、实质更新 review、同题不同文 distinct；`py_compile` 通过；`evals` golden 仍 18/18、baseline-fail 仍越界。**判定阈值未改（沿用 0.98 / 0.85 规则），无 verdict 规则改写。**
