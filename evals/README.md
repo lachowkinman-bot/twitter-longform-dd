@@ -27,6 +27,7 @@ python3 scripts/check_numbers.py growth --base 53159 --increment 16404 --claimed
 python3 scripts/check_numbers.py coverage --total 53159 --subset 25100 --claimed 92.56
 python3 scripts/check_dates.py --publish 2026-11-08 --event 2026-08-11 --deadline 2026-09-09 --material 2026-08-11
 python3 scripts/archive_urls.py https://example.com/report
+python3 scripts/check_duplicates.py --dir <样本目录> --json
 python3 -m py_compile scripts/*.py
 ```
 
@@ -41,3 +42,4 @@ python3 -m py_compile scripts/*.py
 - **2026-12-14（v1.1.0 建集）**：RED——基线错误产出经 `dd_eval.py` 判定越界（命中率、误报、漏报、溯源完整率同时越界）；实测发现 `dd_eval` 命中率分母包含 `不计` 声明的 bug（golden 满分上限被压至 80% < 90% 基线），已修复为"分母 = 可计声明数"并加越界退出码 1；修复后 golden 全达标、baseline 仍越界。
 - **2026-12-14（v1.1.0 跨模型场景）**：同一合成场景在 2 个模型上抽测——两者均正确触发、实际运行 `extract_claims.py`/`check_numbers.py`（复算 30.86% vs 声明 30.90%、差 0.04pp）、观点句"我觉得…"不进矩阵、`example.com` 404 仅标 `not_found/http_4xx` 存疑且未编造引文。跨模型行为一致，未发现触发或判定漂移。
 - **2026-12-15（evals 补强）**：golden / baseline-fail 由 6 条扩至 **18 条**（覆盖多源绿、单源黄、观点/推测/讽刺不计、Archive 反驳红、时点漂移黄、分母口径黄/红、身份未核/冲突、引用截断/不符、截图不可核、未来材料、缺 URL、同源循环）；`dd_eval.py` 新增 `--json` 机读输出。实测 golden 18/18 全部达标（exit 0）；baseline-fail 命中 13.3%、误报 16.7%、漏报 44.4%、溯源 72.7%（exit 1），检测未失效。
+- **2026-12-15（v1.2.0 重复/旧文新发集成）**：新增 `scripts/check_duplicates.py` 初筛重复/高相似副本/旧文章新发布/实质更新/待复核；SKILL.md 第 0 步与 Gotchas 加入同文重发规则；`validation-rules.md` 明确同正文多账号不算独立多源，典型坑补旧文新发；`scenarios.md` 增 S5/B5。实测：跨目录/多文件冒烟（精确副本、旧文新发、实质更新、待复核均按预期输出）。

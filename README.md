@@ -30,7 +30,7 @@ references/
   portability.md               # 可移植性四级分级（完全可移植 / 需适配 / 主机绑定）
 assets/                        # 六个模板 + CHANGELOG（v0.1 → v1.0 全记录）
 examples/                      # 失败案例（口径偷换漏检）+ 成功案例（快照揭穿时间线矛盾）
-scripts/                       # 7 个纯标准库 Python 脚本
+scripts/                       # 8 个纯标准库 Python 脚本
 tests/portability-test.md      # 降级测试与回归记录
 ```
 

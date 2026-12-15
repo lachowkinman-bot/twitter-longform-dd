@@ -2,6 +2,10 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v1.2.0（2026-12-15）——重复内容/旧文新发识别与独立性规则
+
+> **问题**：同一长文常被多账号、新链接或翻译搬运重发；旧流程没有去重初筛，既可能重复尽调，也可能把同文多账号误当独立多源。**修改**：新增 `scripts/check_duplicates.py`（精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异）；SKILL.md 第 0 步与 Gotchas 增加先跑去重、旧文新发跳过重复核查、仅实质更新继续的规则；`references/validation-rules.md` 明确同正文多账号/新链接/翻译搬运不算独立来源，典型坑补同文重发；`scenarios.md` 增 S5/B5；端口文档脚本计数 7→8。**验证**：`check_duplicates.py --json` 多文件冒烟覆盖精确副本、旧文新发（含 attribution_changed）、实质更新 review、同题不同文 distinct；`py_compile` 通过；`evals` golden 仍 18/18、baseline-fail 仍越界。**判定阈值未改（沿用 0.98 / 0.85 规则），无 verdict 规则改写。**
+
 ## v1.1.1（2026-12-15）——evals 补强与机读输出
 
 > **问题**：v1.1.0 的 golden/baseline 仅 6 条，覆盖面不足；`dd_eval.py` 仅输出文本，难以接入自动化评测。**修改**：golden / baseline-fail 扩至 18 条，覆盖多源绿、单源黄、观点/推测/讽刺不计、Archive 反驳红、时点漂移黄、分母口径黄/红、身份未核/冲突、引用截断/不符、截图不可核、未来材料、缺 URL、同源循环；`dd_eval.py` 新增 `--json` 机读输出（指标 + 明细 + all_ok）；`scenarios.md` 每类补 1 个场景（S4/N4/B4/M4）；`evals/README.md` 更新跑法与历史。**验证**：golden 18/18 全部达标（exit 0）；baseline-fail 命中 13.3%、误报 16.7%、漏报 44.4%、溯源 72.7%（exit 1），检测仍有效。无规则/判定阈值改动。

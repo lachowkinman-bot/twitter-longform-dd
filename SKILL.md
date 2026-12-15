@@ -2,7 +2,7 @@
 name: twitter-longform-dd
 description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大，包括 fact-check、辟谣求证、来源溯源、作者身份与传播异常评估；用户发来推文链接或截图要求判断真假、可信度或"尽调"时适用。纯观点、玩梗、讽刺文本不据此判真假（仅记可信度观察）。
 compatibility: >-
-  必需 Python ≥3.8（scripts/ 七脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
+  必需 Python ≥3.8（scripts/ 八脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
   缺失时按 references/portability-and-environment.md 降级；运行时以 scripts/probe.py 探测为准。
 metadata:
   requires:
@@ -28,7 +28,7 @@ metadata:
 ## 核心循环（0→6；每步先跑脚本，语义判断由你补）
 
 ### 0 建档
-先运行 `scripts/probe.py`，经 `scripts/present.py probe <文件或->` 压缩为档位摘要贴进报告头，填 `assets/host-env-checklist.md`；`blocking` 非空则停脚本化步骤按补装指引处理（档位/降级细节见 `references/portability-and-environment.md`）。收四类输入：推文本体（链接/截图/粘贴文本，截图必须看图核字）、作者账号、传播数据、用户具体问题。材料不全就按现有材料做，并在待补证清单列缺口。
+先运行 `scripts/probe.py`，经 `scripts/present.py probe <文件或->` 压缩为档位摘要贴进报告头，填 `assets/host-env-checklist.md`；`blocking` 非空则停脚本化步骤按补装指引处理（档位/降级细节见 `references/portability-and-environment.md`）。收四类输入：推文本体（链接/截图/粘贴文本，截图必须看图核字）、作者账号、传播数据、用户具体问题。材料不全就按现有材料做，并在待补证清单列缺口。若提供多篇/多账号文本或同一文章的新链接，先运行 `scripts/check_duplicates.py`：同正文仅元数据变化 → 标「旧文章新发布」、引用原核查不重复全量核查；有新增事实才按更新处理；重复正文不得当独立来源。
 
 ### 1 拆解
 运行 `scripts/extract_claims.py --file <原文文本>` 拿 URL/数字/日期/@提及清单，再语义归类为原子声明（数字/统计、事件陈述、引用转述、因果推断、身份自述），填 `assets/claim-decomposition.md`。一句多数字拆多条（如增量、增幅各一条）；观点句、情绪句不进表。
@@ -80,6 +80,7 @@ metadata:
 - **先复算后追问口径**：增幅/覆盖率/合计先跑脚本对账，再问分母是谁；子集冒充全量、算术不符单独点名。
 - **旧闻新发先看时间**：必跑 `check_dates.py` 比三时点；时效失真先标黄，再谈内容真假。
 - **凭证脱敏**：原文含账号/密码/cookie/token/订阅链接/服务器密钥时，报告与数据文件只描述类型与位置，绝不复录原值。
+- **重复/旧文新发先检**：多账号或新链接同文先跑 `scripts/check_duplicates.py`；同正文换 URL/时间/作者只标「旧文章新发布」并跳过重复核查，不算独立多源；仅新增数字/事实/章节的 `update_review` 才按实质更新继续核查，边界不自动跳过。
 
 ## 可复用脚本（scripts/）
 
@@ -90,6 +91,7 @@ metadata:
 | `scripts/probe.py` | 0 启动 | 主机能力探测 → 结构化 JSON（档位/降级/blocking）；`--simulate` 供降级测试 |
 | `scripts/present.py` | 0 启动后 | 把 probe JSON 压缩为档位摘要，省上下文 |
 | `scripts/extract_claims.py` | 1 拆解 | 机械提取 URL/数字/日期/@提及 → JSON，LLM 只做语义归类 |
+| `scripts/check_duplicates.py` | 0/1 拆解前 | 多篇同文比对：精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异（只初筛） |
 | `scripts/archive_urls.py` | 2 溯源 | 为目标链接生成 Archive 快照查询 URL（只生成，不抓取） |
 | `scripts/check_numbers.py` | 3 验证 | 增幅/覆盖率复算 + 分母口径警告，防子集冒充全量 |
 | `scripts/check_dates.py` | 3 验证 | 三时点机械比对 → JSON + 建议判定，防旧闻新发 |
