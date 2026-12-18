@@ -1,5 +1,8 @@
 # twitter-longform-dd
 
+> **关键词 / 检索**：X/Twitter longform **fact-check** · **due diligence (DD)** · OSINT source traceability · evidence URL verification · red/yellow/green flags · **reuse-oriented due diligence** · reuse cards · ontology graph · skill distillation · Agent Skill（Claude Code / Codex / OpenCode 兼容）
+> **协议**：**Apache-2.0**（[`LICENSE`](LICENSE) / [`NOTICE`](NOTICE)）；非作者本人分发、修改、再发布或商用，必须在 README、界面或随附文档中**明显注明作者 `lachowkinman-bot` 与仓库链接**并保留 NOTICE 全文。
+
 对推特长文（X 长文、Article、推文串、截图转述）做**可溯源尽调**的技能：拆解事实声明并逐条溯源，交叉验证引用来源、Archive 快照与时间线，复算数字口径，评估账号可信度与传播异常，输出带证据链的验证结论、红旗分级（红/黄/绿）与待补证清单。批量/长期运行时附带去重、交接、定期 review-revision 与溯源 Evals。
 
 ## 安装
@@ -25,14 +28,16 @@ cp -r twitter-longform-dd <项目>/.agents/skills/
 SKILL.md                       # 主工作流 + 主机要求与可移植性声明 + 降级路由（精简版）
 references/
   validation-rules.md          # 验证对象五类 / 证据源八项 / 交叉验证矩阵 / 红旗分级 / 典型坑 / 反例边界
+  reuse-v2-workflow.md         # 复用导向尽调 v2：S0–S9 流水线 / reuse-v1 契约 / 许可红线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛
   iteration-rules.md           # 迭代规则（触发 T1–T7 / 指标基线 / 变更流程 / 版本回滚 / 节奏）
   operations-cadence.md        # 批量/长期运行节奏：去重入队、交接、review-revision、溯源 Evals、技能迭代
   portability-and-environment.md  # 能力探测 / 三档降级矩阵 / 凭证边界 / 可移植性分级
   portability.md               # 可移植性四级分级（完全可移植 / 需适配 / 主机绑定）
-assets/                        # 模板 + CHANGELOG（v0.1 → v1.3.0 全记录）
+assets/                        # 模板 + CHANGELOG（v0.1 → v2.0.1 全记录）
 examples/                      # 失败案例（口径偷换漏检）+ 成功案例（快照揭穿时间线矛盾）
-scripts/                       # 9 个纯标准库 Python 脚本（只读、无第三方包）
-evals/                         # golden / baseline-fail / traceability golden+fail 用例、场景与运行说明
+scripts/                       # 10 个纯标准库 Python 脚本（只读、无第三方包）
+evals/                         # golden / baseline-fail / traceability / reuse golden+fail 用例、场景与运行说明
+LICENSE / NOTICE               # Apache-2.0 全文；作者署名与非作者分发/商用署名要求
 tests/portability-test.md      # 降级测试与回归记录
 ```
 
@@ -61,7 +66,17 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-当前 **v2.0.0**（2026-12-18）：新增复用导向尽调 v2 集成——`check_reuse.py`（reuse-v1/triage-v1 确定性校验与许可红线）、`references/reuse-v2-workflow.md`（S0–S9 流水线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛）、`evals/cases-reuse-{golden,fail}.json`；v1 判定与阈值未改。此前：v1.3.1 修正 Windows compileall 文档命令；v1.3.0 批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例；v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集。历史：v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
+当前 **v2.0.1**（2026-12-18）：许可/署名与可检索性同步——新增 `LICENSE`（Apache-2.0）与 `NOTICE`（非作者分发/商用须明显署名 `lachowkinman-bot` 与仓库链接）、SKILL.md 增 `license: Apache-2.0` 与中英文检索/触发描述、README/仓库 description/topics 同步；无规则/判定变更。
+
+- **v2.0.0**（2026-12-18）：复用导向尽调 v2 集成——`check_reuse.py`（reuse-v1/triage-v1 确定性校验与许可红线）、`references/reuse-v2-workflow.md`（S0–S9 流水线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛）、`evals/cases-reuse-{golden,fail}.json`；v1 判定与阈值未改。
+- 此前：v1.3.1 修正 Windows compileall 文档命令；v1.3.0 批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例；v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
+
+## 许可与署名（Apache-2.0）
+
+- 本仓库依 **Apache License, Version 2.0** 授权：见 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)；仓库：https://github.com/lachowkinman-bot/twitter-longform-dd 。
+- **非作者本人（含公司、组织、机构或个人）分发、修改、再发布或商业使用**：必须在 README、产品界面、服务说明或随附文档中**明显注明出处、作者署名 `lachowkinman-bot` 与仓库链接**，并保留 `NOTICE` 全文。仅写 "Apache-2.0" 或「开源授权」不足以满足要求。
+  - 建议格式：`Based on twitter-longform-dd by lachowkinman-bot (https://github.com/lachowkinman-bot/twitter-longform-dd)` 或「本产品基于 lachowkinman-bot 的 twitter-longform-dd 开发」。
+- 由 `longform-to-skill` v1.4.7（Apache-2.0，lachowkinman-bot，https://github.com/lachowkinman-bot/longform-to-skill ）生成的衍生技能须同时保留其 NOTICE 全文；源文章默认版权保护（复用卡 `reference_only` / `unknown_needs_check`，不自动授予商用）。
 
 ## 纪律
 

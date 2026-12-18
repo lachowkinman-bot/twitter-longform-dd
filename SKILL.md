@@ -1,6 +1,7 @@
 ---
 name: twitter-longform-dd
-description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大，包括 fact-check、辟谣求证、来源溯源、作者身份与传播异常评估；用户发来推文链接或截图要求判断真假、可信度或"尽调"时适用。纯观点、玩梗、讽刺文本不据此判真假（仅记可信度观察）。批量/长期运行或复用导向尽调（沉淀可复用方法论、代码资产、Skill 候选、许可边界、本体图谱与组合）亦适用。
+description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大，包括 fact-check、辟谣求证、来源溯源、作者身份与传播异常评估；用户发来推文链接或截图要求判断真假、可信度或"尽调"时适用。纯观点、玩梗、讽刺文本不据此判真假（仅记可信度观察）。批量/长期运行或复用导向尽调（沉淀可复用方法论、代码资产、Skill 候选、许可边界、本体图谱与组合）亦适用。English: X/Twitter longform fact-check and reuse-oriented due diligence (source traceability, evidence URL verification, red/yellow/green flags, reuse cards, ontology graph, skill distillation; Apache-2.0; attribution required for non-author distribution or commercial use).
+license: Apache-2.0
 compatibility: >-
   必需 Python ≥3.8（scripts/ 十脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
   缺失时按 references/portability-and-environment.md 降级；运行时以 scripts/probe.py 探测为准。
@@ -113,3 +114,9 @@ metadata:
 ## 评测与迭代
 
 改本文、规则或脚本前，先跑 `evals/`：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界（若不再越界说明检测失效）；触发与负样本场景见 `evals/scenarios.md`。新增异常模式先加用例再改规则，流程与阈值见 `references/iteration-rules.md`。版本变更记入 `assets/CHANGELOG.md`。
+
+## 许可与署名（Apache-2.0）
+
+- 本技能依 **Apache License 2.0** 授权（见仓库 `LICENSE` 与 `NOTICE`；仓库 https://github.com/lachowkinman-bot/twitter-longform-dd ）。
+- **非作者本人（公司/组织/个人）分发、修改、再发布或商用**：必须在 README / 产品界面 / 服务说明 / 随附文档中明显注明出处、作者署名与仓库链接，并保留 `NOTICE` 全文；仅写 "Apache-2.0" 或「开源授权」不足以满足要求。建议署名：`Based on twitter-longform-dd by lachowkinman-bot (https://github.com/lachowkinman-bot/twitter-longform-dd)` 或「本产品基于 lachowkinman-bot 的 twitter-longform-dd 开发」。
+- 由 `longform-to-skill` v1.4.7（Apache-2.0，lachowkinman-bot）生成的衍生技能须同时保留其 NOTICE 全文；源文章默认版权保护（复用卡仅 `reference_only` / `unknown_needs_check`，不自动授予商用）。

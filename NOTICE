@@ -1,0 +1,29 @@
+twitter-longform-dd
+Copyright 2026 lachowkinman-bot (WenMoo)
+
+本作品依 Apache License, Version 2.0 授权；授权全文见本仓库 LICENSE 文件
+（https://www.apache.org/licenses/LICENSE-2.0）。
+
+商用与分发署名要求
+------------------
+依 Apache License 2.0 第 4 条 (c)、(d) 项及本 NOTICE：任何「非作者本人」（含公司、组织、
+机构或个人）分发、修改、再发布本作品或其衍生作品，或将其用于商业用途时，必须在
+README、产品界面、服务说明或随附文档中**明显注明出处、作者署名与仓库链接**，
+并保留本 NOTICE 的完整内容。
+
+建议署名格式（任选其一，必须包含作者名与仓库链接）：
+  "Based on twitter-longform-dd by lachowkinman-bot
+   (https://github.com/lachowkinman-bot/twitter-longform-dd)"
+  「本产品基于 lachowkinman-bot 的 twitter-longform-dd 开发」
+  "本作品改编自 twitter-longform-dd © 2026 lachowkinman-bot，依 Apache-2.0 授权"
+
+仅以「Apache-2.0」或「开源授权」概括不足以满足本要求：必须指向作者本人与仓库链接。
+非商业使用（含研究、教学、评估）同样应保留本 NOTICE 与署名。
+
+上游/关联组件
+-------------
+- 复用导向 v2 蒸馏流水线参考 longform-to-skill v1.4.7（Apache-2.0，作者 lachowkinman-bot，
+  https://github.com/lachowkinman-bot/longform-to-skill）；本仓库不包含其代码，相关流程见
+  references/reuse-v2-workflow.md；若分发由其生成的衍生技能，须同时保留其 NOTICE 全文。
+- 本技能仅提供规则、校验脚本与模板，不包含受版权保护的原帖全文；用户提供材料与生成报告的
+  权利状态由使用者自行承担。

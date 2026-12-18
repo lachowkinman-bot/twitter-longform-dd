@@ -2,6 +2,10 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.0.1（2026-12-18）—— 许可/署名、README/description 检索同步
+
+> **问题**：仓库缺 LICENSE/NOTICE（GitHub licenseInfo=null、无 topics、description 停留在 v1「7 个脚本」），README/SKILL 描述对复用导向 v2 与英文检索词体现不足，非作者分发/商用的署名要求未显式写明。**修改**：新增 `LICENSE`（Apache-2.0 全文）与 `NOTICE`（作者 `lachowkinman-bot (WenMoo)`；非作者分发/商用须在 README/界面/随附文件明显署名并保留 NOTICE 全文）；SKILL.md frontmatter 增 `license: Apache-2.0`，description 补英文检索/触发关键词，正文增「许可与署名（Apache-2.0）」；README 增关键词/检索头、许可署名节、修正脚本计数（9→10）与重复历史；`gh repo edit` 更新仓库 description（含 fact-check / reuse-oriented DD / Agent Skill / Apache-2.0）与 topics。**验证**：`dd_eval` golden 18/18 exit0、baseline-fail exit1；traceability golden exit0 / fail exit1；`check_reuse` golden 2/2 exit0 / fail 0/8 exit1；`compileall` exit0；`gh repo view` licenseInfo=Apache-2.0、topics/description 已更新；`git status` 干净且 ahead origin/main=0。**范围/回滚**：无规则/脚本/判定变更，纯文档/元数据/许可声明。
+
 ## v2.0.0（2026-12-18）—— 复用导向尽调 v2 集成
 
 > **问题**：批量尽调只回答「真假/可信度」，缺少系统沉淀：可复用方法论/代码资产/Skill 候选/许可边界/本体图谱与互补组合；且缺少面向 reuse-v1 契约的确定性校验器（许可红线：commercial_ok 必须白名单 + LICENSE 原文证据）。**修改**：新增 `scripts/check_reuse.py`（reuse-v1/triage-v1 字段/枚举/source_spans/ontology 无悬挂/triage↔reuse 一致性/许可红线校验；`--dir --triage-dir`、`--bundle`、`--json`；退出码 1）；新增 `evals/cases-reuse-golden.json`（2 条合规：reference_only 与带 MIT 原文证据的 commercial_ok）与 `evals/cases-reuse-fail.json`（8 条违规：GPL 标 commercial_ok、证据过短、坏 span、坏 source_hash、悬挂关系、triage 不一致、缺 summary、allowed_use 非法）；新增 `references/reuse-v2-workflow.md`（S0–S9 流水线、reuse-v1/triage-v1 契约、许可红线、7 区块卡、token 纪律、图谱/组合、Skill 蒸馏与 A/B 门槛、失败回滚）；SKILL.md/README/portability 脚本计数 9→10 并接入路由；evals/README 增用例与跑法。**验证**：`check_reuse.py --bundle cases-reuse-golden.json` → 2/2 exit 0；`--bundle cases-reuse-fail.json` → 0/8 exit 1；真实库 566 份 reuse JSON + triage → `REUSE_CHECK_OK 566/566`；`dd_eval.py` golden 18/18 exit 0、baseline-fail 仍越界 exit 1；`check_traceability.py` golden exit 0 / fail exit 1；`python -m compileall -q scripts` exit 0。**范围/回滚**：不改 v1 红/黄/绿判定与既有 verdict；纯增校验器/参考文档/评测用例；若回归失败，回滚本条并追加说明。
