@@ -1,0 +1,891 @@
+[
+ {
+  "name": "fail-commercial-ok-gpl",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "GPL-3.0",
+     "license_evidence": "GPL 仓库 LICENSE",
+     "commercial_use": "commercial_ok",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-commercial-ok-short-evidence",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "MIT",
+     "license_evidence": "x",
+     "commercial_use": "commercial_ok",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-bad-span",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L20-L10"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "NOASSERTION",
+     "license_evidence": "文章未给出 LICENSE 原文 → unknown",
+     "commercial_use": "unknown",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-bad-source-hash",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:xyz",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "NOASSERTION",
+     "license_evidence": "文章未给出 LICENSE 原文 → unknown",
+     "commercial_use": "unknown",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-dangling-relation",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "NOASSERTION",
+     "license_evidence": "文章未给出 LICENSE 原文 → unknown",
+     "commercial_use": "unknown",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:missing",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-triage-mismatch",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "NOASSERTION",
+     "license_evidence": "文章未给出 LICENSE 原文 → unknown",
+     "commercial_use": "unknown",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 2,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-missing-summary",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "reference_only",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "NOASSERTION",
+     "license_evidence": "文章未给出 LICENSE 原文 → unknown",
+     "commercial_use": "unknown",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ },
+ {
+  "name": "fail-bad-allowed-use",
+  "reuse": {
+   "idx": "999",
+   "schema_version": "reuse-v1",
+   "source_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "triage": {
+    "value_score": 4,
+    "skill_candidate": "high",
+    "depth": "skill"
+   },
+   "summary": {
+    "one_liner": "示例复用卡：一段可核对的摘要。",
+    "verification_status": "UNASSESSED",
+    "risk_flags": [
+     "示例"
+    ]
+   },
+   "methods": [
+    {
+     "id": "M1",
+     "name": "三步示例法",
+     "steps": [
+      "第一步",
+      "第二步",
+      "第三步"
+     ],
+     "completion_signal": "三步完成且产物可核对",
+     "source_spans": [
+      "L12-L18"
+     ],
+     "evidence_refs": [],
+     "allowed_use": "free",
+     "confidence": "medium"
+    }
+   ],
+   "code_assets": [
+    {
+     "id": "A1",
+     "name": "示例仓库",
+     "kind": "repo",
+     "source_url": "https://github.com/example/demo",
+     "license": "NOASSERTION",
+     "license_evidence": "文章未给出 LICENSE 原文 → unknown",
+     "commercial_use": "unknown",
+     "notice_required": false,
+     "effort": "S"
+    }
+   ],
+   "app_blueprints": [],
+   "skill_candidates": [
+    {
+     "id": "K1",
+     "name": "demo-skill",
+     "type": "A",
+     "priority": 1,
+     "longform_to_skill": "hold",
+     "scope_warning": false,
+     "reason": "示例候选"
+    }
+   ],
+   "reusable_logic": [
+    {
+     "id": "R1",
+     "kind": "action_plan",
+     "summary": "先查证再下结论的示例逻辑",
+     "allowed_use": "reference_only",
+     "source_spans": [
+      "L20"
+     ]
+    }
+   ],
+   "combinations": [],
+   "ontology": {
+    "entities": [
+     {
+      "id": "entity:method:three-step-demo",
+      "type": "Method",
+      "name": "三步示例法"
+     }
+    ],
+    "relations": [
+     {
+      "from": "entity:method:three-step-demo",
+      "type": "requires",
+      "to": "entity:method:three-step-demo",
+      "evidence_refs": [
+       "L12"
+      ],
+      "confidence": "medium"
+     }
+    ]
+   },
+   "unverified": [
+    "示例未核项"
+   ]
+  },
+  "triage": {
+   "schema_version": "triage-v1",
+   "idx": "999",
+   "content_type": "methodology",
+   "reuse_value": 4,
+   "skill_candidate": "high",
+   "priority": 1,
+   "depth": "skill",
+   "candidate_items": [
+    "示例方法"
+   ],
+   "uncertain": false,
+   "reason": "示例用例"
+  }
+ }
+]

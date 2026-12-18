@@ -49,10 +49,11 @@ tests/portability-test.md      # 降级测试与回归记录
 | `present.py` | 上游 JSON → 紧凑摘要（压缩进上下文的 token） |
 | `check_duplicates.py` | 重复/旧文新发/实质更新初筛：精确副本、高相似副本、旧文章新发布、实质更新、待复核 |
 | `check_traceability.py` | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1） |
+| `check_reuse.py` | 复用导向 v2 校验：reuse-v1/triage-v1 字段与许可红线（commercial_ok 必白名单+LICENSE 原文证据）、source_spans、ontology 无悬挂；`--dir/--triage-dir/--bundle` |
 
 ## 评测
 
-改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`python -m compileall -q scripts` 通过。
+改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`cases-reuse-golden.json` 应退出 0，`cases-reuse-fail.json` 应退出 1；`python -m compileall -q scripts` 通过。
 
 ## 可移植性
 
@@ -60,7 +61,7 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-当前 **v1.3.1**（2026-12-15）：v1.3.0 批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例；v1.3.1 修正 Windows 下 `py_compile scripts/*.py` 通配符不可展开的文档命令（改用 `python -m compileall -q scripts`），无逻辑变更。历史：v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
+当前 **v2.0.0**（2026-12-18）：新增复用导向尽调 v2 集成——`check_reuse.py`（reuse-v1/triage-v1 确定性校验与许可红线）、`references/reuse-v2-workflow.md`（S0–S9 流水线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛）、`evals/cases-reuse-{golden,fail}.json`；v1 判定与阈值未改。此前：v1.3.1 修正 Windows compileall 文档命令；v1.3.0 批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例；v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集。历史：v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
 
 ## 纪律
 

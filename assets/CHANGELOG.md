@@ -2,6 +2,10 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.0.0（2026-12-18）—— 复用导向尽调 v2 集成
+
+> **问题**：批量尽调只回答「真假/可信度」，缺少系统沉淀：可复用方法论/代码资产/Skill 候选/许可边界/本体图谱与互补组合；且缺少面向 reuse-v1 契约的确定性校验器（许可红线：commercial_ok 必须白名单 + LICENSE 原文证据）。**修改**：新增 `scripts/check_reuse.py`（reuse-v1/triage-v1 字段/枚举/source_spans/ontology 无悬挂/triage↔reuse 一致性/许可红线校验；`--dir --triage-dir`、`--bundle`、`--json`；退出码 1）；新增 `evals/cases-reuse-golden.json`（2 条合规：reference_only 与带 MIT 原文证据的 commercial_ok）与 `evals/cases-reuse-fail.json`（8 条违规：GPL 标 commercial_ok、证据过短、坏 span、坏 source_hash、悬挂关系、triage 不一致、缺 summary、allowed_use 非法）；新增 `references/reuse-v2-workflow.md`（S0–S9 流水线、reuse-v1/triage-v1 契约、许可红线、7 区块卡、token 纪律、图谱/组合、Skill 蒸馏与 A/B 门槛、失败回滚）；SKILL.md/README/portability 脚本计数 9→10 并接入路由；evals/README 增用例与跑法。**验证**：`check_reuse.py --bundle cases-reuse-golden.json` → 2/2 exit 0；`--bundle cases-reuse-fail.json` → 0/8 exit 1；真实库 566 份 reuse JSON + triage → `REUSE_CHECK_OK 566/566`；`dd_eval.py` golden 18/18 exit 0、baseline-fail 仍越界 exit 1；`check_traceability.py` golden exit 0 / fail exit 1；`python -m compileall -q scripts` exit 0。**范围/回滚**：不改 v1 红/黄/绿判定与既有 verdict；纯增校验器/参考文档/评测用例；若回归失败，回滚本条并追加说明。
+
 ## v1.3.1（2026-12-15）——Windows 评测命令兼容修补
 
 > **问题**：v1.3.0 的文档/evals 命令写 `python -m py_compile scripts/*.py`；在 Windows PowerShell/`python.exe` 下不会展开 `*` 通配符，实测报 `[Errno 22] Invalid argument: 'scripts/*.py'`（exit 1）。**修改**：README、`evals/README.md`、`references/operations-cadence.md` 统一改为跨平台 `python -m compileall -q scripts`；无脚本/规则/判定变更。**验证**：`python -m compileall -q scripts` exit 0；`dd_eval.py` golden exit 0 / baseline-fail exit 1；`check_traceability.py` golden exit 0 / fail exit 1；`git status` 干净并推送 GitHub。
