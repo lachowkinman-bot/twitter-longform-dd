@@ -2,6 +2,13 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.1.0（2026-12-22）—— 全盘复盘与 Goal 收口集成
+
+> **问题**：真实全量运行（418 份可见报告的`全盘复盘`）沉淀了冻结 manifest、T1–T4 分层、scorecards、双盲校准、H1–H10/负样本/30 条抽检、fresh-context 独立评审、漂移再冻结与不变量式 Goal 验收等一整套可复用方法，但技能只有单篇/v1 批量/v2 复用链路，缺"整体质量结论"这一层，也没有确定性校验器。
+> **修改**：新增方法论文档 `references/overall-review.md`（冻结/分层/评分/校准/负样本/独立评审/再冻结/Goal 收口原则）；新增 `scripts/check_overall.py`（五件产物不变量校验：分层与去重对账、scorecard 覆盖/字段/真值语义、营销占比复算、分布合计=N、校准复算与阈值、H1–H10/rubric/负样本/抽检、报告章节与披露；`--dir/--bundle`，exit 1）；新增 `evals/cases-overall-golden.json` 与 `evals/cases-overall-fail.json`；SKILL.md description 增全盘复盘触发词、脚本表/参考表/Gotchas 各增一条，compatibility 脚本计数 10→11；README/evals README 同步。
+> **验证**：`check_overall.py --bundle cases-overall-golden.json` → `BUNDLE_OK 1/1` exit 0；`--bundle cases-overall-fail.json` → 9 个负样本全部被捕获 `BUNDLE_OK 9/9`；真实 `全盘复盘/` 目录 `OVERALL_CHECK OK | failures=0 | main_rows=406 truth_total=1700`；`dd_eval` golden 18/18 exit0、baseline-fail exit1；traceability golden exit0 / fail exit1；`check_reuse` golden 2/2 exit0 / fail 0/8 exit1；`compileall` exit0。
+> **范围/回滚**：只新增脚本/评测/文档与触发描述；v1 判定、阈值、既有脚本行为未改（可回滚到 v2.0.1，不影响既有产物）。
+
 ## v2.0.1（2026-12-18）—— 许可/署名、README/description 检索同步
 
 > **问题**：仓库缺 LICENSE/NOTICE（GitHub licenseInfo=null、无 topics、description 停留在 v1「7 个脚本」），README/SKILL 描述对复用导向 v2 与英文检索词体现不足，非作者分发/商用的署名要求未显式写明。**修改**：新增 `LICENSE`（Apache-2.0 全文）与 `NOTICE`（作者 `lachowkinman-bot (WenMoo)`；非作者分发/商用须在 README/界面/随附文件明显署名并保留 NOTICE 全文）；SKILL.md frontmatter 增 `license: Apache-2.0`，description 补英文检索/触发关键词，正文增「许可与署名（Apache-2.0）」；README 增关键词/检索头、许可署名节、修正脚本计数（9→10）与重复历史；`gh repo edit` 更新仓库 description（含 fact-check / reuse-oriented DD / Agent Skill / Apache-2.0）与 topics。**验证**：`dd_eval` golden 18/18 exit0、baseline-fail exit1；traceability golden exit0 / fail exit1；`check_reuse` golden 2/2 exit0 / fail 0/8 exit1；`compileall` exit0；`gh repo view` licenseInfo=Apache-2.0、topics/description 已更新；`git status` 干净且 ahead origin/main=0。**范围/回滚**：无规则/脚本/判定变更，纯文档/元数据/许可声明。

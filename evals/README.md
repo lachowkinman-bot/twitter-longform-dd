@@ -13,6 +13,8 @@
 | `cases-traceability-fail.json` | 溯源评估违规用例（决定性裁定无证据、证据访问失败、缺访问状态、重复 claim_id），`check_traceability.py` 应退出 1 |
 | `cases-reuse-golden.json` | 复用导向 v2 合规用例（2 条：版权默认 reference_only；带 MIT LICENSE 原文证据的 commercial_ok），`check_reuse.py --bundle` 应退出 0 |
 | `cases-reuse-fail.json` | 复用导向 v2 违规用例（8 条：GPL 标 commercial_ok、证据过短、坏 span、坏 source_hash、悬挂关系、triage 不一致、缺 summary、allowed_use 非法），应退出 1 |
+| `cases-overall-golden.json` | 全盘复盘合规用例（合成 5 份可见报告 = T1/T2/T3/T4 + 1 重复成员；408/406 式对账、T3 `NOT_ASSESSABLE`、营销占比可复算、校准 25 单元×4 维可复算、H1–H10/rubric/负样本/抽检齐全），`check_overall.py --bundle` 应 `BUNDLE_OK` |
+| `cases-overall-fail.json` | 全盘复盘负样本（9 条：漏报告、重复算两次、T3 写虚假、高档成果无外部证据、营销比例算错、高档可落地无步骤依据、结论无证据引用、分布合计≠N、主题支撑<3）；每条都必须被 `check_overall.py` 捕获 |
 
 ## 运行
 
@@ -24,6 +26,8 @@ python3 scripts/check_traceability.py evals/cases-traceability-golden.json  # �
 python3 scripts/check_traceability.py evals/cases-traceability-fail.json    # 期望：硬违规，退出码 1
 python3 scripts/check_reuse.py --bundle evals/cases-reuse-golden.json       # 期望：BUNDLE_OK 2/2，退出码 0
 python3 scripts/check_reuse.py --bundle evals/cases-reuse-fail.json         # 期望：BUNDLE_FAIL 0/8，退出码 1
+python3 scripts/check_overall.py --bundle evals/cases-overall-golden.json   # 期望：BUNDLE_OK 1/1，退出码 0
+python3 scripts/check_overall.py --bundle evals/cases-overall-fail.json     # 期望：9 个负样本全部被捕获，BUNDLE_OK 9/9
 ```
 
 脚本冒烟（改脚本后必跑）：
@@ -47,6 +51,8 @@ python -m compileall -q scripts
 3. 场景测试（`scenarios.md`）用新会话/子代理执行：正例应触发且产出带证据矩阵；不应触发例不得套用尽调流程；缺材料例应输出待补证而非编造结论。
 
 ## 历史记录
+
+- **2026-12-22（v2.1.0 全盘复盘集成）**：新增 `scripts/check_overall.py`（五件产物不变量校验）与 `cases-overall-golden.json` / `cases-overall-fail.json`（golden 合成 5 报告用例 1/1 `BUNDLE_OK`；fail 9 条负样本全部被捕获：漏报告、重复计两次、T3 写虚假、高档成果无外部证据、营销比例算错、高档可落地无步骤依据、结论无引用、分布合计≠N、主题支撑<3）。用真实 418 份报告的 `全盘复盘/` 目录冒烟：`OVERALL_CHECK OK | failures=0 | main_rows=406 truth_total=1700`。
 
 - **2026-12-14（v1.1.0 建集）**：RED——基线错误产出经 `dd_eval.py` 判定越界（命中率、误报、漏报、溯源完整率同时越界）；实测发现 `dd_eval` 命中率分母包含 `不计` 声明的 bug（golden 满分上限被压至 80% < 90% 基线），已修复为"分母 = 可计声明数"并加越界退出码 1；修复后 golden 全达标、baseline 仍越界。
 - **2026-12-14（v1.1.0 跨模型场景）**：同一合成场景在 2 个模型上抽测——两者均正确触发、实际运行 `extract_claims.py`/`check_numbers.py`（复算 30.86% vs 声明 30.90%、差 0.04pp）、观点句"我觉得…"不进矩阵、`example.com` 404 仅标 `not_found/http_4xx` 存疑且未编造引文。跨模型行为一致，未发现触发或判定漂移。

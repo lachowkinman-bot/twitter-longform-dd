@@ -1,9 +1,9 @@
 # twitter-longform-dd
 
-> **关键词 / 检索**：X/Twitter longform **fact-check** · **due diligence (DD)** · OSINT source traceability · evidence URL verification · red/yellow/green flags · **reuse-oriented due diligence** · reuse cards · ontology graph · skill distillation · Agent Skill（Claude Code / Codex / OpenCode 兼容）
+> **关键词 / 检索**：X/Twitter longform **fact-check** · **due diligence (DD)** · OSINT source traceability · evidence URL verification · red/yellow/green flags · **reuse-oriented due diligence** · reuse cards · ontology graph · skill distillation · **overall review** · scorecards · calibration · acceptance gates · Agent Skill（Claude Code / Codex / OpenCode 兼容）
 > **协议**：**Apache-2.0**（[`LICENSE`](LICENSE) / [`NOTICE`](NOTICE)）；非作者本人分发、修改、再发布或商用，必须在 README、界面或随附文档中**明显注明作者 `lachowkinman-bot` 与仓库链接**并保留 NOTICE 全文。
 
-对推特长文（X 长文、Article、推文串、截图转述）做**可溯源尽调**的技能：拆解事实声明并逐条溯源，交叉验证引用来源、Archive 快照与时间线，复算数字口径，评估账号可信度与传播异常，输出带证据链的验证结论、红旗分级（红/黄/绿）与待补证清单。批量/长期运行时附带去重、交接、定期 review-revision 与溯源 Evals。
+对推特长文（X 长文、Article、推文串、截图转述）做**可溯源尽调**的技能：拆解事实声明并逐条溯源，交叉验证引用来源、Archive 快照与时间线，复算数字口径，评估账号可信度与传播异常，输出带证据链的验证结论、红旗分级（红/黄/绿）与待补证清单。批量/长期运行时附带去重、交接、定期 review-revision 与溯源 Evals；库达到阶段性全量时可做**全盘复盘**（冻结 manifest、T1–T4 分层评分、校准一致性、H1–H10 验收与 Goal 收口）。
 
 ## 安装
 
@@ -29,14 +29,15 @@ SKILL.md                       # 主工作流 + 主机要求与可移植性声�
 references/
   validation-rules.md          # 验证对象五类 / 证据源八项 / 交叉验证矩阵 / 红旗分级 / 典型坑 / 反例边界
   reuse-v2-workflow.md         # 复用导向尽调 v2：S0–S9 流水线 / reuse-v1 契约 / 许可红线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛
+  overall-review.md            # 全盘复盘与 Goal 收口：冻结 manifest / T1–T4 分层 / scorecards / 校准 / H1–H10 / 负样本 / 独立评审 / 再冻结
   iteration-rules.md           # 迭代规则（触发 T1–T7 / 指标基线 / 变更流程 / 版本回滚 / 节奏）
   operations-cadence.md        # 批量/长期运行节奏：去重入队、交接、review-revision、溯源 Evals、技能迭代
   portability-and-environment.md  # 能力探测 / 三档降级矩阵 / 凭证边界 / 可移植性分级
   portability.md               # 可移植性四级分级（完全可移植 / 需适配 / 主机绑定）
 assets/                        # 模板 + CHANGELOG（v0.1 → v2.0.1 全记录）
 examples/                      # 失败案例（口径偷换漏检）+ 成功案例（快照揭穿时间线矛盾）
-scripts/                       # 10 个纯标准库 Python 脚本（只读、无第三方包）
-evals/                         # golden / baseline-fail / traceability / reuse golden+fail 用例、场景与运行说明
+scripts/                       # 11 个纯标准库 Python 脚本（只读、无第三方包）
+evals/                         # golden / baseline-fail / traceability / reuse / overall golden+fail 用例、场景与运行说明
 LICENSE / NOTICE               # Apache-2.0 全文；作者署名与非作者分发/商用署名要求
 tests/portability-test.md      # 降级测试与回归记录
 ```
@@ -55,10 +56,11 @@ tests/portability-test.md      # 降级测试与回归记录
 | `check_duplicates.py` | 重复/旧文新发/实质更新初筛：精确副本、高相似副本、旧文章新发布、实质更新、待复核 |
 | `check_traceability.py` | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1） |
 | `check_reuse.py` | 复用导向 v2 校验：reuse-v1/triage-v1 字段与许可红线（commercial_ok 必白名单+LICENSE 原文证据）、source_spans、ontology 无悬挂；`--dir/--triage-dir/--bundle` |
+| `check_overall.py` | 全盘复盘五件产物不变量校验：分层/去重对账、scorecard 覆盖与真值语义、营销占比复算、分布合计、校准复算与阈值、H1–H10/rubric/负样本/抽检、报告章节与披露；`--dir/--bundle` |
 
 ## 评测
 
-改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`cases-reuse-golden.json` 应退出 0，`cases-reuse-fail.json` 应退出 1；`python -m compileall -q scripts` 通过。
+改规则/脚本/本文前先跑 `evals/README.md` 中的命令：`cases-golden.json` 应全部达标，`cases-baseline-fail.json` 应越界；`cases-traceability-golden.json` 应退出 0，`cases-traceability-fail.json` 应退出 1；`cases-reuse-golden.json` 应退出 0，`cases-reuse-fail.json` 应退出 1；`cases-overall-golden.json` 应 `BUNDLE_OK`，`cases-overall-fail.json` 中每个负样本都必须被抓到；`python -m compileall -q scripts` 通过。
 
 ## 可移植性
 
@@ -66,8 +68,9 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-当前 **v2.0.1**（2026-12-18）：许可/署名与可检索性同步——新增 `LICENSE`（Apache-2.0）与 `NOTICE`（非作者分发/商用须明显署名 `lachowkinman-bot` 与仓库链接）、SKILL.md 增 `license: Apache-2.0` 与中英文检索/触发描述、README/仓库 description/topics 同步；无规则/判定变更。
+当前 **v2.1.0**（2026-12-22）：全盘复盘与 Goal 收口集成——新增 `references/overall-review.md`（冻结 manifest / T1–T4 分层 / scorecards / 校准 / H1–H10 / 9 项负样本 / fresh-context 独立评审 / 漂移再冻结 / 不变量式 Goal 验收器）与 `scripts/check_overall.py`（五件产物确定性不变量校验，`--dir/--bundle`）、`evals/cases-overall-{golden,fail}.json`（golden 1/1；fail 9/9 全部捕获，覆盖漏报告、重复计两次、UNASSESSED 写虚假、高档无外部证据、营销比例算错、高档无步骤依据、结论无引用、分布合计≠N、主题支撑<3）；SKILL.md description 增全盘复盘触发词与脚本/参考条目。v1 判定与阈值未改。
 
+- **v2.0.1**（2026-12-18）：许可/署名与可检索性同步——新增 `LICENSE`（Apache-2.0）与 `NOTICE`（非作者分发/商用须明显署名 `lachowkinman-bot` 与仓库链接）、SKILL.md 增 `license: Apache-2.0` 与中英文检索/触发描述、README/仓库 description/topics 同步；无规则/判定变更。
 - **v2.0.0**（2026-12-18）：复用导向尽调 v2 集成——`check_reuse.py`（reuse-v1/triage-v1 确定性校验与许可红线）、`references/reuse-v2-workflow.md`（S0–S9 流水线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛）、`evals/cases-reuse-{golden,fail}.json`；v1 判定与阈值未改。
 - 此前：v1.3.1 修正 Windows compileall 文档命令；v1.3.0 批量/长期运行规范（operations-cadence）+ 溯源评估器 `check_traceability.py` 与评测用例；v1.2.0 重复/旧文新发；v1.1.1 evals 扩至 18 条；v1.1.0 渐进披露与 evals 建集；v1.0.1 访问失败加固；v1.0 验证版。全记录见 `assets/CHANGELOG.md`。
 

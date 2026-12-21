@@ -45,6 +45,13 @@ python scripts/check_reuse.py --bundle evals/cases-reuse-fail.json     # 期望 
 检查内容：顶层字段完整性（不允许未声明字段）、枚举/模式、`source_hash`、`source_spans` 格式、method/reusable_logic 非空证据、ontology 实体/关系枚举与无悬挂引用、triage↔reuse 一致性、许可红线（`commercial_ok` 白名单 + 实质证据）。
 说明：这是轻量确定性闸门，与工作目录 `reuse-validate.mjs` 的完整 JSON-Schema 校验互补；不是完整 JSON Schema 实现。
 
+## 3.1 批处理实操 Gotchas（实战沉淀）
+
+- **`--ids` 必须逗号分隔**（如 `--ids 71,72`）：多数批量运行器只取该参数后的第一个值，空格分隔的 `--ids 71 72` 只处理 71，且波次输出仍可能显示 ok。每次跑完必须核对波次 JSON 的 `ids` 数组与预期条目一致。
+- **S0 审核先分同一文件 vs 他文重复**：索引里同路径的 `new_pending` 条目只是同一份尚未入队的文件，不是与别的文章的重复；真正的重复判定看他文同 `source_url/title/published` 或正文相似度。
+- **外部同步会改写已处理原笔记**：prep 重建后若 `source_hash` 失配，先对比运行时 prompt 的 pack 正文与重建 pack 是否逐行一致；一致则只同步 reuse JSON 的 `source_hash` 并重渲染，同时留痕（旧/新哈希、行数、字符数、对比结论），不得静默改判定。
+- **波次后全链复验**：每波后至少 `reuse-validate --all`、`reuse-evals`、`license-evals`、`graph-evals`；新增代码资产若 `unknown_queue>0`，先逐条读 LICENSE 原文核验，不得默认 commercial_ok。
+
 ## 4. 图谱与组合（S8）
 
 - 节点/边记录必须符合 `ontology-v1` 记录契约：稳定 ID、`schema_version="ontology-v1"`、`provenance{idx, source_url, span, evidence_refs(≥1)}`、`allowed_use`、`confidence`、`updated_at`；不把原文全文/凭证放进图。

@@ -13,6 +13,7 @@
 | 每周（定时） | **review-revision**：按 §三清单审计；修复文档漂移；系统性卡点触发 T1–T7；把结论写入复盘记录 | 见 §三、§五 |
 | 每月（定时） | **技能迭代复盘**：对照 T1–T7、最近案例与 evals；先加用例/场景再改规则或脚本；回测通过后升版并 commit/push | `iteration-rules.md` §三；`scripts/dd_eval.py`；`assets/CHANGELOG.md` |
 | 每季度首周 | 季度评审（T5）：逐条检视规则保留/修订/合并/废弃，结论写入 CHANGELOG | `references/iteration-rules.md` |
+| 阶段性全量 / 对外交付时 | **全盘复盘**：冻结 manifest（含库根报告）→ T1–T4 分层 → scorecards → 双盲校准 → 12 章报告 → H1–H10/负样本/30 条抽检 → fresh-context 独立评审（绑定报告 sha256）；去重台账或语料变化后按再冻结流程重跑 | `references/overall-review.md`；`scripts/check_overall.py --dir <dir>` |
 
 ## 二、交接最低字段（缺一即交接不完整）
 

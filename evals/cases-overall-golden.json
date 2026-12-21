@@ -1,0 +1,1695 @@
+{
+ "schema": "overall-check-bundle-v1",
+ "standard_version": "v1.2",
+ "cases": [
+  {
+   "name": "golden-min-5-reports",
+   "expect": "ok",
+   "files": {
+    "manifest": {
+     "schema": "overall-review-manifest-v1",
+     "frozen_at": "2026-01-01T00:00:00.000Z",
+     "frozen_date": "2026-01-01",
+     "standard": "全盘复盘验收Evals标准.md (v1.2)",
+     "totals": {
+      "visible_reports": 5,
+      "sub": 5,
+      "root": 0,
+      "unique_report_groups": 4,
+      "duplicate_report_members": 1,
+      "layer_counts": {
+       "T1_v1_full": 1,
+       "T2_early_no_v1_ledger": 1,
+       "T3_legacy": 2,
+       "T4_anomaly": 1
+      },
+      "t1": 1,
+      "t2": 1,
+      "t3": 2,
+      "t4": 1,
+      "exclusions": {
+       "idx2_deferred_no_report": true,
+       "idx644_known_missing": true,
+       "non_clippings_idx433_438": true,
+       "pending_clippings_v1": 0,
+       "note": "example"
+      }
+     },
+     "duplicate_report_pairs": [
+      {
+       "report_id": "legacy-002",
+       "duplicate_of": "f:/vault/尽调报告/legacy-001.md",
+       "duplicate_of_report_id": "idx-01",
+       "title": "标题",
+       "kind": "exact_duplicate",
+       "group": "DG001",
+       "label": "重复剪藏",
+       "similarity": 1,
+       "old_article_republished": false,
+       "attribution_changed": false,
+       "meta_delta_keys": [],
+       "source": "duplicate-ledger.member"
+      }
+     ],
+     "reports": [
+      {
+       "report_id": "idx-01",
+       "layer": "T1_v1_full",
+       "duplicate_of_report_id": null
+      },
+      {
+       "report_id": "idx-02",
+       "layer": "T2_early_no_v1_ledger",
+       "duplicate_of_report_id": null
+      },
+      {
+       "report_id": "legacy-001",
+       "layer": "T3_legacy",
+       "duplicate_of_report_id": null
+      },
+      {
+       "report_id": "legacy-002",
+       "layer": "T3_legacy",
+       "duplicate_of_report_id": "idx-01"
+      },
+      {
+       "report_id": "idx-03",
+       "layer": "T4_anomaly",
+       "duplicate_of_report_id": null
+      }
+     ]
+    },
+    "scorecards": {
+     "schema": "overview-scorecards",
+     "totals": {
+      "rows": 5,
+      "main_stats_rows": 3
+     },
+     "counts": {
+      "truth_main": {
+       "supported": 3,
+       "misleading": 0,
+       "refuted": 0,
+       "insufficient": 0,
+       "unassessed": 2,
+       "opinion": 0,
+       "total": 5
+      },
+      "grades_main": {
+       "marketing_quality": {
+        "完美": 0,
+        "夯实": 1,
+        "中规中矩": 1,
+        "NPC": 1,
+        "拉完了": 0
+       },
+       "marketing_persuasion": {
+        "完美": 2,
+        "夯实": 0,
+        "中规中矩": 1,
+        "NPC": 0,
+        "拉完了": 0
+       },
+       "practicality": {
+        "完美": 1,
+        "夯实": 1,
+        "中规中矩": 1,
+        "NPC": 0,
+        "拉完了": 0
+       },
+       "outcome": {
+        "完美": 0,
+        "夯实": 2,
+        "中规中矩": 1,
+        "NPC": 0,
+        "拉完了": 0
+       }
+      }
+     },
+     "rows": [
+      {
+       "report_id": "idx-01",
+       "idx": "1",
+       "title": "标题",
+       "report_path": "F:/vault/尽调报告/x.md",
+       "where": "sub",
+       "duplicate_group": null,
+       "duplicate_of_report": null,
+       "duplicate_kind": null,
+       "duplicate_label": null,
+       "duplicate_similarity": null,
+       "old_article_republished": null,
+       "attribution_changed": null,
+       "in_main_stats": true,
+       "batch": "001",
+       "evidence_layer": "T1_v1_full",
+       "article_verdict": "BLOCKED",
+       "report_qa": "PASS",
+       "claims_total": 3,
+       "softAd": false,
+       "truth_profile": {
+        "supported": 2,
+        "misleading": 0,
+        "refuted": 0,
+        "insufficient": 0,
+        "unassessed": 1,
+        "opinion": 0,
+        "total": 3,
+        "truth_share": 66.7
+       },
+       "marketing_share_pct": 10,
+       "marketing_denominator_units": 10,
+       "marketing_unit_count": 1,
+       "marketing_units": [
+        {
+         "line": 5,
+         "quote": "限时优惠",
+         "tags": [
+          "稀缺/从众话术"
+         ]
+        }
+       ],
+       "marketing_structure_tags": [
+        "稀缺/从众话术"
+       ],
+       "marketing_quality_grade": "中规中矩",
+       "marketing_persuasion_grade": "完美",
+       "practicality_grade": "完美",
+       "practicality_evidence": [
+        {
+         "signal": "steps",
+         "line": 2,
+         "quote": "第一步"
+        },
+        {
+         "signal": "params",
+         "line": 3,
+         "quote": "参数"
+        },
+        {
+         "signal": "risks",
+         "line": 4,
+         "quote": "风险"
+        }
+       ],
+       "outcome_grade": "夯实",
+       "claimed_result": "声称结果",
+       "process_inference": "有步骤与风险证据，可推演",
+       "external_evidence": [
+        "https://example.org/a"
+       ],
+       "independent_reproduction": null,
+       "conflict_flag": false,
+       "evidence_refs": [
+        {
+         "type": "report_line",
+         "report_path": "F:/vault/尽调报告/x.md",
+         "line": 3,
+         "quote": "结论"
+        }
+       ],
+       "confidence": "高",
+       "assessor_notes": "说明",
+       "not_assessable_reason": null
+      },
+      {
+       "report_id": "idx-02",
+       "idx": "2",
+       "title": "标题",
+       "report_path": "F:/vault/尽调报告/x.md",
+       "where": "sub",
+       "duplicate_group": null,
+       "duplicate_of_report": null,
+       "duplicate_kind": null,
+       "duplicate_label": null,
+       "duplicate_similarity": null,
+       "old_article_republished": null,
+       "attribution_changed": null,
+       "in_main_stats": true,
+       "batch": "001",
+       "evidence_layer": "T2_early_no_v1_ledger",
+       "article_verdict": "BLOCKED",
+       "report_qa": "PASS",
+       "claims_total": 3,
+       "softAd": false,
+       "truth_profile": {
+        "supported": 1,
+        "misleading": 0,
+        "refuted": 0,
+        "insufficient": 0,
+        "unassessed": 1,
+        "opinion": 0,
+        "total": 2,
+        "truth_share": 50
+       },
+       "marketing_share_pct": 0,
+       "marketing_denominator_units": 8,
+       "marketing_unit_count": 0,
+       "marketing_units": [],
+       "marketing_structure_tags": [],
+       "marketing_quality_grade": "夯实",
+       "marketing_persuasion_grade": "中规中矩",
+       "practicality_grade": "中规中矩",
+       "practicality_evidence": [
+        {
+         "signal": "params",
+         "line": 2,
+         "quote": "配置"
+        },
+        {
+         "signal": "deps",
+         "line": 3,
+         "quote": "依赖"
+        }
+       ],
+       "outcome_grade": "中规中矩",
+       "claimed_result": "声称结果",
+       "process_inference": "过程推理",
+       "external_evidence": [],
+       "independent_reproduction": null,
+       "conflict_flag": false,
+       "evidence_refs": [
+        {
+         "type": "report_line",
+         "report_path": "F:/vault/尽调报告/x.md",
+         "line": 3,
+         "quote": "结论"
+        }
+       ],
+       "confidence": "高",
+       "assessor_notes": "说明",
+       "not_assessable_reason": null
+      },
+      {
+       "report_id": "legacy-001",
+       "idx": null,
+       "title": "标题",
+       "report_path": "F:/vault/尽调报告/x.md",
+       "where": "sub",
+       "duplicate_group": null,
+       "duplicate_of_report": null,
+       "duplicate_kind": null,
+       "duplicate_label": null,
+       "duplicate_similarity": null,
+       "old_article_republished": null,
+       "attribution_changed": null,
+       "in_main_stats": true,
+       "batch": "001",
+       "evidence_layer": "T3_legacy",
+       "article_verdict": "BLOCKED",
+       "report_qa": null,
+       "claims_total": null,
+       "softAd": false,
+       "truth_profile": {
+        "status": "NOT_ASSESSABLE：legacy 无 v1 台账，不做 claim 级精确占比",
+        "total": null
+       },
+       "marketing_share_pct": 16.7,
+       "marketing_denominator_units": 12,
+       "marketing_unit_count": 2,
+       "marketing_units": [
+        {
+         "line": 2,
+         "quote": "课程",
+         "tags": [
+          "课程/社群/咨询"
+         ]
+        },
+        {
+         "line": 3,
+         "quote": "优惠码",
+         "tags": [
+          "优惠码"
+         ]
+        }
+       ],
+       "marketing_structure_tags": [],
+       "marketing_quality_grade": "NPC",
+       "marketing_persuasion_grade": "完美",
+       "practicality_grade": "夯实",
+       "practicality_evidence": [
+        {
+         "signal": "steps",
+         "line": 2,
+         "quote": "步骤"
+        },
+        {
+         "signal": "risks",
+         "line": 3,
+         "quote": "风险"
+        },
+        {
+         "signal": "deps",
+         "line": 4,
+         "quote": "依赖"
+        }
+       ],
+       "outcome_grade": "夯实",
+       "claimed_result": "声称结果",
+       "process_inference": "有外部证据与过程",
+       "external_evidence": [
+        "https://example.org/b"
+       ],
+       "independent_reproduction": null,
+       "conflict_flag": false,
+       "evidence_refs": [
+        {
+         "type": "report_line",
+         "report_path": "F:/vault/尽调报告/x.md",
+         "line": 3,
+         "quote": "结论"
+        }
+       ],
+       "confidence": "高",
+       "assessor_notes": "说明",
+       "not_assessable_reason": "legacy 无 v1 台账"
+      },
+      {
+       "report_id": "legacy-002",
+       "idx": null,
+       "title": "标题",
+       "report_path": "F:/vault/尽调报告/x.md",
+       "where": "sub",
+       "duplicate_group": "DG001",
+       "duplicate_of_report": "idx-01",
+       "duplicate_kind": "exact_duplicate",
+       "duplicate_label": null,
+       "duplicate_similarity": null,
+       "old_article_republished": null,
+       "attribution_changed": null,
+       "in_main_stats": false,
+       "batch": "001",
+       "evidence_layer": "T3_legacy",
+       "article_verdict": "BLOCKED",
+       "report_qa": null,
+       "claims_total": null,
+       "softAd": false,
+       "truth_profile": {
+        "status": "NOT_ASSESSABLE：legacy 无 v1 台账，不做 claim 级精确占比",
+        "total": null
+       },
+       "marketing_share_pct": 0,
+       "marketing_denominator_units": 5,
+       "marketing_unit_count": 0,
+       "marketing_units": [],
+       "marketing_structure_tags": [],
+       "marketing_quality_grade": "中规中矩",
+       "marketing_persuasion_grade": "完美",
+       "practicality_grade": "中规中矩",
+       "practicality_evidence": [
+        {
+         "signal": "params",
+         "line": 2,
+         "quote": "参数"
+        }
+       ],
+       "outcome_grade": "中规中矩",
+       "claimed_result": "声称结果",
+       "process_inference": "过程推理",
+       "external_evidence": [],
+       "independent_reproduction": null,
+       "conflict_flag": false,
+       "evidence_refs": [
+        {
+         "type": "report_line",
+         "report_path": "F:/vault/尽调报告/x.md",
+         "line": 3,
+         "quote": "结论"
+        }
+       ],
+       "confidence": "高",
+       "assessor_notes": "说明",
+       "not_assessable_reason": "legacy 无 v1 台账"
+      },
+      {
+       "report_id": "idx-03",
+       "idx": "3",
+       "title": "标题",
+       "report_path": "F:/vault/尽调报告/x.md",
+       "where": "sub",
+       "duplicate_group": null,
+       "duplicate_of_report": null,
+       "duplicate_kind": null,
+       "duplicate_label": null,
+       "duplicate_similarity": null,
+       "old_article_republished": null,
+       "attribution_changed": null,
+       "in_main_stats": false,
+       "batch": "001",
+       "evidence_layer": "T4_anomaly",
+       "article_verdict": "BLOCKED",
+       "report_qa": "FAIL",
+       "claims_total": 3,
+       "softAd": false,
+       "truth_profile": {
+        "supported": 0,
+        "misleading": 0,
+        "refuted": 0,
+        "insufficient": 0,
+        "unassessed": 2,
+        "opinion": 0,
+        "total": 2,
+        "truth_share": 0
+       },
+       "marketing_share_pct": 0,
+       "marketing_denominator_units": 6,
+       "marketing_unit_count": 0,
+       "marketing_units": [],
+       "marketing_structure_tags": [],
+       "marketing_quality_grade": "中规中矩",
+       "marketing_persuasion_grade": "中规中矩",
+       "practicality_grade": "中规中矩",
+       "practicality_evidence": [
+        {
+         "signal": "params",
+         "line": 3,
+         "quote": "参数说明"
+        }
+       ],
+       "outcome_grade": "NOT_ASSESSABLE：报告 QA FAIL，单列不进主统计",
+       "claimed_result": "声称结果",
+       "process_inference": "过程推理",
+       "external_evidence": [],
+       "independent_reproduction": null,
+       "conflict_flag": false,
+       "evidence_refs": [
+        {
+         "type": "report_line",
+         "report_path": "F:/vault/尽调报告/x.md",
+         "line": 3,
+         "quote": "结论"
+        }
+       ],
+       "confidence": "高",
+       "assessor_notes": "说明",
+       "not_assessable_reason": null
+      }
+     ]
+    },
+    "calibration": {
+     "schema": "overall-review-calibration-log-v1",
+     "generated_at": "2026-01-01T00:00:00.000Z",
+     "unit_count": 25,
+     "dims": 4,
+     "ratings_total": 100,
+     "method": "两位独立盲评评审（隔离、无状态、不显示生成标签）。",
+     "selection_method": "分层配额 + 层内确定性贪心覆盖四维等级；全量中结构性缺失等级无法抽取并在 grade_distribution 披露。",
+     "sample_limitations": {
+      "structurally_absent": {
+       "marketing_quality": [
+        "完美"
+       ]
+      },
+      "present_but_not_sampled": {},
+      "note": "每维实际出现过的等级均至少抽到 1 个；非每级 5–8 配额。"
+     },
+     "reviewers": {
+      "A": {
+       "model": "deepseek/deepseek-flash",
+       "temperature": 0.2
+      },
+      "B": {
+       "model": "deepseek/deepseek-flash",
+       "temperature": 0.5
+      }
+     },
+     "unit_ids": [
+      {
+       "id": "u01",
+       "report_id": "r1"
+      },
+      {
+       "id": "u02",
+       "report_id": "r2"
+      },
+      {
+       "id": "u03",
+       "report_id": "r3"
+      },
+      {
+       "id": "u04",
+       "report_id": "r4"
+      },
+      {
+       "id": "u05",
+       "report_id": "r5"
+      },
+      {
+       "id": "u06",
+       "report_id": "r6"
+      },
+      {
+       "id": "u07",
+       "report_id": "r7"
+      },
+      {
+       "id": "u08",
+       "report_id": "r8"
+      },
+      {
+       "id": "u09",
+       "report_id": "r9"
+      },
+      {
+       "id": "u10",
+       "report_id": "r10"
+      },
+      {
+       "id": "u11",
+       "report_id": "r11"
+      },
+      {
+       "id": "u12",
+       "report_id": "r12"
+      },
+      {
+       "id": "u13",
+       "report_id": "r13"
+      },
+      {
+       "id": "u14",
+       "report_id": "r14"
+      },
+      {
+       "id": "u15",
+       "report_id": "r15"
+      },
+      {
+       "id": "u16",
+       "report_id": "r16"
+      },
+      {
+       "id": "u17",
+       "report_id": "r17"
+      },
+      {
+       "id": "u18",
+       "report_id": "r18"
+      },
+      {
+       "id": "u19",
+       "report_id": "r19"
+      },
+      {
+       "id": "u20",
+       "report_id": "r20"
+      },
+      {
+       "id": "u21",
+       "report_id": "r21"
+      },
+      {
+       "id": "u22",
+       "report_id": "r22"
+      },
+      {
+       "id": "u23",
+       "report_id": "r23"
+      },
+      {
+       "id": "u24",
+       "report_id": "r24"
+      },
+      {
+       "id": "u25",
+       "report_id": "r25"
+      }
+     ],
+     "agreement": {
+      "exact": 99,
+      "total": 100,
+      "exact_pct": 99,
+      "adjacent_or_exact": 100,
+      "adjacent_pct": 100,
+      "severe_mismatch": 0,
+      "weighted_kappa_linear": 0.994
+     },
+     "grade_distribution": {
+      "marketing_quality": {
+       "population_main_406": {
+        "完美": 2,
+        "夯实": 2,
+        "中规中矩": 2,
+        "NPC": 2,
+        "拉完了": 2
+       },
+       "sample_anchor_30": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_A": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_B": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "structurally_absent_in_population": [
+        "完美"
+       ],
+       "present_but_not_sampled": []
+      },
+      "marketing_persuasion": {
+       "population_main_406": {
+        "完美": 2,
+        "夯实": 2,
+        "中规中矩": 2,
+        "NPC": 2,
+        "拉完了": 2
+       },
+       "sample_anchor_30": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_A": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_B": {
+        "完美": 6,
+        "夯实": 4,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "structurally_absent_in_population": [],
+       "present_but_not_sampled": []
+      },
+      "practicality": {
+       "population_main_406": {
+        "完美": 2,
+        "夯实": 2,
+        "中规中矩": 2,
+        "NPC": 2,
+        "拉完了": 2
+       },
+       "sample_anchor_30": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_A": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_B": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "structurally_absent_in_population": [],
+       "present_but_not_sampled": []
+      },
+      "outcome": {
+       "population_main_406": {
+        "完美": 2,
+        "夯实": 2,
+        "中规中矩": 2,
+        "NPC": 2,
+        "拉完了": 2
+       },
+       "sample_anchor_30": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_A": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "reviewer_B": {
+        "完美": 5,
+        "夯实": 5,
+        "中规中矩": 5,
+        "NPC": 5,
+        "拉完了": 5
+       },
+       "structurally_absent_in_population": [],
+       "present_but_not_sampled": []
+      }
+     },
+     "thresholds": {
+      "exact_ge_80_or_adjacent_ge_95": true,
+      "severe_mismatch_0": true,
+      "weighted_kappa_ge_0_6": true
+     },
+     "all_pass": true,
+     "pairs": [
+      {
+       "id": "u01",
+       "dim": "marketing_quality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u01",
+       "dim": "marketing_persuasion",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u01",
+       "dim": "practicality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u01",
+       "dim": "outcome",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u02",
+       "dim": "marketing_quality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u02",
+       "dim": "marketing_persuasion",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u02",
+       "dim": "practicality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u02",
+       "dim": "outcome",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u03",
+       "dim": "marketing_quality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u03",
+       "dim": "marketing_persuasion",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u03",
+       "dim": "practicality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u03",
+       "dim": "outcome",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u04",
+       "dim": "marketing_quality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u04",
+       "dim": "marketing_persuasion",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u04",
+       "dim": "practicality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u04",
+       "dim": "outcome",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u05",
+       "dim": "marketing_quality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u05",
+       "dim": "marketing_persuasion",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u05",
+       "dim": "practicality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u05",
+       "dim": "outcome",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u06",
+       "dim": "marketing_quality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u06",
+       "dim": "marketing_persuasion",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u06",
+       "dim": "practicality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u06",
+       "dim": "outcome",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u07",
+       "dim": "marketing_quality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u07",
+       "dim": "marketing_persuasion",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u07",
+       "dim": "practicality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u07",
+       "dim": "outcome",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u08",
+       "dim": "marketing_quality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u08",
+       "dim": "marketing_persuasion",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u08",
+       "dim": "practicality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u08",
+       "dim": "outcome",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u09",
+       "dim": "marketing_quality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u09",
+       "dim": "marketing_persuasion",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u09",
+       "dim": "practicality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u09",
+       "dim": "outcome",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u10",
+       "dim": "marketing_quality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u10",
+       "dim": "marketing_persuasion",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u10",
+       "dim": "practicality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u10",
+       "dim": "outcome",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u11",
+       "dim": "marketing_quality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u11",
+       "dim": "marketing_persuasion",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u11",
+       "dim": "practicality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u11",
+       "dim": "outcome",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u12",
+       "dim": "marketing_quality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u12",
+       "dim": "marketing_persuasion",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u12",
+       "dim": "practicality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u12",
+       "dim": "outcome",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u13",
+       "dim": "marketing_quality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u13",
+       "dim": "marketing_persuasion",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u13",
+       "dim": "practicality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u13",
+       "dim": "outcome",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u14",
+       "dim": "marketing_quality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u14",
+       "dim": "marketing_persuasion",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u14",
+       "dim": "practicality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u14",
+       "dim": "outcome",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u15",
+       "dim": "marketing_quality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u15",
+       "dim": "marketing_persuasion",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u15",
+       "dim": "practicality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u15",
+       "dim": "outcome",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u16",
+       "dim": "marketing_quality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u16",
+       "dim": "marketing_persuasion",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u16",
+       "dim": "practicality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u16",
+       "dim": "outcome",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u17",
+       "dim": "marketing_quality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u17",
+       "dim": "marketing_persuasion",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u17",
+       "dim": "practicality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u17",
+       "dim": "outcome",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u18",
+       "dim": "marketing_quality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u18",
+       "dim": "marketing_persuasion",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u18",
+       "dim": "practicality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u18",
+       "dim": "outcome",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u19",
+       "dim": "marketing_quality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u19",
+       "dim": "marketing_persuasion",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u19",
+       "dim": "practicality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u19",
+       "dim": "outcome",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u20",
+       "dim": "marketing_quality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u20",
+       "dim": "marketing_persuasion",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u20",
+       "dim": "practicality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u20",
+       "dim": "outcome",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u21",
+       "dim": "marketing_quality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u21",
+       "dim": "marketing_persuasion",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u21",
+       "dim": "practicality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u21",
+       "dim": "outcome",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u22",
+       "dim": "marketing_quality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u22",
+       "dim": "marketing_persuasion",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u22",
+       "dim": "practicality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u22",
+       "dim": "outcome",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u23",
+       "dim": "marketing_quality",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      },
+      {
+       "id": "u23",
+       "dim": "marketing_persuasion",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u23",
+       "dim": "practicality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u23",
+       "dim": "outcome",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u24",
+       "dim": "marketing_quality",
+       "A": "拉完了",
+       "B": "拉完了",
+       "anchor": "拉完了"
+      },
+      {
+       "id": "u24",
+       "dim": "marketing_persuasion",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u24",
+       "dim": "practicality",
+       "A": "夯实",
+       "B": "夯实",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u24",
+       "dim": "outcome",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u25",
+       "dim": "marketing_quality",
+       "A": "完美",
+       "B": "完美",
+       "anchor": "完美"
+      },
+      {
+       "id": "u25",
+       "dim": "marketing_persuasion",
+       "A": "夯实",
+       "B": "完美",
+       "anchor": "夯实"
+      },
+      {
+       "id": "u25",
+       "dim": "practicality",
+       "A": "中规中矩",
+       "B": "中规中矩",
+       "anchor": "中规中矩"
+      },
+      {
+       "id": "u25",
+       "dim": "outcome",
+       "A": "NPC",
+       "B": "NPC",
+       "anchor": "NPC"
+      }
+     ]
+    },
+    "overall_evals": {
+     "schema": "overall-review-evals-v1",
+     "generated_at": "2026-01-01T00:00:00.000Z",
+     "standard_version": "v1.2",
+     "all_pass": true,
+     "acceptance_signoff": "ACCEPTANCE-SIGNOFF.md",
+     "hard_gates": {
+      "H1": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H2": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H3": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H4": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H5": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H6": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H7": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H8": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H9": {
+       "pass": true,
+       "detail": "ok"
+      },
+      "H10": {
+       "pass": true,
+       "detail": "ok"
+      }
+     },
+     "rubric": {
+      "total": 92,
+      "max": 100,
+      "pass": true,
+      "dims": {
+       "coverage_layering": {
+        "weight": 10,
+        "score": 9,
+        "ratio": 0.9,
+        "ok": true
+       },
+       "truth_portrait": {
+        "weight": 15,
+        "score": 14,
+        "ratio": 0.93,
+        "ok": true
+       },
+       "marketing": {
+        "weight": 15,
+        "score": 14,
+        "ratio": 0.93,
+        "ok": true
+       },
+       "practicality": {
+        "weight": 15,
+        "score": 14,
+        "ratio": 0.93,
+        "ok": true
+       },
+       "outcome": {
+        "weight": 20,
+        "score": 18,
+        "ratio": 0.9,
+        "ok": true
+       },
+       "cross_report_themes": {
+        "weight": 10,
+        "score": 9,
+        "ratio": 0.9,
+        "ok": true
+       },
+       "traceability": {
+        "weight": 10,
+        "score": 9,
+        "ratio": 0.9,
+        "ok": true
+       },
+       "presentation": {
+        "weight": 5,
+        "score": 5,
+        "ratio": 1,
+        "ok": true
+       }
+      }
+     },
+     "negative_sample_tests": {
+      "total": 9,
+      "caught": 9,
+      "cases": [
+       {
+        "id": "N1",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N2",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N3",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N4",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N5",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N6",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N7",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N8",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       },
+       {
+        "id": "N9",
+        "name": "case",
+        "caught": true,
+        "expected": true
+       }
+      ]
+     },
+     "traceability_spotcheck": {
+      "sampled": 30,
+      "passed": 30,
+      "pass_rate_pct": 100,
+      "items": []
+     }
+    },
+    "meta": {
+     "schema": "overall-review-report-meta-v1",
+     "themes": [
+      {
+       "id": "TH-1",
+       "name": "主题1",
+       "matched": 20,
+       "supports": 12,
+       "counterexamples": 3,
+       "confidence": "高"
+      },
+      {
+       "id": "TH-2",
+       "name": "主题2",
+       "matched": 15,
+       "supports": 9,
+       "counterexamples": 2,
+       "confidence": "中"
+      },
+      {
+       "id": "TH-3",
+       "name": "主题3",
+       "matched": 12,
+       "supports": 7,
+       "counterexamples": 2,
+       "confidence": "中"
+      },
+      {
+       "id": "TH-4",
+       "name": "主题4",
+       "matched": 10,
+       "supports": 6,
+       "counterexamples": 2,
+       "confidence": "中"
+      },
+      {
+       "id": "TH-5",
+       "name": "主题5",
+       "matched": 8,
+       "supports": 5,
+       "counterexamples": 1,
+       "confidence": "中"
+      },
+      {
+       "id": "TH-6",
+       "name": "主题6",
+       "matched": 6,
+       "supports": 4,
+       "counterexamples": 1,
+       "confidence": "中"
+      }
+     ]
+    },
+    "report": "# 全盘尽调复盘总结报告（评测夹具）\n> 冻结日期：2026-01-01 ｜ 标准 v1.2 ｜ 这是合成评测夹具，不代表真实语料。\n## 1. 章节 1\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 2. 章节 2\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 3. 章节 3\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 4. 章节 4\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 5. 章节 5\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 6. 章节 6\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 7. 章节 7\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 8. 章节 8\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 9. 章节 9\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 10. 章节 10\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 11. 章节 11\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 12. 章节 12\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 附录 A：全量 scorecard 总表\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 附录 B：评级锚点与校准样例\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n## 附录 C：复算与数据源说明\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n- 覆盖：可见报告 5 份，去重后 4 个唯一报告组，主统计 3 组；T4 与 legacy 单列/分层。\n- 真实性：T1+T2 共 5 条 claims；T3 legacy 标 NOT_ASSESSABLE，不写精确占比；证据不足不写成虚假。\n- 原帖裁定 article_verdict 与报告 QA 分开，不混淆。\n- 营销：营销可信度与营销说服力两列独立；marketing_share_pct 有分母，可复算。\n- 校准：exact 99% / adjacent 100% / severe 0 / 加权 Kappa 0.994。\n- 证据引用：每行 evidence_refs 可定位；关键结论可追溯。\n- 定期复盘、review-revision、心跳与自动化在册；技能同步版本可核；v1.2 接口已披露。\n- 局限与待补证：T3 legacy 低置信度；T4 异常单列；冻结日期后外部同步另披露；已知例外 idx2 暂缓、idx17/idx31 partial_fail、idx644 known-missing、idx433/438 非 clippings 保持披露。\n- 溯源评估：分层口径与分母注明；证据 URL 访问失败仅 warning。\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。\n本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。本节为评测用合成文本，不含真实个人或机构信息。"
+   }
+  }
+ ]
+}

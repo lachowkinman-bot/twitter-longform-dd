@@ -1,9 +1,9 @@
 ---
 name: twitter-longform-dd
-description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大，包括 fact-check、辟谣求证、来源溯源、作者身份与传播异常评估；用户发来推文链接或截图要求判断真假、可信度或"尽调"时适用。纯观点、玩梗、讽刺文本不据此判真假（仅记可信度观察）。批量/长期运行或复用导向尽调（沉淀可复用方法论、代码资产、Skill 候选、许可边界、本体图谱与组合）亦适用。English: X/Twitter longform fact-check and reuse-oriented due diligence (source traceability, evidence URL verification, red/yellow/green flags, reuse cards, ontology graph, skill distillation; Apache-2.0; attribution required for non-author distribution or commercial use).
+description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大，包括 fact-check、辟谣求证、来源溯源、作者身份与传播异常评估；用户发来推文链接或截图要求判断真假、可信度或"尽调"时适用。纯观点、玩梗、讽刺文本不据此判真假（仅记可信度观察）。批量/长期运行、复用导向尽调（沉淀可复用方法论、代码资产、Skill 候选、许可边界、本体图谱与组合）或全盘复盘（整体质量评分、分层证据、校准一致性、H1–H10 验收与 Goal 收口）亦适用。English: X/Twitter longform fact-check and reuse-oriented due diligence (source traceability, evidence URL verification, red/yellow/green flags, reuse cards, ontology graph, skill distillation, overall review with scorecards/calibration/acceptance gates; Apache-2.0; attribution required for non-author distribution or commercial use).
 license: Apache-2.0
 compatibility: >-
-  必需 Python ≥3.8（scripts/ 十脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
+  必需 Python ≥3.8（scripts/ 十一脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
   缺失时按 references/portability-and-environment.md 降级；运行时以 scripts/probe.py 探测为准。
 metadata:
   requires:
@@ -23,6 +23,7 @@ metadata:
 
 - **适用**：X 长文（Article）、推文串、带转述的截图、"某博主说 X 是否属实"类请求。**不适用**：翻译/润色/写代码等非核查任务，不要套用本流程。
 - **适用（v2 复用扩展）**：在真假核查之外，也支持复用导向尽调（抽取可复用方法论/代码资产/Skill 候选/许可边界/本体图谱与互补组合）；细则见 `references/reuse-v2-workflow.md`，确定性校验用 `scripts/check_reuse.py`。
+- **适用（全盘复盘扩展）**：库达到阶段性全量或要交付整体质量结论时，做冻结、分层（T1–T4）、可复算的全盘复盘与 Goal 收口；细则见 `references/overall-review.md`，确定性校验用 `scripts/check_overall.py`。
 - **不进矩阵**：satire/玩梗、纯观点（"我觉得""用惯了真舒服"）、作者明确标注的推测/想象——只记入可信度观察，不判红绿。
 - **纪律**：①绝不修改用户原文，只新建输出文件；②禁编造 URL 或凭记忆断言，每条结论附实际访问成功的链接；③剥离情绪，只认数据。实时事件结论标注"核查时点 = <日期>"。
 - **参数**：无特殊偏好时用 `assets/config.example.json` 默认值；影响结论的参数（输出语言、是否查 Archive、严格度）缺失时先问用户一次，问不到用默认并在报告头注明。
@@ -66,12 +67,14 @@ metadata:
 - **新内容与去重**：每批开始前跑 `check_duplicates.py`；只有唯一新内容进待办（追加前备份、旧行不动）；重复/旧文新发记 Duplicate Ledger 不占队列；`update_review` 与 0.85–0.98 边界进复核队列，不自动跳过。
 - **交接与定期复盘**：按 `references/operations-cadence.md` 维护交接最低字段，并设每日交接心跳、每周 review-revision、每月技能迭代复盘；定时不可用时按该文件降级补偿，不得跳过。
 - **溯源 Evals**：用 `scripts/check_traceability.py` 审计 claim→证据→URL 访问→quote 链；决定性裁定（SUPPORTED/REFUTED/MISLEADING）无“访问成功 URL + 非空 quote”即硬违规（退出码 1）；证据 URL 访问失败只进 warning 并由 G2 阻断，不能当作证实/证伪依据。
+- **全盘复盘**：语料阶段性全量后按 `references/overall-review.md` 冻结 manifest（含库根报告）+ 分层 + scorecards + 校准 + 12 章报告 + H1–H10/负样本/抽检 + 独立评审；用 `scripts/check_overall.py` 做确定性不变量校验。去重台账/语料变化后按再冻结流程重跑，不静默改数。
 
 ## 按需加载（一层引用，不预载全部）
 
 - `references/validation-rules.md`——第 2/3 步前必读：五类对象、八类证据源、交叉验证矩阵、分级细则、反例边界。
 - `references/operations-cadence.md`——批量/长期运行、交接、定期 review-revision 与技能迭代复盘时必读：节奏表、交接最低字段、检查清单、定时任务模板、溯源 Evals 红线。
 - `references/reuse-v2-workflow.md`——做复用导向尽调 v2（S0–S9：prep-pack/triage/reuse/7 区块复用卡/本体图谱/互补组合/Skill 蒸馏/许可红线/token 纪律）时必读。
+- `references/overall-review.md`——做全盘复盘/整体验收/Goal 收口时必读：冻结 manifest、T1–T4 分层、scorecards、校准、H1–H10/rubric/负样本、独立评审、漂移再冻结、不变量式验收器。
 - `references/portability-and-environment.md`——第 0 步或遇降级时读：探测 P1–P6、三档覆盖度、逐项降级速查、环境变量与端点清单、凭证边界。
 - `references/portability.md`——迁移/换主机时读：哪些可复制、哪些必须每主机重配。
 - `references/iteration-rules.md`——出现未覆盖异常、回测越界、卡点或季度评审时读；指标统一跑 `scripts/dd_eval.py`，禁手算。
@@ -93,6 +96,7 @@ metadata:
 - **重复/旧文新发先检**：多账号或新链接同文先跑 `scripts/check_duplicates.py`；同正文换 URL/时间/作者只标「旧文章新发布」并跳过重复核查，不算独立多源；仅新增数字/事实/章节的 `update_review` 才按实质更新继续核查，边界不自动跳过。
 - **批量运行靠节奏**：单篇靠 0→6；批量/长期运行必须按 `references/operations-cadence.md` 做交接、每日心跳、每周 review-revision、每月技能迭代复盘；交接数字必须与磁盘实测一致，已知 partial_fail 不得写成 PASS；溯源硬违规 = 0 才可收口。
 - **复用导向 v2 红线**：文章默认版权保护，`commercial_ok` 只认白名单 + LICENSE 原文证据（文章称 MIT 但未见 LICENSE 原文 → `unknown`）；受版权原文的 `grounding.json` 放技能包外、不随技能分发；复用卡每项要有 `source_spans`，无证据写 `unverified`；Skill 蒸馏误触 A/B 门槛先修测试题面再改技能；改校验规则先跑 `check_reuse.py --bundle` golden/fail。
+- **全盘复盘红线**：重复报告只计主条目一次；T3 只做报告级筛查，truth 必须 `NOT_ASSESSABLE`，不写精确占比、不写成虚假；T4 异常不进主统计分母；校准未达标不得把 LLM 评审用于全量；分布合计必须 = N；报告改过就要重跑独立评审（绑定报告 sha256）。改校验规则先跑 `check_overall.py --bundle` golden/fail。
 
 ## 可复用脚本（scripts/）
 
@@ -106,6 +110,7 @@ metadata:
 | `scripts/check_duplicates.py` | 0/1 拆解前 | 多篇同文比对：精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异（只初筛） |
 | `scripts/check_traceability.py` | 输出/批量收口/复盘 | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1）；证据不可达/缺访问状态/缺 quote 记 warning |
 | `scripts/check_reuse.py` | v2 复用收口/评测 | reuse-v1/triage-v1 确定性校验：字段/枚举/source_spans/ontology 无悬挂/triage↔reuse 一致性/许可红线（commercial_ok 必白名单+原文证据）；`--dir --triage-dir` / `--bundle`，exit 1 |
+| `scripts/check_overall.py` | 全盘复盘收口/评测 | 五件产物不变量校验：manifest 分层/去重对账、scorecard 覆盖/字段/真值语义/营销占比复算/分布合计、校准复算与阈值、H1–H10/rubric/负样本/抽检、报告章节与披露；`--dir` / `--bundle`，exit 1 |
 | `scripts/archive_urls.py` | 2 溯源 | 为目标链接生成 Archive 快照查询 URL（只生成，不抓取） |
 | `scripts/check_numbers.py` | 3 验证 | 增幅/覆盖率复算 + 分母口径警告，防子集冒充全量 |
 | `scripts/check_dates.py` | 3 验证 | 三时点机械比对 → JSON + 建议判定，防旧闻新发 |
