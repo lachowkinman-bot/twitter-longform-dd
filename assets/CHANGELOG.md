@@ -2,6 +2,10 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.1.1（2026-12-23）—— 评测夹具路径卫生 + README 版本说明
+
+> **问题**：v2.1.0 的 `evals/cases-overall-{golden,fail}.json` 合成夹具使用了 `F:/vault/...` 这类看似本机绝对路径的占位符（公开仓库不应携带绝对路径，即使在合成数据中也不应出现）；README 结构树的 `assets/` 注释仍写 CHANGELOG 至 v2.0.1。**修改**：夹具中的 `report_path` / `duplicate_of` 改为相对占位路径（`reports/x.md`、`reports/legacy-001.md`）；README 注释更新为 v2.1.1 并补版本条目。检查器与判定逻辑未改。**验证**：`check_overall.py --bundle` golden `BUNDLE_OK 1/1` exit 0、fail 9 个负样本全部捕获；`dd_eval` golden 18/18 exit 0 / baseline-fail exit 1；traceability golden exit 0 / fail exit 1；`check_reuse` golden 2/2 exit 0 / fail 0/8 exit 1；`compileall` exit 0；全仓库 tracked 文件绝对路径扫描仅剩 URL（无本机路径）。**范围/回滚**：仅评测夹具与文档；可回滚到 v2.1.0（不影响任何规则或产物）。
+
 ## v2.1.0（2026-12-22）—— 全盘复盘与 Goal 收口集成
 
 > **问题**：真实全量运行（418 份可见报告的`全盘复盘`）沉淀了冻结 manifest、T1–T4 分层、scorecards、双盲校准、H1–H10/负样本/30 条抽检、fresh-context 独立评审、漂移再冻结与不变量式 Goal 验收等一整套可复用方法，但技能只有单篇/v1 批量/v2 复用链路，缺"整体质量结论"这一层，也没有确定性校验器。

@@ -34,7 +34,7 @@ references/
   operations-cadence.md        # 批量/长期运行节奏：去重入队、交接、review-revision、溯源 Evals、技能迭代
   portability-and-environment.md  # 能力探测 / 三档降级矩阵 / 凭证边界 / 可移植性分级
   portability.md               # 可移植性四级分级（完全可移植 / 需适配 / 主机绑定）
-assets/                        # 模板 + CHANGELOG（v0.1 → v2.0.1 全记录）
+assets/                        # 模板 + CHANGELOG（v0.1 → v2.1.1 全记录）
 examples/                      # 失败案例（口径偷换漏检）+ 成功案例（快照揭穿时间线矛盾）
 scripts/                       # 11 个纯标准库 Python 脚本（只读、无第三方包）
 evals/                         # golden / baseline-fail / traceability / reuse / overall golden+fail 用例、场景与运行说明
@@ -68,7 +68,9 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-当前 **v2.1.0**（2026-12-22）：全盘复盘与 Goal 收口集成——新增 `references/overall-review.md`（冻结 manifest / T1–T4 分层 / scorecards / 校准 / H1–H10 / 9 项负样本 / fresh-context 独立评审 / 漂移再冻结 / 不变量式 Goal 验收器）与 `scripts/check_overall.py`（五件产物确定性不变量校验，`--dir/--bundle`）、`evals/cases-overall-{golden,fail}.json`（golden 1/1；fail 9/9 全部捕获，覆盖漏报告、重复计两次、UNASSESSED 写虚假、高档无外部证据、营销比例算错、高档无步骤依据、结论无引用、分布合计≠N、主题支撑<3）；SKILL.md description 增全盘复盘触发词与脚本/参考条目。v1 判定与阈值未改。
+当前 **v2.1.1**（2026-12-23）：全盘复盘评测夹具路径卫生（相对路径，不含本机绝对路径）+ README 版本说明修正；无规则/判定变更。
+
+- **v2.1.0**（2026-12-22）：全盘复盘与 Goal 收口集成——新增 `references/overall-review.md`（冻结 manifest / T1–T4 分层 / scorecards / 校准 / H1–H10 / 9 项负样本 / fresh-context 独立评审 / 漂移再冻结 / 不变量式 Goal 验收器）与 `scripts/check_overall.py`（五件产物确定性不变量校验，`--dir/--bundle`）、`evals/cases-overall-{golden,fail}.json`（golden 1/1；fail 9/9 全部捕获，覆盖漏报告、重复计两次、UNASSESSED 写虚假、高档无外部证据、营销比例算错、高档无步骤依据、结论无引用、分布合计≠N、主题支撑<3）；SKILL.md description 增全盘复盘触发词与脚本/参考条目。v1 判定与阈值未改。
 
 - **v2.0.1**（2026-12-18）：许可/署名与可检索性同步——新增 `LICENSE`（Apache-2.0）与 `NOTICE`（非作者分发/商用须明显署名 `lachowkinman-bot` 与仓库链接）、SKILL.md 增 `license: Apache-2.0` 与中英文检索/触发描述、README/仓库 description/topics 同步；无规则/判定变更。
 - **v2.0.0**（2026-12-18）：复用导向尽调 v2 集成——`check_reuse.py`（reuse-v1/triage-v1 确定性校验与许可红线）、`references/reuse-v2-workflow.md`（S0–S9 流水线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛）、`evals/cases-reuse-{golden,fail}.json`；v1 判定与阈值未改。

@@ -38,7 +38,7 @@
      "duplicate_report_pairs": [
       {
        "report_id": "legacy-002",
-       "duplicate_of": "f:/vault/尽调报告/legacy-001.md",
+       "duplicate_of": "reports/legacy-001.md",
        "duplicate_of_report_id": "idx-01",
        "title": "标题",
        "kind": "exact_duplicate",
@@ -131,7 +131,7 @@
        "report_id": "idx-01",
        "idx": "1",
        "title": "标题",
-       "report_path": "F:/vault/尽调报告/x.md",
+       "report_path": "reports/x.md",
        "where": "sub",
        "duplicate_group": null,
        "duplicate_of_report": null,
@@ -203,7 +203,7 @@
        "evidence_refs": [
         {
          "type": "report_line",
-         "report_path": "F:/vault/尽调报告/x.md",
+         "report_path": "reports/x.md",
          "line": 3,
          "quote": "结论"
         }
@@ -216,7 +216,7 @@
        "report_id": "idx-02",
        "idx": "2",
        "title": "标题",
-       "report_path": "F:/vault/尽调报告/x.md",
+       "report_path": "reports/x.md",
        "where": "sub",
        "duplicate_group": null,
        "duplicate_of_report": null,
@@ -271,7 +271,7 @@
        "evidence_refs": [
         {
          "type": "report_line",
-         "report_path": "F:/vault/尽调报告/x.md",
+         "report_path": "reports/x.md",
          "line": 3,
          "quote": "结论"
         }
@@ -284,7 +284,7 @@
        "report_id": "legacy-001",
        "idx": null,
        "title": "标题",
-       "report_path": "F:/vault/尽调报告/x.md",
+       "report_path": "reports/x.md",
        "where": "sub",
        "duplicate_group": null,
        "duplicate_of_report": null,
@@ -355,7 +355,7 @@
        "evidence_refs": [
         {
          "type": "report_line",
-         "report_path": "F:/vault/尽调报告/x.md",
+         "report_path": "reports/x.md",
          "line": 3,
          "quote": "结论"
         }
@@ -368,7 +368,7 @@
        "report_id": "legacy-002",
        "idx": null,
        "title": "标题",
-       "report_path": "F:/vault/尽调报告/x.md",
+       "report_path": "reports/x.md",
        "where": "sub",
        "duplicate_group": "DG001",
        "duplicate_of_report": "idx-01",
@@ -412,7 +412,7 @@
        "evidence_refs": [
         {
          "type": "report_line",
-         "report_path": "F:/vault/尽调报告/x.md",
+         "report_path": "reports/x.md",
          "line": 3,
          "quote": "结论"
         }
@@ -425,7 +425,7 @@
        "report_id": "idx-03",
        "idx": "3",
        "title": "标题",
-       "report_path": "F:/vault/尽调报告/x.md",
+       "report_path": "reports/x.md",
        "where": "sub",
        "duplicate_group": null,
        "duplicate_of_report": null,
@@ -475,7 +475,7 @@
        "evidence_refs": [
         {
          "type": "report_line",
-         "report_path": "F:/vault/尽调报告/x.md",
+         "report_path": "reports/x.md",
          "line": 3,
          "quote": "结论"
         }
