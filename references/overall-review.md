@@ -97,7 +97,8 @@ python scripts/check_overall.py --bundle evals/cases-overall-fail.json    # 期�
 
 - **独立复算**：manifest 内部对账（含重复对、分层合计）、scorecards 覆盖与 ID 集合、T3/T4 语义、营销占比分子/分母、四维分布合计 = N、真值画像合计、校准 exact/adjacent/severe/加权 Kappa（从 pairs 重算并与记录比对）、grade_distribution 数值（population/sample/reviewer A/B/结构性缺失/未抽样）与 pairs 复算一致、H1–H10 记录值内部一致、rubric 阈值、负样本 9/9、抽检计数与 items 一致、报告章节/披露标记/关键数字。
 - **严格模式（`--dir` 默认开启）**：manifest 中每份报告必须在磁盘存在且 sha256 等于冻结值（发现漏报告或冻结后被改动）；`evidence_refs` 必须是合法结构，report_line 需能在对应文件行解析出引文，v1_claim 需能在 `qa/<idx>.v1.json` 找到 claim_id；若目录含 `independent-review.json`，其 `report_sha256` 必须等于当前报告哈希且 verdict PASS、无 critical/major。
-- **不做什么**：不重新执行 H1–H10 的完整判定（这一步由工作流的 `verify_overall.mjs` 完成，本脚本只交叉核对它记录的结论与底层不变量是否自洽）；不现场生成负样本变异（负样本注入由 `cases-overall-fail.json` 的 9 个变异用例承载，脚本要求每个用例触发其声明的错误码）；不重新访问证据 URL、不做 claim 语义判断、不替代独立评审。
+- **严格模式附加**：目录中缺 `independent-review.json` 即失败（IR-00）；v1_claim 引用的 `qa/<idx>.v1.json` 缺失也失败（不再静默跳过）。营销占比与校准复算的容差为 0.11 个百分点（对应一位小数的四舍五入误差，防止浮点/舍入造成假失败）。
+- **不做什么**：不重新执行 H1–H10 的完整判定（这一步由工作流的 `verify_overall.mjs` 完成，本脚本只交叉核对它记录的结论与底层不变量是否自洽）；不现场生成负样本变异（负样本注入由 `cases-overall-fail.json` 的 9 个变异用例承载，脚本要求每个用例触发其声明的错误码）；不重新访问证据 URL、不判 claim 语义、不验证两位评审是否真的彼此隔离（只能核对其记录与复算一致性）、不替代独立评审。
 
 ## 10. 红线速记
 

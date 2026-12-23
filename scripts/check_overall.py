@@ -173,6 +173,8 @@ def check(files, opts=None):
                                     fail("SC-06", "%s v1_claim %s not found in %s" % (rid, ref["claim_id"], os.path.basename(qp)))
                             except Exception as e:  # noqa: BLE001
                                 fail("SC-06", "%s v1_claim resolution error: %s" % (rid, e))
+                        else:
+                            fail("SC-06", "%s v1_claim ref %s cannot be resolved: %s missing" % (rid, ref["claim_id"], os.path.basename(qp)))
                 else:
                     fail("SC-06", "%s evidence_ref unknown type %r" % (rid, t))
         if not isinstance(r.get("marketing_denominator_units"), int) or r.get("marketing_denominator_units") <= 0:
@@ -389,8 +391,10 @@ def check(files, opts=None):
             fail("OV-10", "spotcheck items %d (ok %d) inconsistent with sampled %r / passed %r" % (len(items), oks, spot.get("sampled"), spot.get("passed")))
     if not ov.get("acceptance_signoff"):
         fail("OV-09", "overall-evals.acceptance_signoff missing")
-    # optional independent review binding: if provided, must be bound to THIS report and be PASS
+    # independent review binding: required in strict mode; when provided it must be bound to THIS report and be PASS
     ir = files.get("independent_review")
+    if ir is None and strict:
+        fail("IR-00", "independent-review.json missing: independent review binding cannot be verified")
     if ir is not None:
         rsha = files.get("report_sha256")
         bound = (ir.get("reviewer") or {}).get("report_sha256")
@@ -442,22 +446,32 @@ def check(files, opts=None):
 
 
 def find_qa_dir(start):
-    """Locate qa/ next to the overall dir (overall dir usually lives under 尽调报告/, qa under 尽调报告/.ddwork-*/qa)."""
+    """Locate the v1 ledger qa/ dir: scan up to 4 ancestors and their children, pick the one with the most <idx>.v1.json."""
+    cands = []
     cur = os.path.abspath(start)
     for _ in range(4):
-        if os.path.isdir(os.path.join(cur, "qa")):
-            return os.path.join(cur, "qa")
         try:
-            for name in os.listdir(cur):
-                cand = os.path.join(cur, name, "qa")
-                if os.path.isdir(cand):
-                    return cand
+            names = os.listdir(cur)
         except OSError:
-            pass
-        cur = os.path.dirname(cur)
-        if cur == os.path.dirname(cur):
+            names = []
+        for q in [os.path.join(cur, "qa")] + [os.path.join(cur, nm, "qa") for nm in names]:
+            if os.path.isdir(q) and q not in cands:
+                cands.append(q)
+        nxt = os.path.dirname(cur)
+        if nxt == cur:
             break
-    return None
+        cur = nxt
+    if not cands:
+        return None
+
+    def score(q):
+        try:
+            return sum(1 for f in os.listdir(q) if f.endswith(".v1.json"))
+        except OSError:
+            return 0
+
+    best = max(cands, key=score)
+    return best if score(best) > 0 else cands[0]
 
 
 def load_dir(d):

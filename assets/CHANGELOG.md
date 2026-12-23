@@ -2,6 +2,13 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.2.1（2026-12-23）—— 严格模式关闭剩余可绕过点
+
+> **问题**：第二轮 L2 指出独立评审文件“若在”才校验、可被缺失绕过；严格模式下 v1_claim 的 qa 文件缺失会静默跳过；营销占比/校准复算容差未在文档说明。
+> **修改**：严格模式缺 `independent-review.json` → IR-00 失败；`qa/<idx>.v1.json` 缺失 → SC-06 失败；`overall-review.md` 增加容差（0.11pp，对应一位小数舍入）与脚本能力边界说明。其余 L2 意见（评审隔离不可从产物验证、H1–H10 完整重算属工作流验收、token 基线 unknown、仅 Windows 实机验证）如实保留为已披露限制，不伪装成已解决。
+> **验证**：overall golden `BUNDLE_OK 1/1`；fail 9/9 且各自触发期望错误码；真实 418 份报告目录严格模式 `OVERALL_CHECK OK | failures=0 | main_rows=406 truth_total=1700`；`dd_eval` golden 18/18 exit 0 / baseline-fail exit 1；traceability golden 0 / fail 1；`check_reuse` golden 2/2 / fail 0/8；`compileall` exit 0。
+> **范围/回滚**：仅校验器与文档；可回滚到 v2.2.0。
+
 ## v2.2.0（2026-12-23）—— check_overall 独立复算增强（L2 评审驱动）
 
 > **问题**：L2 独立评审指出 v2.1.x 的 `check_overall.py` 对 H1–H10、负样本、30 条抽检与独立评审绑定只读取 `overall-evals.json` 的自报字段，存在“表面通过”缺口；manifest 未验磁盘存在/sha256，evidence_refs 只验非空，T3 只验 total/status，grade_distribution 只验键名，report-meta 缺失时主题门禁被绕过，报告标记硬编码具体语料编号，REP-04 单字符子串几乎必然命中。
