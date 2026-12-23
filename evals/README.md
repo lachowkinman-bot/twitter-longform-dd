@@ -52,6 +52,8 @@ python -m compileall -q scripts
 
 ## 历史记录
 
+- **2026-12-23（v2.1.1–v2.1.3 包卫生）**：全盘复盘夹具改为相对占位路径（不含本机绝对路径）；CHANGELOG 不再引用路径字面量。评测内容与判定不变：overall golden `BUNDLE_OK 1/1`、fail 9/9 捕获。
+
 - **2026-12-22（v2.1.0 全盘复盘集成）**：新增 `scripts/check_overall.py`（五件产物不变量校验）与 `cases-overall-golden.json` / `cases-overall-fail.json`（golden 合成 5 报告用例 1/1 `BUNDLE_OK`；fail 9 条负样本全部被捕获：漏报告、重复计两次、T3 写虚假、高档成果无外部证据、营销比例算错、高档可落地无步骤依据、结论无引用、分布合计≠N、主题支撑<3）。用真实 418 份报告的 `全盘复盘/` 目录冒烟：`OVERALL_CHECK OK | failures=0 | main_rows=406 truth_total=1700`。
 
 - **2026-12-14（v1.1.0 建集）**：RED——基线错误产出经 `dd_eval.py` 判定越界（命中率、误报、漏报、溯源完整率同时越界）；实测发现 `dd_eval` 命中率分母包含 `不计` 声明的 bug（golden 满分上限被压至 80% < 90% 基线），已修复为"分母 = 可计声明数"并加越界退出码 1；修复后 golden 全达标、baseline 仍越界。

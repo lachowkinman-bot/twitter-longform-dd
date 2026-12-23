@@ -2,6 +2,10 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.1.3（2026-12-23）—— 版本段一致性收敛
+
+> **问题**：v2.1.2 发布后 README 的「当前版本」行仍停在 v2.1.1（版本段随每个补丁漂移）；结构树注释同。**修改**：README 版本段更新为 v2.1.3 并补 v2.1.2/v2.1.1 条目，结构树注释同步；evals README 历史补一条。无脚本/规则变化。**验证**：`git status` 干净；tag v2.1.3 与 GitHub Release 一致；官方 tarball 绝对路径扫描 0 命中、凭证扫描 0 命中、文件集与 `git ls-files` 一致；`check_overall` golden 1/1、fail 9/9；`dd_eval` golden exit 0 / baseline-fail exit 1；`check_reuse` golden 2/2 / fail 0/8；`compileall` exit 0。**范围/回滚**：仅文档；可回滚到 v2.1.2。
+
 ## v2.1.2（2026-12-23）—— 源码包绝对路径清零
 
 > **问题**：v2.1.1 的 CHANGELOG 在描述夹具路径修复时又原样引用了绝对路径占位符，导致发布源码包内仍出现绝对路径字符串（门禁：源码包不得含绝对路径）。**修改**：改写该条描述，只说明问题类型、不再引用路径字面量；功能与评测无变化。**验证**：从 tag 下载官方 tarball 后对全部文本文件做绝对路径扫描（排除 URL）→ 0 命中；凭证模式扫描 0 命中；包内文件集与 `git ls-files` 完全一致（44/44）；`check_overall` golden `BUNDLE_OK 1/1`、fail 9/9 捕获；`dd_eval` golden 18/18 exit 0、baseline-fail exit 1；traceability golden exit 0 / fail exit 1；`check_reuse` golden 2/2 / fail 0/8；`compileall` exit 0。**范围/回滚**：仅文档；可回滚到 v2.1.1。
