@@ -2,6 +2,13 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.2.0（2026-12-23）—— check_overall 独立复算增强（L2 评审驱动）
+
+> **问题**：L2 独立评审指出 v2.1.x 的 `check_overall.py` 对 H1–H10、负样本、30 条抽检与独立评审绑定只读取 `overall-evals.json` 的自报字段，存在“表面通过”缺口；manifest 未验磁盘存在/sha256，evidence_refs 只验非空，T3 只验 total/status，grade_distribution 只验键名，report-meta 缺失时主题门禁被绕过，报告标记硬编码具体语料编号，REP-04 单字符子串几乎必然命中。
+> **修改**：① `--dir` 默认严格模式：manifest 报告必须存在且 sha256 等于冻结值（MAN-12/13）；evidence_refs 校验结构，report_line 解析行号引文、v1_claim 在 `qa/<idx>.v1.json` 解析 claim_id（SC-06，`--qa-dir` 可指定，缺省自动查找）；若目录含 `independent-review.json` 则校验 `report_sha256` 绑定当前报告且 verdict PASS、无 critical/major（IR-01/02）。② T3 truth_profile 任一 claim 级数字非空即失败（SC-12）。③ grade_distribution 的 population/sample/reviewer A/B 与 pairs、scorecards 重算逐格比对，结构性缺失与未抽样集合重算比对（CAL-16/17/18/19）。④ report-meta 缺失即失败（META-00）。⑤ 报告标记改为通用披露词（partial_fail/暂缓/known-missing 等），关键数字要求带单位出现（REP-04）。⑥ bundle 模式要求每个负样本触发声明的错误码，否则该用例失败。⑦ 删除冗余 `len(main)` 条件（SC-18）。文档同步脚本能力边界。
+> **验证**：overall golden `BUNDLE_OK 1/1` exit 0；fail 9/9（F1→SC-01/02、F2→SC-15、F3→SC-12/22、F4→SC-19、F5→SC-08、F6→SC-23、F7→SC-06、F8→SC-25、F9→META-02）；真实 418 份报告目录严格模式 `OVERALL_CHECK OK | failures=0 | main_rows=406 truth_total=1700`（含 evidence_refs 解析与独立评审哈希绑定）；`dd_eval` golden 18/18 exit 0、baseline-fail exit 1；traceability golden exit 0 / fail exit 1；`check_reuse` golden 2/2 / fail 0/8；`compileall` exit 0。
+> **范围/回滚**：仅增强新增校验器与其文档/夹具；既有 v1/v2 判定与阈值未改。可回滚到 v2.1.3。
+
 ## v2.1.3（2026-12-23）—— 版本段一致性收敛
 
 > **问题**：v2.1.2 发布后 README 的「当前版本」行仍停在 v2.1.1（版本段随每个补丁漂移）；结构树注释同。**修改**：README 版本段更新为 v2.1.3 并补 v2.1.2/v2.1.1 条目，结构树注释同步；evals README 历史补一条。无脚本/规则变化。**验证**：`git status` 干净；tag v2.1.3 与 GitHub Release 一致；官方 tarball 绝对路径扫描 0 命中、凭证扫描 0 命中、文件集与 `git ls-files` 一致；`check_overall` golden 1/1、fail 9/9；`dd_eval` golden exit 0 / baseline-fail exit 1；`check_reuse` golden 2/2 / fail 0/8；`compileall` exit 0。**范围/回滚**：仅文档；可回滚到 v2.1.2。

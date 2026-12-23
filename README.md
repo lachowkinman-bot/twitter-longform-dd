@@ -34,7 +34,7 @@ references/
   operations-cadence.md        # 批量/长期运行节奏：去重入队、交接、review-revision、溯源 Evals、技能迭代
   portability-and-environment.md  # 能力探测 / 三档降级矩阵 / 凭证边界 / 可移植性分级
   portability.md               # 可移植性四级分级（完全可移植 / 需适配 / 主机绑定）
-assets/                        # 模板 + CHANGELOG（v0.1 → v2.1.3 全记录）
+assets/                        # 模板 + CHANGELOG（v0.1 → v2.2.0 全记录）
 examples/                      # 失败案例（口径偷换漏检）+ 成功案例（快照揭穿时间线矛盾）
 scripts/                       # 11 个纯标准库 Python 脚本（只读、无第三方包）
 evals/                         # golden / baseline-fail / traceability / reuse / overall golden+fail 用例、场景与运行说明
@@ -56,7 +56,7 @@ tests/portability-test.md      # 降级测试与回归记录
 | `check_duplicates.py` | 重复/旧文新发/实质更新初筛：精确副本、高相似副本、旧文章新发布、实质更新、待复核 |
 | `check_traceability.py` | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1） |
 | `check_reuse.py` | 复用导向 v2 校验：reuse-v1/triage-v1 字段与许可红线（commercial_ok 必白名单+LICENSE 原文证据）、source_spans、ontology 无悬挂；`--dir/--triage-dir/--bundle` |
-| `check_overall.py` | 全盘复盘五件产物不变量校验：分层/去重对账、scorecard 覆盖与真值语义、营销占比复算、分布合计、校准复算与阈值、H1–H10/rubric/负样本/抽检、报告章节与披露；`--dir/--bundle` |
+| `check_overall.py` | 全盘复盘五件产物不变量校验：分层/去重对账（严格模式验磁盘 sha256）、scorecard 覆盖与真值语义、营销占比复算、分布合计、校准复算与 grade_distribution 数值、evidence_refs 结构/解析、H1–H10/rubric/负样本/抽检、独立评审哈希绑定（若在）、报告章节与披露；`--dir [--strict-paths/--no-strict-paths] [--qa-dir]/--bundle` |
 
 ## 评测
 
@@ -68,8 +68,9 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 版本
 
-当前 **v2.1.3**（2026-12-23）：版本段与仓库文档一致性收敛；无规则/判定变更。最新发布见 GitHub Releases / tags。
+当前 **v2.2.0**（2026-12-23）：`check_overall.py` 增强（严格路径/sha256、evidence_refs 解析、T3 语义反转、校准分布数值复算、主题门禁必选、通用披露标记、独立评审哈希绑定、负样本期望错误码硬校验）；无既有判定/阈值变更。最新发布见 GitHub Releases / tags。
 
+- **v2.1.3**（2026-12-23）：版本段与仓库文档一致性收敛；无规则/判定变更。
 - **v2.1.2**（2026-12-23）：源码包绝对路径清零（CHANGELOG 不再引用路径字面量）；仅文档。
 - **v2.1.1**（2026-12-23）：全盘复盘评测夹具路径卫生（相对路径）+ README 版本说明修正；无规则/判定变更。
 - **v2.1.0**（2026-12-22）：全盘复盘与 Goal 收口集成——新增 `references/overall-review.md`（冻结 manifest / T1–T4 分层 / scorecards / 校准 / H1–H10 / 9 项负样本 / fresh-context 独立评审 / 漂移再冻结 / 不变量式 Goal 验收器）与 `scripts/check_overall.py`（五件产物确定性不变量校验，`--dir/--bundle`）、`evals/cases-overall-{golden,fail}.json`（golden 1/1；fail 9/9 全部捕获，覆盖漏报告、重复计两次、UNASSESSED 写虚假、高档无外部证据、营销比例算错、高档无步骤依据、结论无引用、分布合计≠N、主题支撑<3）；SKILL.md description 增全盘复盘触发词与脚本/参考条目。v1 判定与阈值未改。

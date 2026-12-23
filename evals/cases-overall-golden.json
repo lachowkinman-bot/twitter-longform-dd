@@ -497,7 +497,22 @@
      "sample_limitations": {
       "structurally_absent": {
        "marketing_quality": [
-        "完美"
+        "完美",
+        "拉完了"
+       ],
+       "marketing_persuasion": [
+        "夯实",
+        "NPC",
+        "拉完了"
+       ],
+       "practicality": [
+        "NPC",
+        "拉完了"
+       ],
+       "outcome": [
+        "完美",
+        "NPC",
+        "拉完了"
        ]
       },
       "present_but_not_sampled": {},
@@ -627,11 +642,11 @@
      "grade_distribution": {
       "marketing_quality": {
        "population_main_406": {
-        "完美": 2,
-        "夯实": 2,
-        "中规中矩": 2,
-        "NPC": 2,
-        "拉完了": 2
+        "完美": 0,
+        "夯实": 1,
+        "中规中矩": 1,
+        "NPC": 1,
+        "拉完了": 0
        },
        "sample_anchor_30": {
         "完美": 5,
@@ -655,17 +670,18 @@
         "拉完了": 5
        },
        "structurally_absent_in_population": [
-        "完美"
+        "完美",
+        "拉完了"
        ],
        "present_but_not_sampled": []
       },
       "marketing_persuasion": {
        "population_main_406": {
         "完美": 2,
-        "夯实": 2,
-        "中规中矩": 2,
-        "NPC": 2,
-        "拉完了": 2
+        "夯实": 0,
+        "中规中矩": 1,
+        "NPC": 0,
+        "拉完了": 0
        },
        "sample_anchor_30": {
         "完美": 5,
@@ -688,16 +704,20 @@
         "NPC": 5,
         "拉完了": 5
        },
-       "structurally_absent_in_population": [],
+       "structurally_absent_in_population": [
+        "夯实",
+        "NPC",
+        "拉完了"
+       ],
        "present_but_not_sampled": []
       },
       "practicality": {
        "population_main_406": {
-        "完美": 2,
-        "夯实": 2,
-        "中规中矩": 2,
-        "NPC": 2,
-        "拉完了": 2
+        "完美": 1,
+        "夯实": 1,
+        "中规中矩": 1,
+        "NPC": 0,
+        "拉完了": 0
        },
        "sample_anchor_30": {
         "完美": 5,
@@ -720,16 +740,19 @@
         "NPC": 5,
         "拉完了": 5
        },
-       "structurally_absent_in_population": [],
+       "structurally_absent_in_population": [
+        "NPC",
+        "拉完了"
+       ],
        "present_but_not_sampled": []
       },
       "outcome": {
        "population_main_406": {
-        "完美": 2,
+        "完美": 0,
         "夯实": 2,
-        "中规中矩": 2,
-        "NPC": 2,
-        "拉完了": 2
+        "中规中矩": 1,
+        "NPC": 0,
+        "拉完了": 0
        },
        "sample_anchor_30": {
         "完美": 5,
@@ -752,7 +775,11 @@
         "NPC": 5,
         "拉完了": 5
        },
-       "structurally_absent_in_population": [],
+       "structurally_absent_in_population": [
+        "完美",
+        "NPC",
+        "拉完了"
+       ],
        "present_but_not_sampled": []
       }
      },

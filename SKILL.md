@@ -110,7 +110,7 @@ metadata:
 | `scripts/check_duplicates.py` | 0/1 拆解前 | 多篇同文比对：精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异（只初筛） |
 | `scripts/check_traceability.py` | 输出/批量收口/复盘 | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1）；证据不可达/缺访问状态/缺 quote 记 warning |
 | `scripts/check_reuse.py` | v2 复用收口/评测 | reuse-v1/triage-v1 确定性校验：字段/枚举/source_spans/ontology 无悬挂/triage↔reuse 一致性/许可红线（commercial_ok 必白名单+原文证据）；`--dir --triage-dir` / `--bundle`，exit 1 |
-| `scripts/check_overall.py` | 全盘复盘收口/评测 | 五件产物不变量校验：manifest 分层/去重对账、scorecard 覆盖/字段/真值语义/营销占比复算/分布合计、校准复算与阈值、H1–H10/rubric/负样本/抽检、报告章节与披露；`--dir` / `--bundle`，exit 1 |
+| `scripts/check_overall.py` | 全盘复盘收口/评测 | 五件产物不变量校验：manifest 分层/去重对账（严格模式验磁盘存在与 sha256）、scorecard 覆盖/字段/真值语义/营销占比复算/分布合计、evidence_refs 结构（严格模式解析行号引文与 claim_id）、校准复算与 grade_distribution 数值、H1–H10/rubric/负样本/抽检计数、独立评审哈希绑定（若在）、报告章节与披露；`--dir [--strict-paths/--no-strict-paths] [--qa-dir]` / `--bundle`，exit 1 |
 | `scripts/archive_urls.py` | 2 溯源 | 为目标链接生成 Archive 快照查询 URL（只生成，不抓取） |
 | `scripts/check_numbers.py` | 3 验证 | 增幅/覆盖率复算 + 分母口径警告，防子集冒充全量 |
 | `scripts/check_dates.py` | 3 验证 | 三时点机械比对 → JSON + 建议判定，防旧闻新发 |
