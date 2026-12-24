@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""archive_urls.py — 为目标链接生成 Archive/缓存快照查询 URL（validation-rules.md 证据源第 3 项）
+"""archive_urls.py — 为目标链接生成公开 Archive 快照查询 URL（validation-rules.md 证据源第 3 项）
 
-推文里的链接会删改、会 404；「发布时是什么样」只能靠快照回答。
+推文里的链接会删改、会 404；「发布时是什么样」只能靠公开快照回答。
 本脚本不抓取网页，只生成应逐个访问的查询 URL（访问与取证由执行者完成）。
+合规提示：仅查询公开归档（web.archive.org）且遵守其访问条款与频率限制；
+不查询/不尝试恢复被删除、登录墙后或付费墙后的内容。
 
 用法：
   python archive_urls.py <url> [url2 ...]
@@ -22,9 +24,8 @@ def urls_for(target: str) -> list[str]:
     if not target.lower().startswith(("http://", "https://")):
         target = "https://" + target
     return [
-        f"https://web.archive.org/web/2/{target}",      # 最近一次快照
-        f"https://web.archive.org/web/*/{target}",      # 全部快照时间线（看改动史）
-        f"https://archive.ph/newest/{target}",          # archive.today 备用源
+        f"https://web.archive.org/web/2/{target}",      # 最近一次公开快照
+        f"https://web.archive.org/web/*/{target}",      # 公开快照时间线（看改动史）
     ]
 
 

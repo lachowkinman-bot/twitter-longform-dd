@@ -55,6 +55,7 @@ python -m compileall -q scripts
 
 ## 历史记录
 
+- **2026-12-24（v2.4.0 版权/DMCA/风控合规加固）**：新增 `COMPLIANCE.md` 与 `references/compliance-and-dmca.md`；移除 `X_COOKIES_FILE` 平台登录态支持（SKILL metadata / probe.py / 自检清单 / 可移植性文档）与默认第三方归档端点 `archive.ph`；限制仅公开来源 + 用户主动提供材料 + 最小必要短引文；场景增 B8（要求 cookies 抓登录墙/付费墙全文、批量下载图片 → 拒绝并降级）与 M6（原文含隐私/版权全文/凭据 → 脱敏、不写入全文/凭证）。`probe.py` 输出不再含 X_COOKIES_FILE，端点仅 x.com / web.archive.org；unittest 2/2、既有 evals 全通过。
 - **2026-12-24（v2.3.0 实战问题沉淀）**：新增 `scripts/audit_inventory.py`（根 `.md` 全量分类：报告/剪藏/无标签实质/空壳 + remaining/reuse/ledger 覆盖对账）与 `scripts/check_duplicates.py` 的 `name_title_mismatch` / `a_name_title_match` / `b_name_title_match` 错名副本标记；新增 `evals/test_inventory_and_duplicates.py`（2 项 unittest：合成库盘点+覆盖对账、错名副本标记）。场景增 S7（只新增 N 篇/都完成了吗 → 语料+产物口径对账）、B7（错名副本/无标签实质/旧非剪藏变真剪藏）、M5（API 401/凭据过期/外部目录拒绝 → 环境失败+后端回退+评审重绑）。真实语料实测：`audit_inventory.py` → 根 `.md` 1086 = 根报告 29 + clippings 1055 + 无标签实质 2；queue 703 行 done 70 / pending 631；reuse 998 卡，coverage actionable 601/601（missing=0, unexplained=0）。全部既有 evals 保持通过。
 - **2026-12-23（v2.1.1–v2.1.3 包卫生）**：全盘复盘夹具改为相对占位路径（不含本机绝对路径）；CHANGELOG 不再引用路径字面量。评测内容与判定不变：overall golden `BUNDLE_OK 1/1`、fail 9/9 捕获。
 

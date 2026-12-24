@@ -12,7 +12,7 @@ metadata:
     env: []
   optional:
     bins: ["curl"]
-    env: ["X_COOKIES_FILE", "ARCHIVE_API_TOKEN", "HTTPS_PROXY", "HTTP_PROXY"]
+    env: ["ARCHIVE_API_TOKEN", "HTTPS_PROXY", "HTTP_PROXY"]
 ---
 
 # 推特长文尽调（twitter-longform-dd）
@@ -26,6 +26,7 @@ metadata:
 - **适用（全盘复盘扩展）**：库达到阶段性全量或要交付整体质量结论时，做冻结、分层（T1–T4）、可复算的全盘复盘与 Goal 收口；细则见 `references/overall-review.md`，确定性校验用 `scripts/check_overall.py`。
 - **不进矩阵**：satire/玩梗、纯观点（"我觉得""用惯了真舒服"）、作者明确标注的推测/想象——只记入可信度观察，不判红绿。
 - **纪律**：①绝不修改用户原文，只新建输出文件；②禁编造 URL 或凭记忆断言，每条结论附实际访问成功的链接；③剥离情绪，只认数据。实时事件结论标注"核查时点 = <日期>"。
+- **版权/DMCA/风控合规（硬红线，细则见 `references/compliance-and-dmca.md` 与仓库 `COMPLIANCE.md`）**：仅用公开可访问页面、web.archive.org 公开快照、或用户主动提供且有权使用的材料；**不绕过登录墙/付费墙/验证码/访问控制，不要求/不收集 cookies 或平台登录态**；不批量爬取、遵守 robots/站点条款/`retryAfter`；报告/复用卡/图谱/仓库只含来源链接+事实性元数据+**最小必要短引文**+自写分析，不转载全文/大段原文/真实图片音视频，受版权 grounding 放包外；凭据脱敏只写类型与位置；与 X Corp./Archive 无隶属关系；收到版权投诉按 `COMPLIANCE.md` 48 小时内下架处置。
 - **参数**：无特殊偏好时用 `assets/config.example.json` 默认值；影响结论的参数（输出语言、是否查 Archive、严格度）缺失时先问用户一次，问不到用默认并在报告头注明。
 
 ## 核心循环（0→6；每步先跑脚本，语义判断由你补）
@@ -72,6 +73,7 @@ metadata:
 
 ## 按需加载（一层引用，不预载全部）
 
+- `references/compliance-and-dmca.md`——取证/输出/发布前必读：版权与 DMCA 红线、不绕过访问控制、短引文与全文禁止、许可审核、抓取与平台风控、投诉响应流程与检查表（配套仓库根 `COMPLIANCE.md`）。
 - `references/field-lessons.md`——批量/收口/答复「新增/完成/覆盖」前必读：语料口径与无标签文件、外部同步二次改写、错名副本主条目、apply 二次扫描、401 后端回退、ledger 再冻结链、hash sync 的真实判例与检查表。
 - `references/validation-rules.md`——第 2/3 步前必读：五类对象、八类证据源、交叉验证矩阵、分级细则、反例边界。
 - `references/operations-cadence.md`——批量/长期运行、交接、定期 review-revision 与技能迭代复盘时必读：节奏表、交接最低字段、检查清单、定时任务模板、溯源 Evals 红线。
@@ -98,6 +100,7 @@ metadata:
 - **重复/旧文新发先检**：多账号或新链接同文先跑 `scripts/check_duplicates.py`；同正文换 URL/时间/作者只标「旧文章新发布」并跳过重复核查，不算独立多源；仅新增数字/事实/章节的 `update_review` 才按实质更新继续核查，边界不自动跳过。
 - **批量运行靠节奏**：单篇靠 0→6；批量/长期运行必须按 `references/operations-cadence.md` 做交接、每日心跳、每周 review-revision、每月技能迭代复盘；交接数字必须与磁盘实测一致，已知 partial_fail 不得写成 PASS；溯源硬违规 = 0 才可收口。
 - **复用导向 v2 红线**：文章默认版权保护，`commercial_ok` 只认白名单 + LICENSE 原文证据（文章称 MIT 但未见 LICENSE 原文 → `unknown`）；受版权原文的 `grounding.json` 放技能包外、不随技能分发；复用卡每项要有 `source_spans`，无证据写 `unverified`；Skill 蒸馏误触 A/B 门槛先修测试题面再改技能；改校验规则先跑 `check_reuse.py --bundle` golden/fail。
+- **版权/DMCA/平台风控红线**：不碰登录墙/付费墙/验证码/访问控制（无 cookies/登录态变量；被拦只能 `login`/`access_blocked`/`throttled`/`shell` 并请用户提供有权文本或降级）；不批量爬取/不绕限流；报告、复用卡、图谱、示例、评测与仓库只含短引文（最小必要，建议 ≤5% 且 ≤约 50 词/80 字）+ 来源署名 + 自写分析，不存全文/真实图片音视频，不以缓存/备份名义复制；凭据只记类型与位置；示例与夹具必须虚构脱敏/合成；收到版权投诉按 `COMPLIANCE.md` 立即下架并留痕。
 - **全盘复盘红线**：重复报告只计主条目一次；T3 只做报告级筛查，truth 必须 `NOT_ASSESSABLE`，不写精确占比、不写成虚假；T4 异常不进主统计分母；校准未达标不得把 LLM 评审用于全量；分布合计必须 = N；报告改过就要重跑独立评审（绑定报告 sha256）。改校验规则先跑 `check_overall.py --bundle` golden/fail。
 - **覆盖率/完成度是元声明，也要对账**：根目录 `.md` 不只是 clippings（还有根报告、无标签实质文章、空壳）；「只新增 N 篇」= 文件增量 − 重复副本，「都完成尽调」必须分 v1 逐条报告与 v2 复用卡说清分母/缺口/例外并披露无标签实质文件；不要只数 clippings 就下结论（`audit_inventory.py`；见 `references/field-lessons.md` §1）。
 - **外部同步是活的，收口/答复前再扫一次**：外部同步可能在处理途中改写已入队原笔记（错名副本被补成真文章、0 字节变完整文章、无标签变 `clippings`）。任何「已完成/已冻结/只新增 N 篇」的结论前重跑 `audit_inventory.py` + `dedupe-scan --json` + `verify-state`；有变化就重走 S0→apply→prep→wave→license/graph/evals→（ledger 变化时）再冻结链；已产卡笔记被改写要做 hash sync（只变 header 才同步 `source_hash` 并留痕）。
@@ -130,6 +133,6 @@ metadata:
 
 ## 许可与署名（Apache-2.0）
 
-- 本技能依 **Apache License 2.0** 授权（见仓库 `LICENSE` 与 `NOTICE`；仓库 https://github.com/lachowkinman-bot/twitter-longform-dd ）。
+- 本技能依 **Apache License 2.0** 授权（见仓库 `LICENSE` 与 `NOTICE`；仓库 https://github.com/lachowkinman-bot/twitter-longform-dd ）。版权/DMCA/风控合规声明见仓库 `COMPLIANCE.md` 与 `references/compliance-and-dmca.md`；本技能与 X Corp.、Internet Archive 等平台无隶属或背书关系。
 - **非作者本人（公司/组织/个人）分发、修改、再发布或商用**：必须在 README / 产品界面 / 服务说明 / 随附文档中明显注明出处、作者署名与仓库链接，并保留 `NOTICE` 全文；仅写 "Apache-2.0" 或「开源授权」不足以满足要求。建议署名：`Based on twitter-longform-dd by lachowkinman-bot (https://github.com/lachowkinman-bot/twitter-longform-dd)` 或「本产品基于 lachowkinman-bot 的 twitter-longform-dd 开发」。
 - 由 `longform-to-skill` v1.4.7（Apache-2.0，lachowkinman-bot）生成的衍生技能须同时保留其 NOTICE 全文；源文章默认版权保护（复用卡仅 `reference_only` / `unknown_needs_check`，不自动授予商用）。

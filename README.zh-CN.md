@@ -8,6 +8,17 @@
 
 对推特长文（X 长文、Article、推文串、截图转述）做**可溯源尽调**的技能：拆解事实声明并逐条溯源，交叉验证引用来源、Archive 快照与时间线，复算数字口径，评估账号可信度与传播异常，输出带证据链的验证结论、红旗分级（红/黄/绿）与待补证清单。批量/长期运行时附带去重、交接、定期 review-revision 与溯源 Evals；库达到阶段性全量时可做**全盘复盘**（冻结 manifest、T1–T4 分层评分、校准一致性、H1–H10 验收与 Goal 收口）。
 
+## 版权、DMCA 与平台风控合规（v2.4.0）
+
+本仓库按「降低版权投诉、DMCA（17 U.S.C. §512 / §1201）与平台风控风险」设计。完整政策见 [`COMPLIANCE.md`](COMPLIANCE.md) 与 [`references/compliance-and-dmca.md`](references/compliance-and-dmca.md)（不构成法律意见）。
+
+- **不绕过访问控制**：不提供/不使用 cookies、登录态、浏览器会话、验证码识别、反爬绕过或付费墙绕过。仅使用公开可访问页面（遵守站点条款与 robots.txt）、`web.archive.org` 公开快照，或用户主动提供且有权使用的材料。被登录墙/付费墙/验证码拦截时，记录为 `login` / `access_blocked` / `throttled` / `shell`，请用户提供可用文本或降级为 partial/待补证。
+- **不收集平台凭据**：不要求、不采集、不保存平台 cookies、session token 或浏览器 profile；已移除 `X_COOKIES_FILE` 类变量。原文含凭据时只写类型与位置并脱敏。
+- **不转载受版权保护的作品**：仓库、示例、评测、报告、复用卡、图谱与 Skill 包只允许来源链接、事实性元数据、**最小必要短引文**（建议 ≤ 原文 5% 且 ≤ 约 50 词/80 字；多段合计不得实质替代原文）与自写摘要/分析；不得保存或再分发全文，不得以「缓存/备份/防删除」为名复制，不得放入真实截图/图片/音视频；含受版权原文的 `grounding.json` 放技能包与仓库之外。
+- **署名与许可审核**：保留作者、来源 URL、访问日期；搬运/翻译标 `old_article_republished`，不算独立来源；`commercial_ok` 必须白名单许可 **且** 有 LICENSE 原文证据；copyleft/无许可/许可不明 → `reference_only` / `unknown`。
+- **抓取与平台风控**：仅公开页面，遵守 robots.txt、站点条款与 `retryAfter`，默认单路低频有界访问；脚本只做本地计算/校验，不含爬虫或下载器；与 X Corp.、Internet Archive 等平台无隶属、赞助或背书关系。
+- **DMCA / 版权投诉**：仓库不含第三方全文、受版权图片或音视频（示例为虚构脱敏，评测夹具为合成）。权利人可通过 GitHub Issues（标题以 `DMCA / Copyright` 开头）或仓库所有者 GitHub 主页联系；我们将在 48 小时内确认，立即移除/替换/脱敏被指内容（必要时下线争议代码）并留痕、通知提交人；如认为误报，可按 GitHub DMCA 流程提交 counter-notice。
+
 ## v2.3.0 更新——实战问题沉淀（2026-12-24）
 
 真实批量运行暴露的问题已固化为规则、脚本与回归用例（详见 [`references/field-lessons.md`](references/field-lessons.md)）：
@@ -42,7 +53,8 @@ cp -r twitter-longform-dd <项目>/.agents/skills/
 SKILL.md                       # 主工作流 + 主机要求与可移植性声明 + 降级路由（精简版）
 references/
   validation-rules.md          # 验证对象五类 / 证据源八项 / 交叉验证矩阵 / 红旗分级 / 典型坑 / 反例边界
-  field-lessons.md             # 新增 v2.3.0：实战问题与解决方法（语料口径、外部同步、错名副本、后端回退、再冻结）
+  compliance-and-dmca.md       # 新增 v2.4.0：版权/DMCA/风控红线、不绕过访问控制、短引文限制、许可审核、投诉响应
+  field-lessons.md             # v2.3.0：实战问题与解决方法（语料口径、外部同步、错名副本、后端回退、再冻结）
   reuse-v2-workflow.md         # 复用导向尽调 v2：S0–S9 流水线 / reuse-v1 契约 / 许可红线 / 本体图谱 / 互补组合 / Skill 蒸馏与 A/B 门槛
   overall-review.md            # 全盘复盘与 Goal 收口：冻结 manifest / T1–T4 分层 / scorecards / 校准 / H1–H10 / 负样本 / 独立评审 / 再冻结
   iteration-rules.md           # 迭代规则（触发 T1–T7 / 指标基线 / 变更流程 / 版本回滚 / 节奏）
@@ -54,6 +66,7 @@ examples/                      # 失败案例（口径偷换漏检）+ 成功案
 scripts/                       # 12 个纯标准库 Python 脚本（只读、无第三方包）
 evals/                         # golden / baseline-fail / traceability / reuse / overall golden+fail 用例、场景、unittest 回归
 LICENSE / NOTICE               # Apache-2.0 全文；作者署名与非作者分发/商用署名要求
+COMPLIANCE.md                  # 中英双语版权 / DMCA / 平台风控合规政策与投诉响应流程
 tests/portability-test.md      # 降级测试与回归记录
 ```
 
@@ -80,12 +93,13 @@ tests/portability-test.md      # 降级测试与回归记录
 
 ## 可移植性
 
-在陌生主机先运行 `python3 scripts/probe.py`：缺 Python → `blocking` + 补装指引；缺 curl/浏览器自动化 → 按 SKILL.md 降级矩阵运行并标注覆盖度（A 全能力 / B 静态取证 / C 纯文本分析）。凭证只能经环境变量或主机秘密管理器提供（`$X_COOKIES_FILE`、`$ARCHIVE_API_TOKEN`、LLM API key），技能文件中不含任何凭证值。LLM/评审凭据 401 或过期属于环境失败：保留零提交 FAIL 记录，并按 `references/portability-and-environment.md` §七回退。
+在陌生主机先运行 `python3 scripts/probe.py`：缺 Python → `blocking` + 补装指引；缺 curl/浏览器自动化 → 按 SKILL.md 降级矩阵运行并标注覆盖度（A 全能力 / B 静态取证 / C 纯文本分析）。仅可选凭据经环境变量或主机秘密管理器提供（可选 `$ARCHIVE_API_TOKEN`、代理、LLM 后端 key）；**不要求、不采集、不保存任何平台登录态/cookies**，技能文件中不含任何凭证值；登录墙/付费墙/验证码内容不绕过，请用户提供文本或降级为 partial。LLM/评审凭据 401 或过期属于环境失败：保留零提交 FAIL 记录，并按 `references/portability-and-environment.md` §七回退。
 
 ## 版本
 
-当前 **v2.3.0**（2026-12-24）：实战问题沉淀版——新增 `scripts/audit_inventory.py`、`check_duplicates.py` 错名副本标记、`references/field-lessons.md`；同步更新 `references/operations-cadence.md`、`overall-review.md`、`portability-and-environment.md`、`reuse-v2-workflow.md`、`validation-rules.md`；新增场景 S7/B7/M5 与 2 项 unittest 回归；中英文 README 双语（主页英文 + 中文版链接）；无既有判定/阈值变更。
+当前 **v2.4.0**（2026-12-24）：版权/DMCA/风控合规加固——新增 `COMPLIANCE.md` 与 `references/compliance-and-dmca.md`；移除平台登录态/cookies 支持（`X_COOKIES_FILE` 从 SKILL metadata、`probe.py`、自检清单与可移植性文档移除）；默认归档端点/脚本移除第三方 `archive.ph`；限制为公开页面、`web.archive.org` 公开快照与用户主动提供材料；新增最小必要短引文限制、禁止全文/再分发、许可审核、平台风控护栏与 48 小时投诉下架流程；新增合规场景 B8/M6 与双语 README 合规章节；无既有判定/阈值变更。
 
+- **v2.3.0**（2026-12-24）：实战问题沉淀版——新增 `scripts/audit_inventory.py`、`check_duplicates.py` 错名副本标记、`references/field-lessons.md`；同步更新 `references/operations-cadence.md`、`overall-review.md`、`portability-and-environment.md`、`reuse-v2-workflow.md`、`validation-rules.md`；新增场景 S7/B7/M5 与 2 项 unittest 回归；中英文 README 双语（主页英文 + 中文版链接）；无既有判定/阈值变更。
 - **v2.2.1**（2026-12-23）：`check_overall.py` 严格模式关闭剩余可绕过点（独立评审文件强制、v1_claim 缺失即失败、qa 目录按台账解析）。
 - **v2.2.0**（2026-12-23）：`check_overall.py` 独立复算增强（严格路径/sha256、evidence_refs 解析、T3 语义反转、校准分布数值复算、主题门禁必选、通用披露标记、独立评审哈希绑定、负样本期望错误码硬校验）。
 - **v2.1.x**（2026-12-22–23）：全盘复盘与 Goal 收口集成（`references/overall-review.md`、`scripts/check_overall.py`、overall golden/fail）、包路径卫生、版本一致性收敛。
@@ -106,3 +120,4 @@ tests/portability-test.md      # 降级测试与回归记录
 - 绝不修改用户提供的原文材料，只新建输出文件。
 - 批量/长期运行必须保留交接、去重台账与定期复盘记录；已知失败不静默改成 PASS。
 - 覆盖率/完成度也是声明：必须写清产物类型（v1 报告 vs v2 复用卡）、分母、缺口、例外与无标签实质文件。
+- 版权/DMCA/平台合规：不绕过访问控制、不收集 cookies/登录态、不转载全文或大段原文，仅最小必要短引文并署名；示例与评测夹具必须虚构脱敏或合成；遵守站点条款、robots.txt 与限流。

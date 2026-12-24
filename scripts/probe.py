@@ -16,9 +16,11 @@
 
 探测范围：
   bins      requires.anyBins（python3/python）+ optional.bins（curl）—— shutil.which
-  env       optional.env（X_COOKIES_FILE/ARCHIVE_API_TOKEN/HTTPS_PROXY/HTTP_PROXY）—— 只查存在性；
-            X_COOKIES_FILE 额外校验路径是否指向可读文件（不打印路径内容以外的信息）
-  endpoints x.com / web.archive.org / archive.ph —— HEAD 请求，超时 2.5 秒
+  env       optional.env（ARCHIVE_API_TOKEN/HTTPS_PROXY/HTTP_PROXY）—— 只查存在性
+  endpoints x.com / web.archive.org —— HEAD 请求，超时 2.5 秒
+
+合规（2026-12-24）：不探测、不要求、不使用任何平台登录态/cookies；
+不绕过登录墙、付费墙、验证码或访问控制，仅使用公开可达页面与用户主动提供的材料。
 
 用法：
   python probe.py                     # 探测（带缓存，TTL 300 秒）
@@ -43,13 +45,12 @@ if hasattr(sys.stdout, "reconfigure"):
 CACHE_TTL = 300  # 秒；同一会话内不重复探测
 REQUIRED_ANY_BINS = ["python3", "python"]
 OPTIONAL_BINS = ["curl"]
-OPTIONAL_ENV = ["X_COOKIES_FILE", "ARCHIVE_API_TOKEN", "HTTPS_PROXY", "HTTP_PROXY"]
-ENDPOINTS = ["https://x.com", "https://web.archive.org", "https://archive.ph"]
+OPTIONAL_ENV = ["ARCHIVE_API_TOKEN", "HTTPS_PROXY", "HTTP_PROXY"]
+ENDPOINTS = ["https://x.com", "https://web.archive.org"]
 
 DEGRADED_BY_KEY = {
     "bin.curl": "无 curl：静态取证全部依赖主机内置网页抓取工具；两者皆无 → 覆盖度 C。",
     "bin.python3|bin.python": "缺 Python：scripts/ 全部脚本不可运行；复算、日期比对、回测打分退回手工 + 双人复核。",
-    "env.X_COOKIES_FILE": "缺 X 登录态：登录墙内全文与作者历史推文不可取证，相关声明降级为「基于用户提供文本」。",
     "env.ARCHIVE_API_TOKEN": "缺 Archive token：仅影响高频快照请求，普通快照可匿名访问（基本无影响）。",
     "env.HTTPS_PROXY/env.HTTP_PROXY": "无代理：部分站点（如部分 .gov.cn）可能不可达，改用权威转述源 + Archive 快照。",
     "endpoint.*": "网络端点不可达：溯源无法进行，覆盖度 C，所有事实声明标「未验证」。",
@@ -83,13 +84,9 @@ def probe() -> dict:
     for b in OPTIONAL_BINS:
         available[f"bin.{b}"] = shutil.which(b) is not None
 
-    # env（只查存在性；X_COOKIES_FILE 额外校验指向的文件是否存在——不输出路径内容）
+    # env（只查存在性；不读取、不打印、不转存值；不探测平台登录态/cookies）
     for name in OPTIONAL_ENV:
-        raw = os.environ.get(name)
-        present = bool(raw)
-        available[f"env.{name}"] = present
-        if name == "X_COOKIES_FILE" and present:
-            available[f"env.{name}.file_readable"] = Path(raw).is_file()
+        available[f"env.{name}"] = bool(os.environ.get(name))
 
     # endpoints
     for ep in ENDPOINTS:
@@ -111,8 +108,7 @@ def probe() -> dict:
         degraded.append(DEGRADED_BY_KEY["bin.curl"])
     for name in OPTIONAL_ENV:
         if not available[f"env.{name}"]:
-            key = "env.X_COOKIES_FILE" if name == "X_COOKIES_FILE" else (
-                "env.ARCHIVE_API_TOKEN" if name == "ARCHIVE_API_TOKEN" else "env.HTTPS_PROXY/env.HTTP_PROXY")
+            key = "env.ARCHIVE_API_TOKEN" if name == "ARCHIVE_API_TOKEN" else "env.HTTPS_PROXY/env.HTTP_PROXY"
             degraded.append(DEGRADED_BY_KEY[key])
     endpoints_ok = [ep for ep in ENDPOINTS if available[f"endpoint.{ep}"]]
     degraded = list(dict.fromkeys(degraded))  # 去重保序（HTTPS_PROXY/HTTP_PROXY 同一降级路径）
@@ -183,10 +179,8 @@ def main() -> None:
             result["degraded_paths"].append(DEGRADED_BY_KEY["bin.curl"])
         for name in OPTIONAL_ENV:
             if not result["available"].get(f"env.{name}"):
-                key = ("env.X_COOKIES_FILE" if name == "X_COOKIES_FILE"
-                       else "env.ARCHIVE_API_TOKEN" if name == "ARCHIVE_API_TOKEN"
-                       else "env.HTTPS_PROXY/env.HTTP_PROXY")
-                result["degraded_paths"] = list(dict.fromkeys(result["degraded_paths"]))
+                key = "env.ARCHIVE_API_TOKEN" if name == "ARCHIVE_API_TOKEN" else "env.HTTPS_PROXY/env.HTTP_PROXY"
+                result["degraded_paths"] = list(dict.fromkeys(result["degraded_paths"] + [DEGRADED_BY_KEY[key]]))
 
     result["cached"] = False
     try:

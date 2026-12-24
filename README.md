@@ -8,6 +8,17 @@
 
 A traceable due-diligence skill for X/Twitter longform content (Articles, threads, screenshot paraphrases): decompose factual claims and trace each one to sources, cross-check cited sources, Archive snapshots and timelines, recompute numbers and denominators, assess account credibility and distribution anomalies, and output evidence-backed verdicts with red/yellow/green flags and a pending-verification list. For batch / long-running use, it adds deduplication, handoff, periodic review-revision and traceability Evals. When the corpus is mature, it supports a full **overall review** (frozen manifest, T1–T4 layered scoring, calibration consistency, H1–H10 acceptance gates and Goal closure).
 
+## Copyright, DMCA & Compliance (v2.4.0)
+
+This repository is designed to minimize copyright, DMCA (17 U.S.C. §512 / §1201) and platform risk-control exposure. See [`COMPLIANCE.md`](COMPLIANCE.md) and [`references/compliance-and-dmca.md`](references/compliance-and-dmca.md) for the full policy (not legal advice).
+
+- **No access-control bypass**: no cookies/login state, browser sessions, CAPTCHA solving, anti-bot evasion or paywall bypass. Only publicly accessible pages (consistent with site terms and robots.txt), public `web.archive.org` snapshots, or material the user actively provides and has the right to use. Blocked content is recorded as `login` / `access_blocked` / `throttled` / `shell` → ask for user-provided text or downgrade to partial.
+- **No platform credentials**: the skill does not request, collect or store platform cookies or session tokens; no `X_COOKIES_FILE`-style variables. Credentials accidentally appearing in source text are redacted to type/location only.
+- **No redistribution of copyrighted works**: repo, examples, evals, reports, reuse cards, graphs and Skill packages contain only source links, factual metadata, **minimal necessary short quotations** (recommended ≤5% of the source and ≤~50 words / 80 CJK characters; multiple excerpts must not substitute for the original) and original summaries/analysis. No full-text copies, no "cache/backup/restore" copies, no real screenshots/images/audio/video; `grounding.json` containing copyrighted text stays outside the package and repo.
+- **Attribution & license checks**: keep author/source URL/access date; reposts/translations are marked `old_article_republished`; `commercial_ok` requires a permissive whitelist license **and** LICENSE text evidence; copyleft/no-license/unknown stays `reference_only`/`unknown`.
+- **Crawling & platform risk**: public pages only, respect robots.txt / site terms / `retryAfter`, bounded low-frequency single-route access; scripts are local-only (no crawler/downloader). Not affiliated with, sponsored by, or endorsed by X Corp., the Internet Archive, or any other platform.
+- **DMCA / takedown**: the repo contains no third-party full texts, copyrighted images or media (examples are fictionalized/redacted; eval fixtures are synthetic). Rights holders can notify via GitHub Issues titled `DMCA / Copyright` or the owner's GitHub profile; we will acknowledge within 48 hours, promptly remove/replace/redact disputed material, keep a record and inform the reporter; counter-notice can follow GitHub's DMCA process.
+
 ## What's new in v2.3.0 — field lessons (2026-12-24)
 
 Real batch operations surfaced failure modes that are now baked into rules, scripts and regression tests (see [`references/field-lessons.md`](references/field-lessons.md)):
@@ -42,7 +53,8 @@ Core workflow (7 steps): **intake & environment probe (plus dedupe pre-screen) �
 SKILL.md                       # Core workflow + environment/compatibility declaration + routes
 references/
   validation-rules.md          # 5 object types / 8 evidence sources / cross-validation matrix / flag rules / pitfalls
-  field-lessons.md             # NEW v2.3.0: field problems & fixes (corpus scope, live sync, wrong-name duplicates, fallback, re-freeze)
+  compliance-and-dmca.md       # NEW v2.4.0: copyright/DMCA red lines, no access-control bypass, quote limits, license checks, takedown process
+  field-lessons.md             # v2.3.0: field problems & fixes (corpus scope, live sync, wrong-name duplicates, fallback, re-freeze)
   reuse-v2-workflow.md         # Reuse-oriented DD v2: S0–S9 / reuse-v1 contract / license red lines / ontology / combinations / skill distillation & A/B
   overall-review.md            # Overall review & Goal closure: frozen manifest / T1–T4 / scorecards / calibration / H1–H10 / negative tests / independent review / re-freeze
   iteration-rules.md           # Iteration triggers T1–T7 / metric baselines / change process / versioning & rollback / cadence
@@ -54,6 +66,7 @@ examples/                      # Failure case (denominator swap missed) + succes
 scripts/                       # 12 stdlib-only Python scripts (read-only, no third-party packages)
 evals/                         # golden / baseline-fail / traceability / reuse / overall golden+fail cases, scenarios, unittest regressions
 LICENSE / NOTICE               # Apache-2.0 text; author attribution & non-author distribution/commercial attribution requirements
+COMPLIANCE.md                  # Bilingual copyright / DMCA / platform risk-control policy & takedown process
 tests/portability-test.md      # Degradation tests & regression records
 ```
 
@@ -80,12 +93,13 @@ Before changing rules/scripts/docs, run the commands in `evals/README.md`: `case
 
 ## Portability
 
-On an unfamiliar host, run `python3 scripts/probe.py` first: missing Python → `blocking` + install guidance; missing curl / browser automation → run according to the degradation matrix in `SKILL.md` and label coverage (A full / B static evidence / C text-only). Credentials are supplied only via environment variables or the host secret manager (`$X_COOKIES_FILE`, `$ARCHIVE_API_TOKEN`, LLM API keys); no credential values are stored in skill files. If an LLM/reviewer credential fails (401/expired), treat it as an environment failure, keep FAIL records with zero commits, and fall back per `references/portability-and-environment.md` §7.
+On an unfamiliar host, run `python3 scripts/probe.py` first: missing Python → `blocking` + install guidance; missing curl / browser automation → run according to the degradation matrix in `SKILL.md` and label coverage (A full / B static evidence / C text-only). Only optional credentials are supplied via environment variables or the host secret manager (optional `$ARCHIVE_API_TOKEN`, proxy, LLM backend keys); **no platform cookies/login state are requested, collected or stored**, and no credential values are stored in skill files. Login-walled / paywalled / CAPTCHA-protected content is not bypassed — ask the user for text they may use or downgrade to partial. If an LLM/reviewer credential fails (401/expired), treat it as an environment failure, keep FAIL records with zero commits, and fall back per `references/portability-and-environment.md` §7.
 
 ## Version
 
-Current **v2.3.0** (2026-12-24): field-lessons release — new `scripts/audit_inventory.py`, wrong-name duplicate flag in `check_duplicates.py`, new `references/field-lessons.md`, update to `references/operations-cadence.md`, `overall-review.md`, `portability-and-environment.md`, `reuse-v2-workflow.md`, `validation-rules.md`, new scenarios S7/B7/M5 and 2 unittest regressions; bilingual READMEs (English homepage + 简体中文); no existing verdict/threshold changes.
+Current **v2.4.0** (2026-12-24): compliance & DMCA hardening — added `COMPLIANCE.md` and `references/compliance-and-dmca.md`; removed platform login-state/cookies support (`X_COOKIES_FILE` removed from SKILL metadata, `probe.py`, checklists and portability docs); removed third-party `archive.ph` from default archive endpoints/scripts; restricted to public pages, public `web.archive.org` snapshots and user-provided material; added minimal-quote limits, no-full-text/no-redistribution rules, license checks, platform risk-control guardrails and 48-hour takedown response; added compliance scenarios B8/M6 and README compliance sections; no existing verdict/threshold changes.
 
+- **v2.3.0** (2026-12-24): field-lessons release — new `scripts/audit_inventory.py`, wrong-name duplicate flag in `check_duplicates.py`, new `references/field-lessons.md`, update to `references/operations-cadence.md`, `overall-review.md`, `portability-and-environment.md`, `reuse-v2-workflow.md`, `validation-rules.md`, new scenarios S7/B7/M5 and 2 unittest regressions; bilingual READMEs (English homepage + 简体中文); no existing verdict/threshold changes.
 - **v2.2.1** (2026-12-23): strict mode closes remaining bypasses in `check_overall.py` (independent review required, missing v1 claim ledger fails, qa dir resolution by ledger).
 - **v2.2.0** (2026-12-23): `check_overall.py` independent recompute (strict paths/sha256, evidence_refs parsing, T3 semantics, calibration distribution recompute, meta gate required, generic disclosure markers, independent-review sha256 binding, expected error codes for negative samples).
 - **v2.1.x** (2026-12-22–23): overall review & Goal closure integration (`references/overall-review.md`, `scripts/check_overall.py`, overall golden/fail cases), package hygiene, version consistency.
@@ -106,3 +120,4 @@ Current **v2.3.0** (2026-12-24): field-lessons release — new `scripts/audit_in
 - Never modify the user's source material; only create new output files.
 - Batch / long-running work must keep handoffs, dedupe ledgers and periodic review records; known failures must never be silently rewritten as PASS.
 - Coverage/completion statements are claims too: state the artifact type (v1 report vs v2 reuse card), denominator, gaps, exceptions and untagged substantive files.
+- Copyright/DMCA/platform compliance: no access-control bypass, no cookies/login state collection, no full-text or long-excerpt redistribution, minimal necessary quotes with attribution only; examples and eval fixtures must stay fictional/redacted or synthetic; comply with site terms, robots.txt and rate limits.

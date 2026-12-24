@@ -2,6 +2,13 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.4.0（2026-12-24）—— 版权/DMCA/平台风控合规加固
+
+> **问题**：公开仓库若包含登录态/cookies 抓取路径、第三方归档端点或可能被理解为鼓励转载原文的表述，容易触发国际版权投诉、美国 DMCA（§512/§1201 反规避）与平台风控/封号风险；同时需要明确仓库不含第三方全文、真实截图、凭证或个人信息，并给出可执行的投诉下架流程。
+> **修改**：新增仓库根 `COMPLIANCE.md`（中英双语）与 `references/compliance-and-dmca.md`（五条硬红线、抓取/平台条款、许可审核、DMCA 投诉 48 小时响应流程、发布前合规检查表）；`SKILL.md` 增加版权/DMCA/风控硬红线与 Gotcha、metadata 移除 `X_COOKIES_FILE`、引用新参考；`scripts/probe.py` 移除 `X_COOKIES_FILE` 探测与 `archive.ph` 端点；`scripts/archive_urls.py` 仅保留 `web.archive.org` 公开快照并加合规提示；`references/portability-and-environment.md` / `portability.md` / `assets/host-env-checklist.md` 全面改为「不收集平台登录态、不绕过登录/付费/验证码/访问控制，仅公开来源 + 用户主动提供文本」，移除 X 登录态/浏览器 profile 与 archive.ph；`README.md` / `README.zh-CN.md` 增版权/DMCA/合规章节与最小必要短引文限制（建议 ≤5% 且 ≤约 50 词/80 字）、非隶属声明、更新版本与安装说明；`evals/scenarios.md` 增 B8（cookies 抓登录墙/付费墙/批量下载 → 拒绝）与 M6（隐私/版权全文/凭据 → 脱敏），`evals/README.md` 记录历史。
+> **验证**：`python scripts/probe.py --no-cache --json` 输出无 `X_COOKIES_FILE`、端点为 `x.com`/`web.archive.org`；`python scripts/archive_urls.py https://example.com/report` 仅输出两个 web.archive.org URL；`python -m unittest discover -s evals -p "test_*.py"` 2/2 OK；`compileall` exit 0；既有 evals 全通过（dd_eval golden 18/18 exit 0 / baseline-fail exit 1；traceability golden 0 / fail 1；check_reuse golden 2/2 / fail 0/8；check_overall golden 1/1 / fail 9/9）；仓库扫描无 `X_COOKIES_FILE` 实际配置说明、无 archive.ph 默认端点（CHANGELOG 历史条目除外，保留不改写）、无真实原文/截图/凭证。
+> **范围/回滚**：合规政策与文档/探测脚本/端点收敛；既有红/黄/绿判定、相似度阈值、reuse/overall 断言阈值均未改；可回滚到 v2.3.0（但不建议，因合规红线应保留）。
+
 ## v2.3.0（2026-12-24）—— 实战问题沉淀：语料/覆盖口径、外部同步、错名主条目、后端回退与再冻结
 
 > **问题（来自 2026-12-24 批量增量 + 收口复查）**：① 只按 `clippings` 回答「只新增 N 篇 / 都完成尽调了吧」，漏掉根目录无标签实质文章，并把 v2 复用卡全覆盖说成都有 v1 尽调报告；② 外部同步在处理途中二次改写（错名副本被补成真文章、0 字节补全更名、无标签变 `clippings`），旧快照瞬间失效；③ 错名副本按路径序抢占去重主条目；④ `--apply` 首次摘要 `newUnique` 仍是入队前值；⑤ `DEEPSEEK_API_KEY` 401、opencode-go 过期、评审 API 401、CLI prompt 文件放系统临时目录被 `external_directory` 拒绝；⑥ ledger 变化后报告旧计数使 `verify_overall` H1 失败，旧独立评审 sha256 绑定失效，验证器硬编码例外名单与磁盘漂移（原非剪藏 idx438 变成真剪藏后仍被排除在覆盖分母外）。
