@@ -2,6 +2,13 @@
 
 > 追加式日志：新条目写在顶部，禁止改写历史条目。每条含"问题→修改→验证（before/after）"。版本规则见 references/iteration-rules.md §四。
 
+## v2.3.0（2026-12-24）—— 实战问题沉淀：语料/覆盖口径、外部同步、错名主条目、后端回退与再冻结
+
+> **问题（来自 2026-12-24 批量增量 + 收口复查）**：① 只按 `clippings` 回答「只新增 N 篇 / 都完成尽调了吧」，漏掉根目录无标签实质文章，并把 v2 复用卡全覆盖说成都有 v1 尽调报告；② 外部同步在处理途中二次改写（错名副本被补成真文章、0 字节补全更名、无标签变 `clippings`），旧快照瞬间失效；③ 错名副本按路径序抢占去重主条目；④ `--apply` 首次摘要 `newUnique` 仍是入队前值；⑤ `DEEPSEEK_API_KEY` 401、opencode-go 过期、评审 API 401、CLI prompt 文件放系统临时目录被 `external_directory` 拒绝；⑥ ledger 变化后报告旧计数使 `verify_overall` H1 失败，旧独立评审 sha256 绑定失效，验证器硬编码例外名单与磁盘漂移（原非剪藏 idx438 变成真剪藏后仍被排除在覆盖分母外）。
+> **修改**：新增 `scripts/audit_inventory.py`（根 `.md` 全量分类：报告/剪藏/无标签实质/空壳；可选 remaining/reuse/ledger 覆盖对账 + 例外分类 + warnings）；`scripts/check_duplicates.py` 增 `name_title_mismatch` / `a_name_title_match` / `b_name_title_match` 错名副本提示；新增 `references/field-lessons.md`（8 节实战判例 + 收口检查表）；更新 `SKILL.md` description（新增语料盘点/覆盖口径/凭据回退/再冻结触发词；compatibility 十一→十二脚本）、批量与长期运行、按需加载、5 条 Gotchas、脚本表；更新 `references/operations-cadence.md`（节奏表、交接最低字段 7 条、review-revision 清单、unittest 命令）、`overall-review.md`（§6 评审后端回退、§7 再冻结完整链与硬编码例外、§8 状态依赖 gate、§10 红线）、`portability-and-environment.md`（新增 §七 凭据失效与模型/评审后端回退；脚本计数 12）、`reuse-v2-workflow.md`（3.1 Gotchas 增 5 条）、`validation-rules.md`（典型坑 #9 覆盖率/完成度元声明对账）；新增 `evals/test_inventory_and_duplicates.py`（2 项回归）、`evals/scenarios.md` 增 S7/B7/M5、`evals/README.md` 增命令与历史；双语 README（`README.md` 英文主页 + `README.zh-CN.md` 中文版互链）。
+> **验证**：`python -m unittest discover -s evals -p "test_*.py"` 2/2 OK（合成库盘点+覆盖对账；错名副本标记）；真实 1055 clippings 库 `audit_inventory.py`：根 `.md` 1086 = 根报告 29 + clippings 1055 + 无标签实质 2；queue 703 行 done 70 / pending 631；reuse 998 卡，coverage actionable 601/601（missing=0 / unexplained=0）；`check_duplicates.py --dir` 对含错名副本合成样本正确标出 mismatch；既有 evals 保持通过：`dd_eval` golden 18/18 exit 0 / baseline-fail exit 1；traceability golden exit 0 / fail exit 1；`check_reuse` golden 2/2 exit 0 / fail 0/8 exit 1；`check_overall` golden `BUNDLE_OK 1/1` / fail 9/9 捕获；`compileall` exit 0。
+> **范围/回滚**：新增脚本/回归/文档与触发词；既有红/黄/绿判定、相似度阈值（0.98/0.85）、reuse/overall 断言阈值均未改；可回滚到 v2.2.1。
+
 ## v2.2.1（2026-12-23）—— 严格模式关闭剩余可绕过点
 
 > **问题**：第二轮 L2 指出独立评审文件“若在”才校验、可被缺失绕过；严格模式下 v1_claim 的 qa 文件缺失会静默跳过；营销占比/校准复算容差未在文档说明。

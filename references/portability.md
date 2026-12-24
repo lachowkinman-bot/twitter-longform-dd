@@ -8,7 +8,7 @@
 - `references/portability-and-environment.md`、`references/portability.md`（本文件）。
 - `assets/` 全部模板（含 CHANGELOG）。
 - `examples/` 两案例。
-- `scripts/` 十个 Python 脚本（`check_dates.py`、`extract_claims.py`、`dd_eval.py`、`check_numbers.py`、`present.py`、`archive_urls.py`、`probe.py`、`check_duplicates.py`、`check_traceability.py`、`check_reuse.py`）——**仅依赖 Python ≥3.8 标准库**，无第三方包；除 `archive_urls.py`（只生成 URL 字符串）外均为本地计算。
+- `scripts/` **12 个** Python 脚本（`probe.py`、`present.py`、`extract_claims.py`、`check_duplicates.py`、`audit_inventory.py`、`check_traceability.py`、`check_reuse.py`、`check_overall.py`、`archive_urls.py`、`check_numbers.py`、`check_dates.py`、`dd_eval.py`）——**仅依赖 Python ≥3.8 标准库**，无第三方包；除 `archive_urls.py`（只生成 URL 字符串）外均为本地计算（`audit_inventory.py` 只读本地文件）。
   注意：复制到新主机后仍需先跑 `scripts/probe.py`（P1 探测 Python 本身），且工具面（浏览器自动化/内置抓取）随宿主而变。
 
 ## 需环境适配（可降级，每主机先跑自检）

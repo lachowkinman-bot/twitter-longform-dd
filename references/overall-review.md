@@ -62,15 +62,22 @@ report-meta.json            跨报告主题与报告摘要（可选，但主题�
 - 新上下文评审（不参与撰写）只依据：独立脚本从磁盘重算的摘要 + 报告全文；输出 `{verdict, critical[], major[], minor[], checks[]}`。
 - 评审结果必须绑定当前报告 `sha256`（与独立摘要同哈希）；报告任何修改后必须重跑评审并重新绑定，否则旧 PASS 无效。
 - 独立脚本另做一套不同种子/选择规则的抽检，与主脚本抽检互为对照。
+- **评审模型/凭据回退（2026-12-24）**：评审 API 401/额度耗尽属于环境失败，不是报告质量结论。按顺序尝试可用后端（如 API 失败 → 全新上下文的 CLI 模型 `opencode run --model opencode/deepseek-v4.1-flash-free --format json`），**系统提示、用户消息、独立摘要、`report_sha256` 绑定完全不变**；在 `reviewer` 中记录 `model` 与 `backend`；空输出/超时重试一次；prompt 文件放工作区内（外部临时目录会被权限拒绝，`-f` 放在位置参数之后）。回退成功同样是有效 fresh-context 评审；回退失败则不得伪造 PASS / 不得沿用旧 sha 的 PASS。
+- 计算机可读校验：`independent-review.json.independent_digest_file` 指向同目录 digest；`independent-review-digest.json.report_sha256 == independent-review.json.reviewer.report_sha256 == sha256(报告)`；抽检 matched == sampled（≥10）。
 
 ## 7. 漂移与再冻结（何时重跑）
 
-- 语料/去重台账是**活的**：外部同步会新增剪藏、改写原笔记、更新重复台账。manifest 冻结后发生这些变化时：
-  1. 先跑实时扫描与状态核验（`dedupe-scan --json`、`verify-state`）；
+- 语料/去重台账是**活的**：外部同步会新增剪藏、改写原笔记、更新重复台账，甚至在两次检查之间把「错名副本」补成真文章、把无标签文件变 `clippings`。manifest 冻结后发生这些变化时：
+  1. 先跑实时扫描与状态核验（`audit_inventory.py`、`dedupe-scan --json`、`verify-state`）；确认是所有变化而非单一文件；
   2. 若只影响去重台账（无新增可见报告）：重生成 manifest → scorecards → 主报告 → `verify_overall` → 重跑独立评审（报告哈希已变）；
   3. 若有新增可见报告：重新分层/评分，再走完整验收；
   4. 每次再冻结都记录原因与差异，不静默改数。
-- 全盘复盘的分母是**可见 v1 报告**；v2 复用卡/图谱的增量不自动改变本表分母，应在报告中另作旁证披露。
+- **ledger 组数/成员数直接写在报告里并被校验**：`verify_overall` H1 要求报告正文包含当前 `${duplicateGroups} 个重复组 / ${duplicateMembers} 个重复成员`。台账数字变了但报告没重建 → H1 立即失败。反之，只改报告不改 ledger 也是假通过。
+- **再冻结完整链（2026-12-24 实测，缺一不可）**：
+  `audit_inventory.py / dedupe-scan --json / verify-state` → `build_manifest` → `build_scorecards` → `build_report` → `verify_overall` → `independent_review`（重绑新报告 sha256；401 时 fresh-context 回退）→ `build_goal_manifest`（`goal-manifest.total == 实时 clippings`）→ `sync_state_counts`（从 `verify-state --json` / evals / ledger / 磁盘派生，**禁止硬编码** done/pending/skillLatest）→ `workflow-heartbeat` → `workflow-review-revision` → `verify-goal`。
+- **报告与状态快照的时间一致性**：`build_report` 会引用最新 `review-revision-*.json`、heartbeat、snapshot；所以先跑 heartbeat + review-revision + sync_state_counts，再 build_report；否则再冻结报告仍引用旧 review/旧技能版本。技能版本/HEAD 更新后必须同步 `snapshot.skillLatest`，否则 G8 skill sync 失败。
+- **硬编码例外会与磁盘漂移**：`verify-p3` / `reuse-evals` 的排除集合（暂缓/缺失/非剪藏）与覆盖分母必须从 `known-missing-notes.json` + `verify-state --json`（`nonClippingNotDone` / `missingNotes`）动态派生；外部同步把原非剪藏补成真剪藏后，它应进入 actionable 并补卡，而不是被旧名单静默排除。
+- 全盘复盘的分母是**可见 v1 报告**；v2 复用卡/图谱的增量不自动改变本表分母，应在报告中另作旁证披露。**答复时不得把「v2 复用卡全覆盖」写成「所有文章都有 v1 尽调报告」**。
 
 ## 8. Goal 收口验收器（不变量式）
 
@@ -80,6 +87,7 @@ report-meta.json            跨报告主题与报告摘要（可选，但主题�
 - **不变量而非常量**：不硬编码报告数/资产数/节点数；用“manifest == 实时总数”“coverage covered == actionable 且 missing=0”“license ledger 每行 direct 必白名单+原文证据”“graph entities == entities.jsonl 行数”这类关系式。常量会随语料增长变成假失败或假通过。
 - **每个 gate 有多条检查**（G0–G9），每条给 `pass + evidence`；`all_pass` 只能由检查聚合，不能手写。
 - **反作弊**：负样本注入在内存克隆中完成；校准从 pairs 复算；独立评审绑定报告 sha256；分布合计=N；已知例外交付必须保留披露。
+- **状态依赖 gate**：G0 要求 `goal-manifest.total == 实时 clippings` 且 `newUnique=0/reviewQueue=0`；G8 要求当天 heartbeat、`snapshot.skillLatest` == 技能 HEAD/版本、review-revision 当天文件 ok；G9 要求 `progress.json`/`snapshot.json` 的 `lastUpdated` 为北京时间当天且 goalClosure 完整。任何语料/ledger/技能变更后必须重跑 `build_goal_manifest`（如需）、`sync_state_counts`、heartbeat、review-revision 再跑 `verify-goal`；不要手改状态文件计数。
 - 输出 `GOAL_VERIFY.json` 并在对话里逐条贴证据；`all_pass=true` 才可声明完成。
 
 ## 9. 确定性校验命令
@@ -106,4 +114,5 @@ python scripts/check_overall.py --bundle evals/cases-overall-fail.json    # 期�
 - 证据不足 ≠ 假；原帖裁定 ≠ 报告质量。
 - 校准不过不放大 LLM 评审；负样本抓不到说明验收器失效，先修验收器。
 - 数字必须由冻结 manifest 复算；手改数字或“四舍五入对不上但看起来差不多”一律返工。
-- 已知 partial_fail / 暂缓 / 缺失 / 非剪藏不得洗白成 PASS。
+- 已知 partial_fail / 暂缓 / 缺失 / 非剪藏不得洗白成 PASS；但被外部同步补全的原非剪藏（如 0 字节→完整文章）应按实时扫描重新纳入行动项，不能靠旧例外名单继续排除。
+- 报告/台账任一变化都会使旧独立评审 PASS 失效：必须重跑并重新绑定报告 sha256；环境 401 不豁免，走 fresh-context 回退。

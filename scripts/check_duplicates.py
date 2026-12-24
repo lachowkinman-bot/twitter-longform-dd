@@ -22,6 +22,11 @@ near_duplicate_review），附相似度、元数据变化、是否含实质新�
 
 说明：脚本只做初筛，不做最终裁定；同一正文的多个账号/链接不是独立来源；
 只有新增事实才按 update 处理；不修改任何输入文件。
+
+2026-12-24 增补：文件名与 frontmatter title 一致性标记（name_title_mismatch /
+a_name_title_match / b_name_title_match）。外部同步可能把同一正文写成多个文件名
+（其中个别文件名来自另一篇文章）；去重分组后选主条目时应优先文件名与 title
+一致的成员，不能只按路径序，否则错名副本会抢占主条目进入队列。
 """
 import argparse
 import hashlib
@@ -84,6 +89,24 @@ def load_doc(path: Path):
         "raw_hash": hashlib.sha256(text.encode("utf-8")).hexdigest(),
         "shingles": {norm[i:i + 5] for i in range(max(0, len(norm) - 4))} if norm else set(),
     }
+
+
+def name_title_match(doc) -> bool:
+    """文件名（去 .md）与 frontmatter title 规范化后是否一致（前 24 字符）。
+    仅用于提示错名副本风险，不改变重复分类/阈值。"""
+    def c(s):
+        s = str(s or "").strip().lower()
+        s = re.sub(r"\.md$", "", s)
+        s = re.sub(r'[\\"“”\'‘’`]', "", s)
+        s = re.sub(r"[：:]", " ", s)
+        return re.sub(r"\s+", " ", s).strip()
+    fn = re.sub(r" 1$", "", c(doc.get("name")))
+    tt = re.sub(r" 1$", "", c(doc.get("title")))
+    if fn == tt:
+        return True
+    if len(fn) < 8 or len(tt) < 8:
+        return False
+    return fn[:24] == tt[:24]
 
 
 def jaccard(a: set, b: set) -> float:
@@ -178,6 +201,8 @@ def main():
     if len(paths) < 2:
         raise SystemExit("至少需要 2 个文件（或 --dir 含多个 .md）")
     docs = [load_doc(p) for p in paths]
+    match_by_path = {d["path"]: name_title_match(d) for d in docs}
+    mismatch = [{"path": d["path"], "name": d["name"], "title": d["title"]} for d in docs if not match_by_path[d["path"]]]
     pairs = []
     for i in range(len(docs)):
         for j in range(i + 1, len(docs)):
@@ -188,10 +213,13 @@ def main():
                 "a": docs[i]["path"], "b": docs[j]["path"],
                 **r,
                 "a_title": docs[i]["title"], "b_title": docs[j]["title"],
+                "a_name_title_match": match_by_path[docs[i]["path"]],
+                "b_name_title_match": match_by_path[docs[j]["path"]],
             })
     result = {
         "files": len(docs),
         "pairs": pairs,
+        "name_title_mismatch": mismatch,
         "summary": {
             "exact_duplicate": sum(1 for p in pairs if p["kind"] == "exact_duplicate"),
             "duplicate_copy": sum(1 for p in pairs if p["kind"] == "duplicate_copy"),
@@ -204,6 +232,10 @@ def main():
         print(json.dumps(result, ensure_ascii=False, indent=2))
     else:
         print(f"文件数：{len(docs)}；命中重复/相近对：{len(pairs)}")
+        if mismatch:
+            print(f"⚠ 文件名与 frontmatter title 不一致：{len(mismatch)} 个（错名副本可能抢占主条目；选主前核对，勿仅按路径序）")
+            for m in mismatch:
+                print(f"  - {m['name']}  (title: {m['title'][:60]})")
         for p in pairs:
             print(f"[{p['kind']}] {p['label']} sim={p['similarity']} skip={p['skip']}")
             print(f"  A: {p['a']}")

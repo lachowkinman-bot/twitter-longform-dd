@@ -15,6 +15,7 @@
 | `cases-reuse-fail.json` | 复用导向 v2 违规用例（8 条：GPL 标 commercial_ok、证据过短、坏 span、坏 source_hash、悬挂关系、triage 不一致、缺 summary、allowed_use 非法），应退出 1 |
 | `cases-overall-golden.json` | 全盘复盘合规用例（合成 5 份可见报告 = T1/T2/T3/T4 + 1 重复成员；408/406 式对账、T3 `NOT_ASSESSABLE`、营销占比可复算、校准 25 单元×4 维可复算、H1–H10/rubric/负样本/抽检齐全），`check_overall.py --bundle` 应 `BUNDLE_OK` |
 | `cases-overall-fail.json` | 全盘复盘负样本（9 条：漏报告、重复算两次、T3 写虚假、高档成果无外部证据、营销比例算错、高档可落地无步骤依据、结论无证据引用、分布合计≠N、主题支撑<3）；每条都必须被 `check_overall.py` 捕获 |
+| `test_inventory_and_duplicates.py` | 2026-12-24 新增回归（unittest）：`audit_inventory.py` 根 `.md` 盘点/队列/覆盖对账；`check_duplicates.py` 错名副本 `name_title_mismatch` 标记 |
 
 ## 运行
 
@@ -40,7 +41,9 @@ python3 scripts/check_numbers.py coverage --total 53159 --subset 25100 --claimed
 python3 scripts/check_dates.py --publish 2026-11-08 --event 2026-08-11 --deadline 2026-09-09 --material 2026-08-11
 python3 scripts/archive_urls.py https://example.com/report
 python3 scripts/check_duplicates.py --dir <样本目录> --json
+python3 scripts/audit_inventory.py --vault <库根> --remaining <remaining.tsv> --reuse-dir <reuse/reuse> --duplicate-ledger <duplicate-ledger.json> --deferred <idx>
 python3 scripts/check_traceability.py evals/cases-traceability-golden.json --json
+python -m unittest discover -s evals -p "test_*.py" -v   # 期望 2 tests OK（inventory + duplicate mismatch）
 python -m compileall -q scripts
 ```
 
@@ -52,6 +55,7 @@ python -m compileall -q scripts
 
 ## 历史记录
 
+- **2026-12-24（v2.3.0 实战问题沉淀）**：新增 `scripts/audit_inventory.py`（根 `.md` 全量分类：报告/剪藏/无标签实质/空壳 + remaining/reuse/ledger 覆盖对账）与 `scripts/check_duplicates.py` 的 `name_title_mismatch` / `a_name_title_match` / `b_name_title_match` 错名副本标记；新增 `evals/test_inventory_and_duplicates.py`（2 项 unittest：合成库盘点+覆盖对账、错名副本标记）。场景增 S7（只新增 N 篇/都完成了吗 → 语料+产物口径对账）、B7（错名副本/无标签实质/旧非剪藏变真剪藏）、M5（API 401/凭据过期/外部目录拒绝 → 环境失败+后端回退+评审重绑）。真实语料实测：`audit_inventory.py` → 根 `.md` 1086 = 根报告 29 + clippings 1055 + 无标签实质 2；queue 703 行 done 70 / pending 631；reuse 998 卡，coverage actionable 601/601（missing=0, unexplained=0）。全部既有 evals 保持通过。
 - **2026-12-23（v2.1.1–v2.1.3 包卫生）**：全盘复盘夹具改为相对占位路径（不含本机绝对路径）；CHANGELOG 不再引用路径字面量。评测内容与判定不变：overall golden `BUNDLE_OK 1/1`、fail 9/9 捕获。
 
 - **2026-12-22（v2.1.0 全盘复盘集成）**：新增 `scripts/check_overall.py`（五件产物不变量校验）与 `cases-overall-golden.json` / `cases-overall-fail.json`（golden 合成 5 报告用例 1/1 `BUNDLE_OK`；fail 9 条负样本全部被捕获：漏报告、重复计两次、T3 写虚假、高档成果无外部证据、营销比例算错、高档可落地无步骤依据、结论无引用、分布合计≠N、主题支撑<3）。用真实 418 份报告的 `全盘复盘/` 目录冒烟：`OVERALL_CHECK OK | failures=0 | main_rows=406 truth_total=1700`。

@@ -1,9 +1,9 @@
 ---
 name: twitter-longform-dd
-description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大，包括 fact-check、辟谣求证、来源溯源、作者身份与传播异常评估；用户发来推文链接或截图要求判断真假、可信度或"尽调"时适用。纯观点、玩梗、讽刺文本不据此判真假（仅记可信度观察）。批量/长期运行、复用导向尽调（沉淀可复用方法论、代码资产、Skill 候选、许可边界、本体图谱与组合）或全盘复盘（整体质量评分、分层证据、校准一致性、H1–H10 验收与 Goal 收口）亦适用。English: X/Twitter longform fact-check and reuse-oriented due diligence (source traceability, evidence URL verification, red/yellow/green flags, reuse cards, ontology graph, skill distillation, overall review with scorecards/calibration/acceptance gates; Apache-2.0; attribution required for non-author distribution or commercial use).
+description: Use when 用户要核查推特/X 长文、推文串或截图转述是否属实、造假或夸大（fact-check、辟谣求证、来源溯源、作者身份与传播异常）；发来推文链接/截图要求判断真假、可信度或"尽调"时适用；纯观点、玩梗、讽刺不判真假。批量/长期运行、复用导向尽调（方法论/代码资产/Skill 候选/许可/本体图谱/组合）、全盘复盘（分层评分/校准/H1–H10/Goal 收口）、语料盘点与覆盖口径对账（新增/重复/无标签文件，v1报告 vs v2复用卡）或模型/评审凭据失效回退与再冻结亦适用。English: X/Twitter longform fact-check & reuse-oriented due diligence (evidence traceability, red/yellow/green flags, reuse cards, ontology graph, skill distillation, overall review, corpus coverage audit, backend/reviewer fallback, re-freeze re-review; Apache-2.0; attribution required for non-author distribution or commercial use).
 license: Apache-2.0
 compatibility: >-
-  必需 Python ≥3.8（scripts/ 十一脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
+  必需 Python ≥3.8（scripts/ 十二脚本均为标准库实现，无第三方包）。可选 curl、浏览器自动化、代理与登录态，
   缺失时按 references/portability-and-environment.md 降级；运行时以 scripts/probe.py 探测为准。
 metadata:
   requires:
@@ -64,13 +64,15 @@ metadata:
 
 ## 批量与长期运行（按需）
 
-- **新内容与去重**：每批开始前跑 `check_duplicates.py`；只有唯一新内容进待办（追加前备份、旧行不动）；重复/旧文新发记 Duplicate Ledger 不占队列；`update_review` 与 0.85–0.98 边界进复核队列，不自动跳过。
+- **新内容与去重**：每批开始前先跑 `audit_inventory.py` 盘点根目录 `.md` 构成（报告 / clippings / 无标签实质 / 空壳），再跑 `check_duplicates.py`；只有唯一新内容进待办（追加前备份、旧行不动）；重复/旧文新发记 Duplicate Ledger 不占队列；`update_review` 与 0.85–0.98 边界进复核队列，不自动跳过；入队后**二次扫描确认 `newUnique=0`**。
+- **语料口径与覆盖声明**：回答「只新增 N 篇」「其他不重复文章都完成尽调了吗」前必须用 `audit_inventory.py` 对账：分清 **v1《尽调报告》** 与 **v2 复用尽调卡** 两类产物、分母/缺口/例外（暂缓/重复成员/缺失/空壳）；无标签实质 `.md` 单列披露并问用户是否纳入；不得用复用卡全覆盖冒充都有 v1 报告；收口/答复前再实时扫一次（外部同步会补全/改名/改标签）。细则与真实判例见 `references/field-lessons.md`。
 - **交接与定期复盘**：按 `references/operations-cadence.md` 维护交接最低字段，并设每日交接心跳、每周 review-revision、每月技能迭代复盘；定时不可用时按该文件降级补偿，不得跳过。
 - **溯源 Evals**：用 `scripts/check_traceability.py` 审计 claim→证据→URL 访问→quote 链；决定性裁定（SUPPORTED/REFUTED/MISLEADING）无“访问成功 URL + 非空 quote”即硬违规（退出码 1）；证据 URL 访问失败只进 warning 并由 G2 阻断，不能当作证实/证伪依据。
 - **全盘复盘**：语料阶段性全量后按 `references/overall-review.md` 冻结 manifest（含库根报告）+ 分层 + scorecards + 校准 + 12 章报告 + H1–H10/负样本/抽检 + 独立评审；用 `scripts/check_overall.py` 做确定性不变量校验。去重台账/语料变化后按再冻结流程重跑，不静默改数。
 
 ## 按需加载（一层引用，不预载全部）
 
+- `references/field-lessons.md`——批量/收口/答复「新增/完成/覆盖」前必读：语料口径与无标签文件、外部同步二次改写、错名副本主条目、apply 二次扫描、401 后端回退、ledger 再冻结链、hash sync 的真实判例与检查表。
 - `references/validation-rules.md`——第 2/3 步前必读：五类对象、八类证据源、交叉验证矩阵、分级细则、反例边界。
 - `references/operations-cadence.md`——批量/长期运行、交接、定期 review-revision 与技能迭代复盘时必读：节奏表、交接最低字段、检查清单、定时任务模板、溯源 Evals 红线。
 - `references/reuse-v2-workflow.md`——做复用导向尽调 v2（S0–S9：prep-pack/triage/reuse/7 区块复用卡/本体图谱/互补组合/Skill 蒸馏/许可红线/token 纪律）时必读。
@@ -97,6 +99,11 @@ metadata:
 - **批量运行靠节奏**：单篇靠 0→6；批量/长期运行必须按 `references/operations-cadence.md` 做交接、每日心跳、每周 review-revision、每月技能迭代复盘；交接数字必须与磁盘实测一致，已知 partial_fail 不得写成 PASS；溯源硬违规 = 0 才可收口。
 - **复用导向 v2 红线**：文章默认版权保护，`commercial_ok` 只认白名单 + LICENSE 原文证据（文章称 MIT 但未见 LICENSE 原文 → `unknown`）；受版权原文的 `grounding.json` 放技能包外、不随技能分发；复用卡每项要有 `source_spans`，无证据写 `unverified`；Skill 蒸馏误触 A/B 门槛先修测试题面再改技能；改校验规则先跑 `check_reuse.py --bundle` golden/fail。
 - **全盘复盘红线**：重复报告只计主条目一次；T3 只做报告级筛查，truth 必须 `NOT_ASSESSABLE`，不写精确占比、不写成虚假；T4 异常不进主统计分母；校准未达标不得把 LLM 评审用于全量；分布合计必须 = N；报告改过就要重跑独立评审（绑定报告 sha256）。改校验规则先跑 `check_overall.py --bundle` golden/fail。
+- **覆盖率/完成度是元声明，也要对账**：根目录 `.md` 不只是 clippings（还有根报告、无标签实质文章、空壳）；「只新增 N 篇」= 文件增量 − 重复副本，「都完成尽调」必须分 v1 逐条报告与 v2 复用卡说清分母/缺口/例外并披露无标签实质文件；不要只数 clippings 就下结论（`audit_inventory.py`；见 `references/field-lessons.md` §1）。
+- **外部同步是活的，收口/答复前再扫一次**：外部同步可能在处理途中改写已入队原笔记（错名副本被补成真文章、0 字节变完整文章、无标签变 `clippings`）。任何「已完成/已冻结/只新增 N 篇」的结论前重跑 `audit_inventory.py` + `dedupe-scan --json` + `verify-state`；有变化就重走 S0→apply→prep→wave→license/graph/evals→（ledger 变化时）再冻结链；已产卡笔记被改写要做 hash sync（只变 header 才同步 `source_hash` 并留痕）。
+- **错名副本会抢占主条目**：同一正文多个文件名时，未 tracked 且无人工判定的重复组优先「文件名与 frontmatter title 一致」的成员为主条目（人工判定组保持原选主），入队后核对 `remaining.tsv` 新行文件名；`check_duplicates.py` 的 `name_title_mismatch` 可预警，别只按路径序。
+- **`--apply` 之后必须二次扫描**：首次 apply 摘要的 `newUnique` 可能仍是入队前值（15/4），以第二次扫描 `newUnique=0` + 队列行数 = 旧+appended 为准；备份与 appended idx 入交接。
+- **凭据/模型失败不是内容失败**：401/额度/超时/空输出属于环境失败，停波并保留 FAIL 空提交（不写 PASS、不留半写）；可回退可用后端（如 `opencode run --model opencode/deepseek-v4.1-flash-free`）用同批 ids 新 wave 重跑并留痕 backend switch——prompt 文件放工作区内、`-f` 在位置参数后、空输出重试一次；独立评审同法回退且保持报告 sha256 绑定。**改台账后旧报告/旧 PASS 失效**：ledger 组数/成员数变化→重建 manifest/scorecards/报告/verify_overall→重跑独立评审并重绑 sha256→刷新 goal-manifest 与状态快照（从磁盘派生，禁止硬编码）→heartbeat→review-revision→verify-goal（详见 `references/overall-review.md` §7）。
 
 ## 可复用脚本（scripts/）
 
@@ -107,7 +114,8 @@ metadata:
 | `scripts/probe.py` | 0 启动 | 主机能力探测 → 结构化 JSON（档位/降级/blocking）；`--simulate` 供降级测试 |
 | `scripts/present.py` | 0 启动后 | 把 probe JSON 压缩为档位摘要，省上下文 |
 | `scripts/extract_claims.py` | 1 拆解 | 机械提取 URL/数字/日期/@提及 → JSON，LLM 只做语义归类 |
-| `scripts/check_duplicates.py` | 0/1 拆解前 | 多篇同文比对：精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异（只初筛） |
+| `scripts/check_duplicates.py` | 0/1 拆解前 | 多篇同文比对：精确副本/高相似副本/旧文章新发布/实质更新/待复核，输出相似度与元数据差异（只初筛）；并标记文件名与 frontmatter title 不一致（`name_title_mismatch`）提示错名副本 |
+| `scripts/audit_inventory.py` | 0/批量开始与收口/覆盖率答复 | 语料盘点与覆盖口径体检：根 `.md` 构成（根报告 / clippings / 无标签实质 / 空壳）、可选 remaining 队列 done/pending、reuse 卡覆盖对账与例外分类（duplicate/deferred/missing_note/non_clipping/unexplained）、warnings；只读 |
 | `scripts/check_traceability.py` | 输出/批量收口/复盘 | claim→证据→URL 访问→quote 溯源评估：决定性裁定无访问成功 URL+quote 即硬违规（exit 1）；证据不可达/缺访问状态/缺 quote 记 warning |
 | `scripts/check_reuse.py` | v2 复用收口/评测 | reuse-v1/triage-v1 确定性校验：字段/枚举/source_spans/ontology 无悬挂/triage↔reuse 一致性/许可红线（commercial_ok 必白名单+原文证据）；`--dir --triage-dir` / `--bundle`，exit 1 |
 | `scripts/check_overall.py` | 全盘复盘收口/评测 | 五件产物不变量校验：manifest 分层/去重对账（严格模式验磁盘存在与 sha256）、scorecard 覆盖/字段/真值语义/营销占比复算/分布合计、evidence_refs 结构（严格模式解析行号引文与 claim_id）、校准复算与 grade_distribution 数值、H1–H10/rubric/负样本/抽检计数、独立评审哈希绑定（若在）、报告章节与披露；`--dir [--strict-paths/--no-strict-paths] [--qa-dir]` / `--bundle`，exit 1 |

@@ -48,6 +48,11 @@ python scripts/check_reuse.py --bundle evals/cases-reuse-fail.json     # 期望 
 ## 3.1 批处理实操 Gotchas（实战沉淀）
 
 - **`--ids` 必须逗号分隔**（如 `--ids 71,72`）：多数批量运行器只取该参数后的第一个值，空格分隔的 `--ids 71 72` 只处理 71，且波次输出仍可能显示 ok。每次跑完必须核对波次 JSON 的 `ids` 数组与预期条目一致。
+- **错名副本/主条目选择（2026-12-24）**：同一正文可能被外部同步写成多个文件名（个别文件名来自另一篇文章）。未 tracked 且组内无人工作判定的重复组，选主条目应优先「文件名与 frontmatter title 一致」的成员；有 `s0-manual-decisions.json` 判定的组保持历史选主。`check_duplicates.py` 输出 `name_title_mismatch` 与 `a/b_name_title_match` 供 S0 核对；入队后核对 `remaining.tsv` 新行文件名。阈值 0.98/0.85 不变。
+- **`--apply` 后必须二次扫描**：首次 `--apply` 打印的 `summary.newUnique` 可能仍是入队前值（例如 15/4），而 `tracked` 已增加。判断是否有残留以第二次 `dedupe-scan --json` 的 `newUnique=0` 为准；同时核对 remaining 行数 = 旧 + appended、备份文件、appended idx。
+- **外部同步是活的**：处理/收口期间文件可能被补全/更名/改标签（错名副本变成真文章、0 字节变成完整文章、无标签变成 `clippings`）。S0 与收口前都要再跑 `audit_inventory.py` + `dedupe-scan --json`；已入队的历史非剪藏行变成真剪藏时要补 prep/卡，旧路径缺失登记 `known-missing-notes.json`；已产卡的笔记被改写要做 hash sync（对比旧 prompt pack 逐行，只变 header sha/chars 才同步 `source_hash` 并留痕 `idx<hash>_hash_sync.json`）。
+- **后端/凭据失效不是内容失败（2026-12-24）**：直连 API 401 / CLI 凭据过期时，保留 FAIL 空提交记录、停波、换可用后端（如 `opencode run --model opencode/deepseek-v4.1-flash-free`）用新 wave 号重跑；prompt 文件放工作区内、`-f` 放在位置参数后；记录 backend switch（见 `portability-and-environment.md` §七）。独立评审与许可 API 同法处理。
+- **验证器例外不要硬编码**：暂缓/缺失/非剪藏名单与覆盖分母从 `known-missing-notes.json` + `verify-state --json` 动态派生；外部同步把原非剪藏补成真剪藏后要进入 actionable 并补卡（否则 coverage 分母偏小）。
 - **S0 审核先分同一文件 vs 他文重复**：索引里同路径的 `new_pending` 条目只是同一份尚未入队的文件，不是与别的文章的重复；真正的重复判定看他文同 `source_url/title/published` 或正文相似度。
 - **外部同步会改写已处理原笔记**：prep 重建后若 `source_hash` 失配，先对比运行时 prompt 的 pack 正文与重建 pack 是否逐行一致；一致则只同步 reuse JSON 的 `source_hash` 并重渲染，同时留痕（旧/新哈希、行数、字符数、对比结论），不得静默改判定。
 - **波次后全链复验**：每波后至少 `reuse-validate --all`、`reuse-evals`、`license-evals`、`graph-evals`；新增代码资产若 `unknown_queue>0`，先逐条读 LICENSE 原文核验，不得默认 commercial_ok。
